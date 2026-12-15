@@ -36,3 +36,5 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - Společný sklep: -2 sklepy + HUP/HUV, prádelna (B), dílna (C); -1 sklepy
 - Díly výtahů jsou v dílně údržbáře vedle strojovny nahoře
 - Požár vzniká jen zapalovačem (u výtahu A v přízemí)
+- Startovní byt v 11. patře (vchod A): nářadí na stěně, plán domu, krabice s díly
+- Detailní kuchyně ve všech bytech: lednice s pitím (otevírací), dřez, sporák s troubou, konvice, ovoce

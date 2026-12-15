@@ -115,6 +115,7 @@ var bnode: Node3D
 const SECTIONS := 4
 const LETTERS := ["A", "B", "C", "D"]
 var lifts: Array = []
+const HOME := 13            # náš startovní byt: 11. patro, vchod A, byt uprostřed
 var clad: Array = []        # plechové opláštění šachty A po patrech (KONE)
 
 func _ready() -> void:
@@ -128,6 +129,7 @@ func _ready() -> void:
 		_floor(f)
 	_stairs()
 	_roof()
+	_home()
 	for i in range(1, SECTIONS):
 		_section(i)
 	_outside()
@@ -146,9 +148,10 @@ func _ready() -> void:
 	player = CharacterBody3D.new()
 	player.set_script(load("res://player.gd"))
 	add_child(player)
-	player.position = Vector3(0, GROUND * H + 0.05, 4.5)
-	cabin.position.y = GROUND * H
-	target = GROUND
+	player.position = Vector3(-0.3, HOME * H + 0.05, 10.4)
+	player.rotation.y = PI
+	cabin.position.y = HOME * H
+	target = HOME
 	_index_burnables()
 	player.interacted.connect(_on_act)
 	player.tool_used.connect(_on_tool)
@@ -160,7 +163,7 @@ func _ready() -> void:
 	t.autostart = true
 	t.timeout.connect(_tick)
 	add_child(t)
-	say("Přízemí paneláku A (vchody A–D, 2 podzemní + 12 pater). Díly výtahů jsou v dílně údržbáře u strojovny nahoře. Požár zapálíš jen zapalovačem u výtahu. Zmáčkni VOLAT.", 7)
+	say("Jsi doma – náš byt v 11. patře (vchod A). Na stěně nad postelí máš klíč, sekeru, zapalovač i hasičák, na stole plán domu. Výtah stojí u nás v patře.", 7)
 
 func _materials() -> void:
 	m_wall = mat(Color(0.86, 0.82, 0.68))
@@ -514,6 +517,7 @@ func deco(size: Vector3, pos: Vector3, m: Material) -> MeshInstance3D:
 
 func _flats(f: int, top: bool) -> void:
 	var y := f * H
+	_modern_mats()
 	if not m_door_wood:
 		m_door_wood = mat(Color(0.5, 0.32, 0.18))
 		m_window = mat(Color(0.95, 0.92, 0.75), true)
@@ -583,6 +587,8 @@ func _flats(f: int, top: bool) -> void:
 		part(d, Vector3(0.9, 2.05, 0.05), Vector3(0.45, 1.025, 0), m_door_wood, true)
 		part(d, Vector3(0.05, 0.05, 0.08), Vector3(0.8, 1.0, 0), m_btn, false)
 		var nm: String = SURNAMES[(f * 3 + idx) % SURNAMES.size()]
+		if P == self and f == HOME and c == 0.0:
+			nm = "NÁŠ BYT"
 		d.add_child(lbl("%s\nbyt %d" % [nm, idx + 1], Vector3(0.45, 1.55, -0.03), 0.0015, Color.WHITE))
 		d.get_child(d.get_child_count() - 1).rotation.y = PI
 		d.set_meta("act", ["fdoor", idx])
@@ -593,12 +599,80 @@ func _flats(f: int, top: bool) -> void:
 		deco(Vector3(0.7, 0.01, 0.45), Vector3(c, y + 0.005, 8.6), mat(Color(0.3, 0.25, 0.2)))
 		var wood := m_door_wood
 		var white := mat(Color(0.93, 0.93, 0.9))
-		# kuchyňská linka + lednice + sporák
-		furn(Vector3(1.55, 0.9, 0.6), Vector3(c - 1.48, y + 0.45, 9.35), mat(Color(0.85, 0.8, 0.65)))
-		deco(Vector3(1.55, 0.03, 0.62), Vector3(c - 1.48, y + 0.91, 9.35), mat(Color(0.35, 0.3, 0.28)))
-		deco(Vector3(0.5, 0.02, 0.5), Vector3(c - 1.0, y + 0.93, 9.35), mat(Color(0.08, 0.08, 0.08)))
-		furn(Vector3(1.55, 0.6, 0.35), Vector3(c - 1.48, y + 1.85, 9.2), mat(Color(0.85, 0.8, 0.65)))
-		furn(Vector3(0.6, 1.8, 0.6), Vector3(c - 1.95, y + 0.9, 10.0), white)
+		# kuchyňská linka: skříňky s úchytkami, dřez s baterií, sporák s troubou, horní skříňky
+		var cab := mat([Color(0.85, 0.8, 0.65), Color(0.75, 0.55, 0.35), Color(0.6, 0.75, 0.7), Color(0.9, 0.9, 0.85)][rng.randi() % 4])
+		var steel := mat(Color(0.75, 0.76, 0.78))
+		steel.metallic = 0.8
+		steel.roughness = 0.3
+		var black := mat(Color(0.08, 0.08, 0.08))
+		furn(Vector3(1.55, 0.9, 0.6), Vector3(c - 1.48, y + 0.45, 9.35), cab)
+		deco(Vector3(1.57, 0.04, 0.63), Vector3(c - 1.48, y + 0.92, 9.36), mat(Color(0.35, 0.3, 0.28)))
+		for hx in [-2.05, -1.65, -0.95]:
+			deco(Vector3(0.01, 0.85, 0.01), Vector3(c + hx + 0.2, y + 0.45, 9.66), black)   # spáry dvířek
+			deco(Vector3(0.12, 0.02, 0.03), Vector3(c + hx, y + 0.8, 9.67), steel)                 # úchytky
+		# dřez a baterie
+		deco(Vector3(0.45, 0.02, 0.38), Vector3(c - 1.95, y + 0.945, 9.35), steel)
+		deco(Vector3(0.03, 0.25, 0.03), Vector3(c - 1.95, y + 1.06, 9.13), steel)
+		deco(Vector3(0.03, 0.03, 0.15), Vector3(c - 1.95, y + 1.18, 9.2), steel)
+		# sporák: 4 plotýnky, knoflíky, dvířka trouby
+		for bx in [-0.15, 0.15]:
+			for bz in [-0.12, 0.12]:
+				deco(Vector3(0.17, 0.015, 0.17), Vector3(c - 1.0 + bx, y + 0.95, 9.35 + bz), black)
+		deco(Vector3(0.55, 0.45, 0.02), Vector3(c - 1.0, y + 0.42, 9.66), black)
+		deco(Vector3(0.4, 0.02, 0.03), Vector3(c - 1.0, y + 0.68, 9.68), steel)
+		for kx in 4:
+			deco(Vector3(0.04, 0.04, 0.03), Vector3(c - 1.2 + kx * 0.13, y + 0.8, 9.67), black)
+		# horní skříňky, digestoř
+		furn(Vector3(1.55, 0.6, 0.35), Vector3(c - 1.48, y + 1.85, 9.2), cab)
+		deco(Vector3(0.5, 0.12, 0.4), Vector3(c - 1.0, y + 1.5, 9.25), steel)
+		# na lince: konvice, hrnec, mísa s ovocem, hrnky
+		deco(Vector3(0.14, 0.22, 0.14), Vector3(c - 1.55, y + 1.05, 9.3), mat(Color(0.9, 0.2, 0.15)))
+		deco(Vector3(0.24, 0.16, 0.24), Vector3(c - 0.85, y + 1.04, 9.25), steel)
+		deco(Vector3(0.25, 0.06, 0.25), Vector3(c - 1.35, y + 0.97, 9.45), mat(Color(0.9, 0.85, 0.75)))
+		for fr in 3:
+			deco(Vector3(0.07, 0.07, 0.07), Vector3(c - 1.4 + fr * 0.06, y + 1.02, 9.45), mat([Color(0.9, 0.1, 0.1), Color(1, 0.8, 0.1), Color(0.3, 0.7, 0.2)][fr]))
+		# lednice Calex: otvírací dveře, police, pití uvnitř
+		var fx: float = c - 1.95
+		furn(Vector3(0.04, 1.8, 0.6), Vector3(fx - 0.28, y + 0.9, 10.0), white)
+		furn(Vector3(0.6, 1.8, 0.04), Vector3(fx, y + 0.9, 9.72), white)
+		furn(Vector3(0.6, 1.8, 0.04), Vector3(fx, y + 0.9, 10.28), white)
+		furn(Vector3(0.6, 0.04, 0.6), Vector3(fx, y + 1.78, 10.0), white)
+		furn(Vector3(0.6, 0.1, 0.6), Vector3(fx, y + 0.05, 10.0), white)
+		deco(Vector3(0.5, 0.01, 0.5), Vector3(fx, y + 0.6, 10.0), m_clear)
+		deco(Vector3(0.5, 0.01, 0.5), Vector3(fx, y + 1.15, 10.0), white)
+		var fl_ := OmniLight3D.new()
+		fl_.position = Vector3(fx, y + 1.6, 10.0)
+		fl_.omni_range = 0.6
+		fl_.light_energy = 0.5
+		P.add_child(fl_)
+		var drinks := [["Kofola", Color(0.25, 0.1, 0.05)], ["pivo Plzeň", Color(0.2, 0.45, 0.15)], ["mléko", Color(0.97, 0.97, 0.97)], ["džus", Color(1, 0.6, 0.1)], ["Vinea", Color(0.9, 0.85, 0.4)], ["minerálka", Color(0.6, 0.8, 1.0)]]
+		for di in 4:
+			var dk: Array = drinks[(di + rng.randi()) % drinks.size()]
+			var da := Area3D.new()
+			da.position = Vector3(fx - 0.05 + (di % 2) * 0.18, y + 0.75 + int(di / 2) * 0.55, 9.85 + (di % 2) * 0.18)
+			P.add_child(da)
+			part(da, Vector3(0.07, 0.25, 0.07), Vector3.ZERO, mat(dk[1]), false)
+			part(da, Vector3(0.035, 0.05, 0.035), Vector3(0, 0.15, 0), mat(Color(0.8, 0.1, 0.1)), false)
+			shape(da, Vector3(0.12, 0.3, 0.12), Vector3.ZERO)
+			da.set_meta("act", ["drink", dk[0]])
+			da.set_meta("hint", "Napít se: " + dk[0])
+		var fpv := Node3D.new()
+		fpv.position = Vector3(fx + 0.3, y, 10.3)
+		P.add_child(fpv)
+		var fd := StaticBody3D.new()
+		fpv.add_child(fd)
+		part(fd, Vector3(0.04, 1.76, 0.6), Vector3(0, 0.9, -0.3), white, true)
+		part(fd, Vector3(0.03, 0.4, 0.04), Vector3(0.03, 1.1, -0.55), steel, false)
+		var cx_ := lbl("CALEX", Vector3(0.025, 1.6, -0.3), 0.0015, Color(0.2, 0.2, 0.5))
+		cx_.rotation.y = PI / 2
+		fd.add_child(cx_)
+		fd.set_meta("act", ["fdoor", flat_doors.size()])
+		fd.set_meta("hint", "Lednice – otevřít / zavřít")
+		flat_doors.append([fpv, false, 1.5])
+		# na stole láhev Kofoly a sklenice
+		deco(Vector3(0.08, 0.3, 0.08), Vector3(c + 0.45, y + 0.93, 10.0), mat(Color(0.25, 0.1, 0.05)))
+		for gx in [0.65, 0.8]:
+			deco(Vector3(0.06, 0.1, 0.06), Vector3(c + gx, y + 0.83, 10.1), m_clear)
 		# postel s peřinou a polštářem
 		furn(Vector3(1.4, 0.4, 1.9), Vector3(c - 1.4, y + 0.2, 11.55), wood)
 		deco(Vector3(1.35, 0.12, 1.5), Vector3(c - 1.4, y + 0.46, 11.4), mat(Color(0.6, 0.25, 0.25)))
@@ -625,6 +699,51 @@ func _flats(f: int, top: bool) -> void:
 		for pic in [[c - 1.4, 12.46], [c + 1.6, 12.46]]:
 			deco(Vector3(0.6, 0.45, 0.02), Vector3(pic[0], y + 1.7, pic[1]), wood)
 			deco(Vector3(0.5, 0.35, 0.01), Vector3(pic[0], y + 1.7, pic[1] - 0.012), mat(Color(rng.randf(), rng.randf() * 0.6 + 0.3, rng.randf())))
+
+## startovní byt v 11. patře: nářadí, plán, krabice s díly, lampička
+func _home() -> void:
+	var y := HOME * H
+	var wx := -2.24
+	deco(Vector3(0.03, 0.9, 1.8), Vector3(wx, y + 1.65, 11.5), mat(Color(0.55, 0.4, 0.25)))   # perforovaná deska na nářadí
+	var items := [["wrench", "Montážní klíč 🔧", Color(0.6, 0.6, 0.62)], ["axe", "Sekera 🪓", Color(0.8, 0.1, 0.1)], ["lighter", "Zapalovač 🔥", Color(0.9, 0.5, 0.1)], ["ext", "Hasicí přístroj", Color(0.85, 0.05, 0.05)]]
+	for k in items.size():
+		var a := Area3D.new()
+		a.position = Vector3(wx + 0.06, y + 1.65, 10.85 + k * 0.43)
+		add_child(a)
+		var it: Array = items[k]
+		part(a, Vector3(0.08, 0.5 if it[0] != "ext" else 0.6, 0.12), Vector3.ZERO, mat(it[2]), false)
+		shape(a, Vector3(0.15, 0.6, 0.35), Vector3.ZERO)
+		var l := lbl(it[1], Vector3(0.06, -0.38, 0), 0.0016, Color(0.1, 0.1, 0.1))
+		l.rotation.y = PI / 2
+		a.add_child(l)
+		a.set_meta("act", [it[0]])
+		a.set_meta("hint", it[1] + " – vzít / vrátit")
+	var t := lbl("NAŠE DÍLNIČKA", Vector3(wx + 0.03, y + 2.2, 11.5), 0.003, Color(0.15, 0.1, 0.05))
+	t.rotation.y = PI / 2
+	add_child(t)
+	# plán domu na stole
+	deco(Vector3(0.5, 0.005, 0.35), Vector3(0.6, y + 0.78, 10.05), mat(Color(0.95, 0.95, 0.88)))
+	var pl := lbl("PLÁN DOMU 1974\nvchody A B C D\n-2 sklepy, HUP, HUV,\n   prádelna, dílna\n-1 sklepy\n11. patro = DOMA\nstrojovna + díly výtahů nahoře\nstřecha po schodech", Vector3(0.6, y + 0.785, 10.05), 0.0007, Color(0.1, 0.1, 0.4))
+	pl.rotation.x = -PI / 2
+	add_child(pl)
+	# lampička a krabice s náhradními díly (každý druh – Helgos i KONE)
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(0, y + 2.4, 10.8)
+	lamp.light_color = Color(1, 0.85, 0.6)
+	lamp.omni_range = 4
+	add_child(lamp)
+	var kinds := ["door", "panel", "ind"]
+	for k in kinds.size():
+		for mo in 2:
+			var b := Area3D.new()
+			b.position = Vector3(1.9, y + 0.2 + mo * 0.42, 10.6 + k * 0.5)
+			add_child(b)
+			var model: int = [NEW, KONE][mo]
+			part(b, Vector3(0.45, 0.38, 0.4), Vector3.ZERO, mat(Color(0.72, 0.58, 0.38)), true)
+			part(b, Vector3(0.46, 0.07, 0.41), Vector3.ZERO, _kind_mat(model), false)
+			var nm := _kind_name(kinds[k], model)
+			b.set_meta("act", ["take", kinds[k], model])
+			b.set_meta("hint", "Vzít krabici: " + nm)
 
 ## střecha domu A (P = self) nebo B: deska s otvorem pro poslední rameno schodů, atika, antény
 func _roof(sides: Array = [-7.0]) -> void:
@@ -1687,10 +1806,14 @@ func _on_act(act: Array) -> void:
 		"fdoor":
 			var fd: Array = flat_doors[act[1]]
 			fd[1] = not fd[1]
-			create_tween().tween_property(fd[0], "rotation:y", -1.5 if fd[1] else 0.0, 0.5)
+			var ang: float = fd[2] if fd.size() > 2 else -1.5
+			create_tween().tween_property(fd[0], "rotation:y", ang if fd[1] else 0.0, 0.5)
 			play("door")
 		"drop":
 			_drop()
+		"drink":
+			play("enter")
+			say({"Kofola": "Glo glo… Kofola! Když ji miluješ, není co řešit.", "pivo Plzeň": "Lok plzeňského. Ale za řízení výtahu raději ne!", "mléko": "Studené mléko z lednice. Mňam.", "džus": "Pomerančový džus – vitamíny pro údržbáře.", "Vinea": "Vinea – bublinky jako za starých časů.", "minerálka": "Mattoni, osvěžení po šroubování."}.get(act[1], "Napil ses."), 4)
 		"take":
 			if carry:
 				say("Ruce máš plné – nejdřív díl odlož.")
