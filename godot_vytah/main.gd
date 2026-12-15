@@ -1672,7 +1672,7 @@ func _on_act(act: Array) -> void:
 				_kone_cab(not cab_kone_open)
 				return
 			if parts["gate"] == GONE:
-				say("Mříž je demontovaná.")
+				say("Kabina je bez mříže – tak jako u spousty Transport, Helgosů i KONE. Výtah jede i tak, jen se nedotýkej šachty za jízdy!", 5)
 				return
 			gate_open = not gate_open
 			play("gate")
@@ -2233,7 +2233,7 @@ func start(f: int) -> void:
 		return
 	var missing := []
 	for k in parts:
-		if parts[k] == GONE:
+		if parts[k] == GONE and k != "gate":   # mříž není povinná – Transporta, Helgos i KONE jezdí i bez ní
 			var t: String = KIND_LABEL[_kind(k)]
 			if ":" in k:
 				t += " (patro %s)" % fl(int(k.split(":")[1]))
