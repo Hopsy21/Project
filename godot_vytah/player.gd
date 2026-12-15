@@ -4,6 +4,7 @@ extends CharacterBody3D
 ## Mobil: levá půlka obrazovky = joystick chůze, pravá = rozhled, ťuknutí vpravo = použít.
 
 signal interacted(act)
+signal tool_used(act)   # sekera / klíč – zvlášť od běžného POUŽÍT
 
 const SPEED := 2.8
 var cam: Camera3D
@@ -17,6 +18,7 @@ var touch_move := Vector2.ZERO
 var look_id := -1
 var look_dist := 0.0
 var use_rect := Rect2()      # nastaví main.gd – tlačítko POUŽÍT
+var tool_rect := Rect2()     # tlačítko nástroje (SEKAT / ŠROUBOVAT)
 var joy_center := Vector2.ZERO # střed joysticku
 
 func _ready() -> void:
@@ -46,6 +48,9 @@ func _input(e: InputEvent) -> void:
 			if use_rect.has_point(e.position):
 				_use()
 				return
+			if tool_rect.has_point(e.position):
+				_tool()
+				return
 			if left and move_id == -1:
 				move_id = e.index
 				move_start = joy_center if joy_center != Vector2.ZERO else e.position
@@ -72,6 +77,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-e.relative.x * 0.003)
 		cam.rotation.x = clamp(cam.rotation.x - e.relative.y * 0.003, -1.4, 1.4)
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
+		_tool()
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -80,6 +87,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e is InputEventKey and e.pressed and not e.echo:
 		if e.physical_keycode == KEY_E:
 			_use()
+		elif e.physical_keycode == KEY_F:
+			_tool()
 		elif e.physical_keycode == KEY_ESCAPE:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -88,6 +97,10 @@ func looked_at() -> Object:
 	if c and c.has_meta("act"):
 		return c
 	return null
+
+func _tool() -> void:
+	var c := looked_at()
+	tool_used.emit(c.get_meta("act") if c else ["none"])
 
 func _use() -> void:
 	var c := looked_at()

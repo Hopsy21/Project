@@ -3,8 +3,8 @@
 Panelák: 2 podzemní podlaží (-2 sklep s krabicemi dílů, -1 sklad), přízemí a 11 pater s byty, nahoře strojovna.
 Otevři složku v Godotu 4.3+ a spusť (F5).
 
-**PC:** WASD chůze, myš rozhled, LMB / E použít (do prázdna = odložit díl), R reset mapy, Esc myš.
-**Mobil:** joystick vlevo, rozhled tažením vpravo, tlačítko POUŽÍT, tlačítko RESET.
+**PC:** WASD chůze, myš rozhled, LMB / E použít (do prázdna = odložit díl), RMB / F nástroj (sekat / šroubovat), R reset mapy, Esc myš.
+**Mobil:** joystick vlevo, rozhled tažením vpravo, tlačítko POUŽÍT, nad ním SEKAT/ŠROUBOVAT (když držíš nástroj), RESET.
 
 - Jízda: VOLAT → dveře → mříž → nástup → zavřít → patro -2…11 na panelu.
 - Byty: 3 v každém patře, dveře se jmenovkami, nábytek, okna.
@@ -21,3 +21,4 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - Transporta (původní motor + řízení) jede i při požáru a po poškození; Helgos/KONE se zablokují.
 - 4× STOP během 3 s: brzda povolí, kabina spadne volným pádem na dno a rozbije se (hráč přežije).
 - Rozsekáš-li motor, kabina spadne; pád z velké výšky nebo bez motoru zapálí sklep (-2).
+- Šachta stojí volně v chodbě (pletivo vidět ze všech stran); okna bytů jsou skutečná – venku obloha, ulice, auta, stromy a sídliště.

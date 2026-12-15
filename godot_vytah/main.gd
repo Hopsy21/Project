@@ -117,6 +117,7 @@ func _ready() -> void:
 	for f in N + 1:
 		_floor(f)
 	_stairs()
+	_outside()
 	_shaft()
 	_machine_room()
 	_axe()
@@ -137,6 +138,7 @@ func _ready() -> void:
 	target = GROUND
 	_index_burnables()
 	player.interacted.connect(_on_act)
+	player.tool_used.connect(_on_tool)
 	player.ray.collision_mask = 1 | 4
 	if OS.has_feature("mobile"):
 		_touch_ui()
@@ -191,11 +193,23 @@ func _grid_mat(bg: Color, line: Color, w: int, sc: float, tr) -> StandardMateria
 func _env() -> void:
 	var we := WorldEnvironment.new()
 	var e := Environment.new()
-	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0.05, 0.05, 0.05)
+	var sky := Sky.new()
+	var sm := ProceduralSkyMaterial.new()
+	sm.sky_top_color = Color(0.3, 0.5, 0.85)
+	sm.sky_horizon_color = Color(0.75, 0.82, 0.9)
+	sm.ground_horizon_color = Color(0.6, 0.65, 0.6)
+	sm.ground_bottom_color = Color(0.25, 0.3, 0.22)
+	sky.sky_material = sm
+	e.background_mode = Environment.BG_SKY
+	e.sky = sky
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color(0.4, 0.38, 0.34)
+	e.ambient_light_color = Color(0.45, 0.43, 0.4)
 	e.ambient_light_energy = 0.7
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-50, 200, 0)
+	sun.light_energy = 0.5
+	sun.light_color = Color(1, 0.95, 0.85)
+	add_child(sun)
 	we.environment = e
 	add_child(we)
 
@@ -231,17 +245,22 @@ func _floor(f: int) -> void:
 		sb(Vector3(w, 1.0, 0.05), Vector3(cx, y + 0.5, ez), rail)
 	# stěny chodby
 	for s in [-1, 1]:
-		sb(Vector3(0.1, H, 8.2), Vector3(s * 7, y + H / 2, 4.85), m_wall)
-		if not top:
-			sb(Vector3(6.2, 1.5, 0.1), Vector3(s * 3.9, y + 0.75, 0.85), m_wall_low)
-			sb(Vector3(6.2, 1.5, 0.1), Vector3(s * 3.9, y + 2.25, 0.85), m_wall)
+		sb(Vector3(0.1, H, 10.3), Vector3(s * 7, y + H / 2, 3.8), m_wall)
+		if top:
+			sb(Vector3(4, H, 0.1), Vector3(s * 5, y + H / 2, -1.3), m_wall)
+		# podlaha kolem šachty (šachta stojí volně v chodbě, pletivo je vidět ze všech stran)
+		if f > 0:
+			sb(Vector3(6.15, 0.2, 2.1), Vector3(s * 3.925, y - 0.1, -0.25), m_floor)
+	if not top:
+		sb(Vector3(14, 1.5, 0.1), Vector3(0, y + 0.75, -1.3), m_wall_low)
+		sb(Vector3(14, 1.5, 0.1), Vector3(0, y + 2.25, -1.3), m_wall)
 	if f >= GROUND:
 		_flats(f, top)
 	else:
 		sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_wall)
 	if f == 0:
 		_cellar(y)
-	add_child(lbl("STROJOVNA" if top else (fl(f) + ". PP – SKLEP" if f == 0 else (fl(f) + ". PP – SKLAD DÍLŮ" if f == 1 else fl(f) + ". NP")), Vector3(-2.5, y + 2.3, 0.91), 0.008, Color(0.2, 0.2, 0.2)))
+	add_child(lbl("STROJOVNA" if top else (fl(f) + ". PP – SKLEP" if f == 0 else (fl(f) + ". PP – SKLAD DÍLŮ" if f == 1 else fl(f) + ". NP")), Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
 	var l := OmniLight3D.new()
 	l.position = Vector3(0, y + 2.7, 3.5)
 	l.light_color = Color(1, 0.85, 0.6)
@@ -321,14 +340,14 @@ func _floor(f: int) -> void:
 	_solid(kn, false)
 	kone_doors.append([kn, leaves])
 	# evakuační plán a zelené EXIT nad schodištěm
-	sb(Vector3(0.9, 0.6, 0.02), Vector3(-3.0, y + 1.5, 0.91), mat(Color(0.97, 0.97, 0.95)))
-	add_child(lbl("EVAKUAČNÍ PLÁN – patro %s\n◄◄ ÚNIKOVÁ CESTA: SCHODIŠTĚ ◄◄\nPři požáru výtah NEPOUŽÍVEJ!\n(stará Transporta jede i tak)\nV nouzi: urvi sklo v kabině a prolez" % fl(f), Vector3(-3.0, y + 1.5, 0.925), 0.0012, Color(0.05, 0.4, 0.15)))
+	sb(Vector3(0.9, 0.6, 0.02), Vector3(-3.0, y + 1.5, -1.24), mat(Color(0.97, 0.97, 0.95)))
+	add_child(lbl("EVAKUAČNÍ PLÁN – patro %s\n◄◄ ÚNIKOVÁ CESTA: SCHODIŠTĚ ◄◄\nPři požáru výtah NEPOUŽÍVEJ!\n(stará Transporta jede i tak)\nV nouzi: urvi sklo v kabině a prolez" % fl(f), Vector3(-3.0, y + 1.5, -1.225), 0.0012, Color(0.05, 0.4, 0.15)))
 	var ex_sign := mat(Color(0.1, 0.8, 0.3), true)
 	sb(Vector3(0.5, 0.18, 0.04), Vector3(-5.4, y + 2.6, 3.2), ex_sign)
 	add_child(lbl("EXIT ⇧", Vector3(-5.4, y + 2.6, 3.23), 0.004, Color.WHITE))
 	# hasicí přístroj na zdi
 	var ex := Area3D.new()
-	ex.position = Vector3(-1.4, y + 0.55, 0.98)
+	ex.position = Vector3(-1.4, y + 0.55, -1.15)
 	add_child(ex)
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.09
@@ -344,7 +363,7 @@ func _floor(f: int) -> void:
 
 func _wrench() -> void:
 	var a := Area3D.new()
-	a.position = Vector3(3.3, GROUND * H + 1.2, 0.95)
+	a.position = Vector3(3.3, GROUND * H + 1.2, -1.2)
 	add_child(a)
 	part(a, Vector3(0.5, 0.7, 0.04), Vector3(0, 0, -0.02), mat(Color(0.2, 0.3, 0.55)), false)
 	part(a, Vector3(0.05, 0.35, 0.02), Vector3(0, 0.05, 0.01), m_grey, false)
@@ -356,7 +375,7 @@ func _wrench() -> void:
 
 func _axe() -> void:
 	var a := Area3D.new()
-	a.position = Vector3(2.5, GROUND * H + 1.2, 0.95)
+	a.position = Vector3(2.5, GROUND * H + 1.2, -1.2)
 	add_child(a)
 	part(a, Vector3(0.05, 0.7, 0.04), Vector3.ZERO, mat(Color(0.45, 0.28, 0.12)), false)
 	part(a, Vector3(0.2, 0.12, 0.02), Vector3(0.08, 0.3, 0), m_grey, false)
@@ -376,12 +395,20 @@ func furn(size: Vector3, pos: Vector3, m: Material) -> StaticBody3D:
 	b.set_meta("burnable", true)
 	return b
 
+const WALLPAPERS := [Color(0.85, 0.78, 0.6), Color(0.7, 0.8, 0.72), Color(0.82, 0.7, 0.62), Color(0.68, 0.74, 0.85), Color(0.9, 0.85, 0.72), Color(0.78, 0.7, 0.8)]
+var m_winglass: StandardMaterial3D
+
+func deco(size: Vector3, pos: Vector3, m: Material) -> MeshInstance3D:
+	return part(self, size, pos, m, false)[0]
+
 func _flats(f: int, top: bool) -> void:
 	var y := f * H
 	if not m_door_wood:
 		m_door_wood = mat(Color(0.5, 0.32, 0.18))
-		m_window = mat(Color(0.6, 0.75, 0.9), true)
-		m_window.emission_energy_multiplier = 0.6
+		m_window = mat(Color(0.95, 0.92, 0.75), true)
+		m_winglass = mat(Color(0.75, 0.88, 1.0, 0.18))
+		m_winglass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m_winglass.roughness = 0.05
 	# podlaha bytů (a strop nejvyššího patra)
 	sb(Vector3(14, 0.2, 3.6), Vector3(0, y - 0.1, 10.75), m_floor)
 	if top:
@@ -402,11 +429,38 @@ func _flats(f: int, top: bool) -> void:
 	# obvodové a dělicí stěny
 	for x in [-7.0, 7.0, -2.33, 2.33]:
 		sb(Vector3(0.1, H, 3.6), Vector3(x, y + H / 2, 10.75), m_wall)
-	sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 12.55), m_wall)
+	# fasáda s opravdovými okny (sklo, rám, výhled ven)
+	var wx := [-7.0]
+	for c in cxs:
+		wx.append(c - 0.9)
+		wx.append(c + 0.9)
+	wx.append(7.0)
+	for i in range(0, wx.size(), 2):
+		sb(Vector3(wx[i + 1] - wx[i], H, 0.12), Vector3((wx[i] + wx[i + 1]) / 2, y + H / 2, 12.55), m_wall)
+	for c in cxs:
+		sb(Vector3(1.8, 0.85, 0.12), Vector3(c, y + 0.425, 12.55), m_wall)
+		sb(Vector3(1.8, H - 2.25, 0.12), Vector3(c, y + 2.25 + (H - 2.25) / 2, 12.55), m_wall)
+		sb(Vector3(1.8, 1.4, 0.02), Vector3(c, y + 1.55, 12.55), m_winglass)
+		for fx in [-0.9, 0.0, 0.9]:
+			deco(Vector3(0.06, 1.4, 0.1), Vector3(c + fx, y + 1.55, 12.55), m_door_wood)
+		for fy in [0.85, 2.25]:
+			deco(Vector3(1.86, 0.06, 0.14), Vector3(c, y + fy, 12.55), m_door_wood)
+		deco(Vector3(1.9, 0.04, 0.22), Vector3(c, y + 0.87, 12.42), mat(Color(0.95, 0.95, 0.95)))   # parapet
 	for c in cxs:
 		var idx := flat_doors.size()
-		# okno
-		sb(Vector3(1.6, 1.2, 0.02), Vector3(c, y + 1.5, 12.49), m_window)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = f * 31 + idx * 7
+		var paper := mat(WALLPAPERS[rng.randi() % WALLPAPERS.size()])
+		# tapety a parkety
+		for side in [[c - 2.27, 3.5], [c + 2.27, 3.5]]:
+			deco(Vector3(0.01, H - 0.05, side[1]), Vector3(side[0], y + H / 2, 10.75), paper)
+		deco(Vector3(1.4, H - 0.05, 0.01), Vector3(c - 1.6, y + H / 2, 12.48), paper)
+		deco(Vector3(1.4, H - 0.05, 0.01), Vector3(c + 1.6, y + H / 2, 12.48), paper)
+		deco(Vector3(4.55, 0.01, 3.5), Vector3(c, y + 0.005, 10.75), mat(Color(0.62, 0.45, 0.28)))
+		deco(Vector3(0.3, 0.04, 0.3), Vector3(c, y + 2.97, 10.7), m_window)   # stropní světlo
+		# záclony
+		for cx2 in [c - 0.95, c + 0.95]:
+			deco(Vector3(0.35, 1.7, 0.03), Vector3(cx2, y + 1.6, 12.38), mat(Color(0.95, 0.92, 0.85, 0.85)))
 		# dveře bytu s cedulkou
 		var pv := Node3D.new()
 		pv.position = Vector3(c - 0.45, y, 8.95)
@@ -422,18 +476,97 @@ func _flats(f: int, top: bool) -> void:
 		d.set_meta("hint", "Dveře bytu – " + nm)
 		d.set_meta("burnable", true)
 		flat_doors.append([pv, false])
-		# nábytek (všechno hořlavé)
+		# rohož před dveřmi
+		deco(Vector3(0.7, 0.01, 0.45), Vector3(c, y + 0.005, 8.6), mat(Color(0.3, 0.25, 0.2)))
 		var wood := m_door_wood
-		furn(Vector3(0.9, 0.45, 1.9), Vector3(c - 1.6, y + 0.22, 11.4), mat(Color(0.75, 0.7, 0.6)))      # postel
-		furn(Vector3(0.9, 0.5, 0.08), Vector3(c - 1.6, y + 0.7, 12.4), wood)
-		furn(Vector3(1.2, 1.9, 0.55), Vector3(c + 1.5, y + 0.95, 9.35), wood)                           # skříň
-		furn(Vector3(0.9, 0.05, 0.6), Vector3(c + 0.7, y + 0.75, 11.6), wood)                           # stůl
-		furn(Vector3(0.06, 0.72, 0.5), Vector3(c + 0.3, y + 0.36, 11.6), wood)
-		furn(Vector3(0.06, 0.72, 0.5), Vector3(c + 1.1, y + 0.36, 11.6), wood)
-		furn(Vector3(1.6, 0.45, 0.7), Vector3(c - 0.3, y + 0.22, 9.6), mat(Color(0.35, 0.45, 0.3)))     # gauč
-		furn(Vector3(0.45, 0.4, 0.4), Vector3(c + 1.6, y + 0.2, 12.1), wood)                            # stolek
-		furn(Vector3(0.4, 0.3, 0.3), Vector3(c + 1.6, y + 0.55, 12.1), mat(Color(0.1, 0.1, 0.1)))       # televize
-		part(self, Vector3(1.6, 0.01, 1.2), Vector3(c, y + 0.005, 10.9), mat(Color(0.55, 0.15, 0.12)), false)  # koberec
+		var white := mat(Color(0.93, 0.93, 0.9))
+		# kuchyňská linka + lednice + sporák
+		furn(Vector3(1.55, 0.9, 0.6), Vector3(c - 1.48, y + 0.45, 9.35), mat(Color(0.85, 0.8, 0.65)))
+		deco(Vector3(1.55, 0.03, 0.62), Vector3(c - 1.48, y + 0.91, 9.35), mat(Color(0.35, 0.3, 0.28)))
+		deco(Vector3(0.5, 0.02, 0.5), Vector3(c - 1.0, y + 0.93, 9.35), mat(Color(0.08, 0.08, 0.08)))
+		furn(Vector3(1.55, 0.6, 0.35), Vector3(c - 1.48, y + 1.85, 9.2), mat(Color(0.85, 0.8, 0.65)))
+		furn(Vector3(0.6, 1.8, 0.6), Vector3(c - 1.95, y + 0.9, 10.0), white)
+		# postel s peřinou a polštářem
+		furn(Vector3(1.4, 0.4, 1.9), Vector3(c - 1.4, y + 0.2, 11.55), wood)
+		deco(Vector3(1.35, 0.12, 1.5), Vector3(c - 1.4, y + 0.46, 11.4), mat(Color(0.6, 0.25, 0.25)))
+		deco(Vector3(0.9, 0.12, 0.35), Vector3(c - 1.4, y + 0.48, 12.25), white)
+		furn(Vector3(1.4, 0.7, 0.06), Vector3(c - 1.4, y + 0.55, 12.47), wood)
+		# skříň, stůl se židlemi, gauč, televize, květina
+		furn(Vector3(1.2, 1.9, 0.55), Vector3(c + 1.5, y + 0.95, 9.35), wood)
+		furn(Vector3(0.9, 0.05, 0.6), Vector3(c + 0.6, y + 0.75, 10.05), wood)
+		for lx in [-0.4, 0.4]:
+			for lz in [-0.25, 0.25]:
+				deco(Vector3(0.04, 0.72, 0.04), Vector3(c + 0.6 + lx, y + 0.36, 10.05 + lz), wood)
+		for chx in [0.25, 0.95]:
+			furn(Vector3(0.4, 0.45, 0.4), Vector3(c + chx, y + 0.22, 10.55), mat(Color(0.4, 0.28, 0.16)))
+		var sofa := mat(Color(0.35 + rng.randf() * 0.2, 0.45, 0.3 + rng.randf() * 0.2))
+		furn(Vector3(1.5, 0.42, 0.75), Vector3(c + 0.25, y + 0.21, 11.5), sofa)
+		deco(Vector3(1.5, 0.45, 0.18), Vector3(c + 0.25, y + 0.6, 11.85), sofa)
+		deco(Vector3(1.4, 0.01, 1.0), Vector3(c + 0.25, y + 0.012, 11.0), mat(Color(0.55, 0.15, 0.12)))
+		furn(Vector3(0.7, 0.4, 0.35), Vector3(c + 0.25, y + 0.2, 9.95 if false else 12.3), wood)
+		furn(Vector3(0.55, 0.38, 0.3), Vector3(c + 0.25, y + 0.6, 12.3), mat(Color(0.12, 0.12, 0.12)))
+		deco(Vector3(0.45, 0.3, 0.01), Vector3(c + 0.25, y + 0.6, 12.14), mat(Color(0.2, 0.35, 0.45), true))
+		deco(Vector3(0.22, 0.25, 0.22), Vector3(c + 2.0, y + 0.12, 12.2), mat(Color(0.6, 0.3, 0.2)))
+		deco(Vector3(0.4, 0.5, 0.4), Vector3(c + 2.0, y + 0.5, 12.2), mat(Color(0.2, 0.5, 0.2)))
+		# obrazy na zdech
+		for pic in [[c - 1.4, 12.46], [c + 1.6, 12.46]]:
+			deco(Vector3(0.6, 0.45, 0.02), Vector3(pic[0], y + 1.7, pic[1]), wood)
+			deco(Vector3(0.5, 0.35, 0.01), Vector3(pic[0], y + 1.7, pic[1] - 0.012), mat(Color(rng.randf(), rng.randf() * 0.6 + 0.3, rng.randf())))
+
+func _outside() -> void:
+	var gy := GROUND * H - 0.01
+	var grass := mat(Color(0.32, 0.5, 0.25))
+	# trávník kolem domu (čtyři kusy, ať nezakryje sklep)
+	deco(Vector3(200, 0.02, 200), Vector3(-107.15, gy, 0), grass)
+	deco(Vector3(200, 0.02, 200), Vector3(107.15, gy, 0), grass)
+	deco(Vector3(14.3, 0.02, 100), Vector3(0, gy, 62.7), grass)
+	deco(Vector3(14.3, 0.02, 100), Vector3(0, gy, -51.36), grass)
+	# chodník, silnice, parkoviště
+	deco(Vector3(200, 0.03, 2), Vector3(0, gy + 0.01, 14), mat(Color(0.6, 0.6, 0.58)))
+	deco(Vector3(200, 0.03, 7), Vector3(0, gy + 0.01, 19), mat(Color(0.2, 0.2, 0.22)))
+	for i in 20:
+		deco(Vector3(2, 0.035, 0.15), Vector3(-95 + i * 10, gy + 0.02, 19), mat(Color(0.95, 0.95, 0.9)))
+	var car_cols := [Color(0.8, 0.1, 0.1), Color(0.9, 0.85, 0.7), Color(0.2, 0.3, 0.6), Color(0.3, 0.5, 0.3), Color(0.85, 0.85, 0.85)]
+	for i in 6:
+		var cx := -14 + i * 5.5
+		var cm := mat(car_cols[i % car_cols.size()])
+		deco(Vector3(1.7, 0.6, 3.8), Vector3(cx, gy + 0.55, 24.5), cm)
+		deco(Vector3(1.5, 0.5, 2.0), Vector3(cx, gy + 1.1, 24.3), mat(Color(0.5, 0.65, 0.8, 0.9)))
+	# stromy
+	var bark := mat(Color(0.35, 0.25, 0.15))
+	var leaves := mat(Color(0.2, 0.45, 0.18))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 26:
+		var p := Vector3(rng.randf_range(-40, 40), gy, rng.randf_range(28, 45))
+		if i < 8:
+			p = Vector3(rng.randf_range(-12, 12), gy, rng.randf_range(15.5, 16.5) if false else 16.0)
+			p.x = -12 + i * 3.4
+		var h := rng.randf_range(3, 6)
+		deco(Vector3(0.3, h, 0.3), p + Vector3(0, h / 2, 0), bark)
+		var cs := MeshInstance3D.new()
+		var sp := SphereMesh.new()
+		sp.radius = rng.randf_range(1.2, 2.2)
+		sp.height = sp.radius * 2.2
+		cs.mesh = sp
+		cs.material_override = leaves
+		cs.position = p + Vector3(0, h + sp.radius * 0.6, 0)
+		add_child(cs)
+	# sousední paneláky s okny
+	var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.82, 0.8, 0.74))
+	for xx in range(3, 13):
+		for yy in range(4, 12):
+			img.set_pixel(xx, yy, Color(0.35, 0.45, 0.55))
+	var pm := StandardMaterial3D.new()
+	pm.albedo_texture = ImageTexture.create_from_image(img)
+	pm.uv1_triplanar = true
+	pm.uv1_scale = Vector3(0.33, 0.33, 0.33)
+	pm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	for b in [[-45, 85, 40, 36], [25, 95, 30, 45], [75, 70, 14, 42], [-80, 10, 14, 39], [80, -15, 14, 36], [0, -70, 40, 42]]:
+		deco(Vector3(b[2], b[3], 12), Vector3(b[0], gy + b[3] / 2, b[1]), pm)
+	# fasáda našeho domu zvenku: střecha s atikou
+	deco(Vector3(14.4, 0.6, 16.4), Vector3(0, (N + 1) * H + 0.5, 4.8), mat(Color(0.5, 0.5, 0.5)))
 
 func _cellar(y: float) -> void:
 	# sklepní kóje z laťek s hromadou harampádí
@@ -493,8 +626,6 @@ func _machine_room() -> void:
 	sb(Vector3(0.1, H, 3.8), Vector3(-3, y + H / 2, -1.1), m_wall)
 	sb(Vector3(0.1, H, 3.8), Vector3(3, y + H / 2, -1.1), m_wall)
 	sb(Vector3(6, H, 0.1), Vector3(0, y + H / 2, -3.0), m_wall)
-	sb(Vector3(4, H, 0.1), Vector3(-5, y + H / 2, 0.85), m_wall)
-	sb(Vector3(4, H, 0.1), Vector3(5, y + H / 2, 0.85), m_wall)
 	sb(Vector3(14, 0.2, 16), Vector3(0, y + H + 0.1, 5), m_wall)
 	# motor s převodovkou a žlutým kladkovým kolem (podle fotky)
 	motor_nodes.append(sb(Vector3(1.8, 0.35, 0.7), Vector3(-0.5, y + 0.17, -0.48), m_grey))
@@ -663,13 +794,15 @@ func _ui() -> void:
 	status.add_theme_constant_override("outline_size", 5)
 	cl.add_child(status)
 	var help := Label.new()
-	help.text = "WASD chůze · myš rozhled · LMB/E použít · R reset mapy · Esc myš"
+	help.text = "WASD chůze · myš rozhled · LMB/E použít · RMB/F nástroj (sekera/klíč) · R reset · Esc myš"
 	help.position = Vector2(10, 10)
 	help.modulate = Color(1, 1, 1, 0.6)
 	cl.add_child(help)
 
 # ---------------------------------------------------------------- dotykové ovládání
 var joy_knob: Panel
+var tool_btn: Panel
+var tool_lbl: Label
 var was_inside := false
 var touch_layer: CanvasLayer
 
@@ -713,6 +846,16 @@ func _layout_touch() -> void:
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	b.add_child(l)
 	player.use_rect = Rect2(b.position, b.size)
+	tool_btn = _round_panel(150, Color(0.7, 0.2, 0.1, 0.85), Color(0.25, 0.1, 0.05))
+	tool_btn.position = Vector2(vs.x - 235, vs.y - 470)
+	touch_layer.add_child(tool_btn)
+	tool_lbl = Label.new()
+	tool_lbl.size = tool_btn.size
+	tool_lbl.add_theme_font_size_override("font_size", 24)
+	tool_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tool_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tool_btn.add_child(tool_lbl)
+	player.tool_rect = Rect2(tool_btn.position, tool_btn.size)
 	var rb := _round_panel(110, Color(0.6, 0.1, 0.1, 0.8), Color(0.2, 0.2, 0.2))
 	rb.position = Vector2(vs.x - 140, 170)
 	touch_layer.add_child(rb)
@@ -1129,26 +1272,36 @@ func _escape() -> void:
 	player.velocity = Vector3.ZERO
 	say("Prolezl jsi rozbitým oknem, po vodítkách šachty ses dostal k dveřím a odjistil je zevnitř. Jsi v patře %s. Utíkej po schodech!" % fl(f), 6)
 
+## nástroj (F / pravé tlačítko / tlačítko na mobilu): klíč má přednost před sekerou
+func _on_tool(act: Array) -> void:
+	var k := _part_key(act)
+	if has_wrench:
+		if k != "":
+			_wrench_part(k)
+		else:
+			say("Klíčem tady není co povolit.")
+	elif has_axe:
+		if act[0] == "escape":
+			_escape()
+		elif act[0] in ["door", "gate", "go", "call", "stop", "repair", "motor", "light"]:
+			_hit(act)
+		else:
+			say("Sekáš do prázdna.")
+	else:
+		say("Nemáš nástroj – sekera a klíč visí v přízemí u výtahu.")
+
 func _on_act(act: Array) -> void:
 	if act[0] == "escape":
 		_escape()
 		return
-	if has_wrench:
-		var k := _part_key(act)
-		if k != "":
-			_wrench_part(k)
-			return
-	if act[0] in ["motor", "light"] and not has_axe:
-		say("Na tohle potřebuješ montážní klíč (visí v přízemí vedle sekery).")
+	if act[0] in ["motor", "light"]:
+		say("Tohle se jen tak nepoužívá – s klíčem nebo sekerou zmáčkni NÁSTROJ (F / pravé tlačítko).")
 		return
 	if act[0] == "call" and parts["ind:%d" % act[1]] == GONE:
 		say("Přivolávač tu chybí – každé patro se musí osadit ručně (krabice ve sklepě -2).")
 		return
 	if act[0] in ["go", "stop"] and parts["panel"] == GONE:
 		say("Panel je demontovaný, z díry trčí dráty.")
-		return
-	if has_axe and act[0] in ["door", "gate", "go", "call", "stop", "repair", "motor", "light"]:
-		_hit(act)
 		return
 	match act[0]:
 		"call":
@@ -1831,6 +1984,12 @@ func _process(delta: float) -> void:
 		joy_knob.position = player.joy_center + player.touch_move * 90 - Vector2(50, 50)
 	var c: Object = player.looked_at()
 	hint.text = ("[E] " + c.get_meta("hint")) if c else ""
+	if c and (has_axe or has_wrench):
+		hint.text += "   [F] " + ("šroubovat" if has_wrench else "sekat")
+	if tool_btn:
+		tool_btn.visible = has_axe or has_wrench
+		player.tool_rect = Rect2(tool_btn.position, tool_btn.size) if tool_btn.visible else Rect2()
+		tool_lbl.text = "ŠROUBOVAT" if has_wrench else "SEKAT"
 	if msg_time > 0:
 		msg_time -= delta
 		if msg_time <= 0:
