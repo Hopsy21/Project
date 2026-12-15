@@ -22,3 +22,9 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - 4× STOP během 3 s: brzda povolí, kabina spadne volným pádem na dno a rozbije se (hráč přežije).
 - Rozsekáš-li motor, kabina spadne; pád z velké výšky nebo bez motoru zapálí sklep (-2).
 - Šachta stojí volně v chodbě (pletivo vidět ze všech stran); okna bytů jsou skutečná – venku obloha, ulice, auta, stromy a sídliště.
+
+## Panelák A+B
+- Vchod s venkovním schodištěm a vchodovými dveřmi (A i B)
+- Sekce B vedle A, společný sklep (průchod) a společná střecha
+- Přístup na střechu po schodišti
+- Vylepšený sklep (kóje, trubky, žárovky) a prádelna
