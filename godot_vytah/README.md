@@ -28,3 +28,11 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - Sekce B vedle A, společný sklep (průchod) a společná střecha
 - Přístup na střechu po schodišti
 - Vylepšený sklep (kóje, trubky, žárovky) a prádelna
+
+## Panelák A–D
+- 4 vchody vedle sebe = jeden dlouhý obdélníkový panelák s břízolitovou fasádou, spárami panelů a barevnými pásy pod okny; teraco podlahy
+- A: Transporta TOV 250 (rozebíratelná, jezdí i při požáru)
+- B: funkční Transporta, C: hotový výtah mimo provoz – rekonstrukce (servisní spínač v přízemí), D: KONE s automatickými posuvnými dveřmi (při požáru požární režim)
+- Společný sklep: -2 sklepy + HUP/HUV, prádelna (B), dílna (C); -1 sklepy
+- Díly výtahů jsou v dílně údržbáře vedle strojovny nahoře
+- Požár vzniká jen zapalovačem (u výtahu A v přízemí)

@@ -44,6 +44,7 @@ var burn_by_floor := {}      # patro -> [MeshInstance3D]
 var has_ext := false
 var repairing := false
 var has_axe := false
+var has_lighter := false
 var door_glass: Array = []     # sklo dveří v každém patře (dá se rozbít)
 var style := 0
 const STYLES := [
@@ -93,6 +94,7 @@ const PART_NAMES := {
 }
 
 var m_wall: StandardMaterial3D
+var m_facade: StandardMaterial3D
 var m_wall_low: StandardMaterial3D
 var m_floor: StandardMaterial3D
 var m_mesh: StandardMaterial3D
@@ -110,6 +112,9 @@ var m_stairs: StandardMaterial3D
 # ---------------------------------------------------------------- build
 var P: Node3D               # kam se právě staví (dům A = self, dům B = posunutý uzel)
 var bnode: Node3D
+const SECTIONS := 4
+const LETTERS := ["A", "B", "C", "D"]
+var lifts: Array = []
 
 func _ready() -> void:
 	randomize()
@@ -122,7 +127,8 @@ func _ready() -> void:
 		_floor(f)
 	_stairs()
 	_roof()
-	_section_b()
+	for i in range(1, SECTIONS):
+		_section(i)
 	_outside()
 	_shaft()
 	_machine_room()
@@ -153,12 +159,13 @@ func _ready() -> void:
 	t.autostart = true
 	t.timeout.connect(_tick)
 	add_child(t)
-	say("Přízemí paneláku (2 podzemní + 12 pater). Sklad dílů je v -1, sklep v -2. Hnědé dveře s drátěným sklem, POZOR VÝTAH. Zmáčkni VOLAT.", 6)
+	say("Přízemí paneláku A (vchody A–D, 2 podzemní + 12 pater). Díly výtahů jsou v dílně údržbáře u strojovny nahoře. Požár zapálíš jen zapalovačem u výtahu. Zmáčkni VOLAT.", 7)
 
 func _materials() -> void:
 	m_wall = mat(Color(0.86, 0.82, 0.68))
 	m_wall_low = mat(Color(0.35, 0.5, 0.42))        # olejový sokl
-	m_floor = mat(Color(0.5, 0.45, 0.4))
+	m_floor = _noise_mat(Color(0.55, 0.5, 0.45), 1.3, 64, 0.0)      # teraco s kamínky
+	m_facade = _noise_mat(Color(0.78, 0.74, 0.62), 0.33, 64, 1.0)    # břízolit s panelovými spárami
 	m_frame = mat(Color(0.55, 0.33, 0.14))          # hnědý lak
 	m_frame.roughness = 0.5
 	m_btn = mat(Color(0.75, 0.75, 0.72))
@@ -180,6 +187,28 @@ func _materials() -> void:
 	m_glass = _grid_mat(Color(0.82, 0.86, 0.84, 0.55), Color(0.35, 0.35, 0.33, 0.8), 1, 40, BaseMaterial3D.TRANSPARENCY_ALPHA)
 	m_glass.roughness = 0.15
 	m_glass.metallic_specular = 0.8
+
+## retro textura: zrnitý povrch (teraco/břízolit), volitelně spáry panelů
+func _noise_mat(base: Color, sc: float, n: int, seams: float) -> StandardMaterial3D:
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = n + int(seams)
+	for x in n:
+		for y in n:
+			var c := base.darkened(rng.randf_range(-0.08, 0.12))
+			if rng.randf() < 0.06:
+				c = [Color(0.9, 0.88, 0.8), Color(0.3, 0.28, 0.25), Color(0.6, 0.4, 0.3)][rng.randi() % 3]
+			if seams > 0 and (x < 2 or y < 2):
+				c = base.darkened(0.45)
+			if seams > 0 and y >= n - 6 and x % 8 < 1:
+				c = base.darkened(0.25)   # stékající šmouhy pod spárou
+			img.set_pixel(x, y, c)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3(sc, sc, sc)
+	m.roughness = 0.95
+	return m
 
 func _grid_mat(bg: Color, line: Color, w: int, sc: float, tr) -> StandardMaterial3D:
 	var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
@@ -314,7 +343,7 @@ func _floor_rest(f: int) -> void:
 			sb(Vector3(0.1, H, 5.35), Vector3(7, y + H / 2, 1.325), m_wall)
 			sb(Vector3(0.1, H, 3.75), Vector3(7, y + H / 2, 7.075), m_wall)
 			sb(Vector3(0.1, H - 2.1, 1.2), Vector3(7, y + 2.1 + (H - 2.1) / 2, 4.6), m_wall)
-			add_child(lbl("◄ VCHOD A   |   VCHOD B ►", Vector3(6.9, y + 2.4, 4.6), 0.004, Color(0.15, 0.15, 0.15)))
+			add_child(lbl("◄ VCHOD A   |   VCHOD B, C, D ►", Vector3(6.9, y + 2.4, 4.6), 0.004, Color(0.15, 0.15, 0.15)))
 			get_child(get_child_count() - 1).rotation.y = -PI / 2
 		else:
 			sb(Vector3(0.1, H, 10.3), Vector3(s * 7, y + H / 2, 3.8), m_wall)
@@ -328,7 +357,10 @@ func _floor_rest(f: int) -> void:
 		sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_wall)
 	if f == 0:
 		_cellar(y)
-	add_child(lbl("STROJOVNA" if top else (fl(f) + ". PP – SKLEP" if f == 0 else (fl(f) + ". PP – SKLAD DÍLŮ" if f == 1 else fl(f) + ". NP")), Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
+		_utilities(y)
+	elif f == 1:
+		_cellar(y, 33)
+	add_child(lbl("STROJOVNA" if top else (fl(f) + ". PP – SKLEP, HUP, HUV" if f == 0 else (fl(f) + ". PP – SKLEPY" if f == 1 else fl(f) + ". NP")), Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
 	var l := OmniLight3D.new()
 	l.position = Vector3(0, y + 2.7, 3.5)
 	l.light_color = Color(1, 0.85, 0.6)
@@ -452,6 +484,16 @@ func _axe() -> void:
 	a.add_child(lbl("SEKERA", Vector3(0, -0.38, 0.02), 0.002, Color.WHITE))
 	a.set_meta("act", ["axe"])
 	a.set_meta("hint", "Požární sekera")
+	# zapalovač – požár jen na vyžádání
+	var z := Area3D.new()
+	z.position = Vector3(3.3, GROUND * H + 1.2, -1.2)
+	add_child(z)
+	part(z, Vector3(0.35, 0.35, 0.03), Vector3(0, 0, -0.03), mat(Color(0.2, 0.2, 0.2)), false)
+	part(z, Vector3(0.06, 0.14, 0.03), Vector3(0, 0, 0), mat(Color(0.9, 0.5, 0.1)), false)
+	z.add_child(lbl("ZAPALOVAČ\n(simulace požáru)", Vector3(0, -0.28, 0.02), 0.0015, Color(0.1, 0.1, 0.1)))
+	shape(z, Vector3(0.35, 0.4, 0.1), Vector3.ZERO)
+	z.set_meta("act", ["lighter"])
+	z.set_meta("hint", "Zapalovač – zapálit požár")
 
 const SURNAMES := ["Novák", "Svoboda", "Dvořák", "Černý", "Procházka", "Kučera", "Veselý", "Horák", "Němec", "Pokorný", "Marek", "Pospíšil", "Hájek", "Jelínek", "Král", "Růžička", "Beneš", "Fiala"]
 var flat_doors: Array = []
@@ -504,10 +546,12 @@ func _flats(f: int, top: bool) -> void:
 		wx.append(c + 0.9)
 	wx.append(7.0)
 	for i in range(0, wx.size(), 2):
-		sb(Vector3(wx[i + 1] - wx[i], H, 0.12), Vector3((wx[i] + wx[i + 1]) / 2, y + H / 2, 12.55), m_wall)
+		sb(Vector3(wx[i + 1] - wx[i], H, 0.12), Vector3((wx[i] + wx[i + 1]) / 2, y + H / 2, 12.55), m_facade)
 	for c in cxs:
-		sb(Vector3(1.8, 0.85, 0.12), Vector3(c, y + 0.425, 12.55), m_wall)
-		sb(Vector3(1.8, H - 2.25, 0.12), Vector3(c, y + 2.25 + (H - 2.25) / 2, 12.55), m_wall)
+		sb(Vector3(1.8, 0.85, 0.12), Vector3(c, y + 0.425, 12.55), m_facade)
+		sb(Vector3(1.8, H - 2.25, 0.12), Vector3(c, y + 2.25 + (H - 2.25) / 2, 12.55), m_facade)
+		# barevný pás pod okny – typický retro panelák
+		deco(Vector3(1.9, 0.5, 0.02), Vector3(c, y + 0.5, 12.62), [mat(Color(0.75, 0.3, 0.15)), mat(Color(0.2, 0.45, 0.6)), mat(Color(0.85, 0.65, 0.2))][f % 3])
 		sb(Vector3(1.8, 1.4, 0.02), Vector3(c, y + 1.55, 12.55), m_winglass)
 		for fx in [-0.9, 0.0, 0.9]:
 			deco(Vector3(0.06, 1.4, 0.1), Vector3(c + fx, y + 1.55, 12.55), m_door_wood)
@@ -582,15 +626,15 @@ func _flats(f: int, top: bool) -> void:
 			deco(Vector3(0.5, 0.35, 0.01), Vector3(pic[0], y + 1.7, pic[1] - 0.012), mat(Color(rng.randf(), rng.randf() * 0.6 + 0.3, rng.randf())))
 
 ## střecha domu A (P = self) nebo B: deska s otvorem pro poslední rameno schodů, atika, antény
-func _roof() -> void:
+func _roof(sides: Array = [-7.0]) -> void:
 	var y := (N + 1) * H
 	_slab(N + 1)
 	sb(Vector3(14, 0.2, 3.6), Vector3(0, y - 0.1, 10.75), m_floor)
 	var att := mat(Color(0.55, 0.55, 0.53))
 	sb(Vector3(14.1, 1.0, 0.15), Vector3(0, y + 0.5, 12.6), att)
 	sb(Vector3(14.1, 1.0, 0.15), Vector3(0, y + 0.5, -1.35), att)
-	var side := -7.0 if P == self else 7.0
-	sb(Vector3(0.15, 1.0, 14), Vector3(side, y + 0.5, 5.6), att)
+	for side in sides:
+		sb(Vector3(0.15, 1.0, 14), Vector3(side, y + 0.5, 5.6), att)
 	for i in 3:
 		var ax := -4.0 + i * 3.5
 		deco(Vector3(0.04, 2.0, 0.04), Vector3(ax, y + 1.0, 10.5), m_grey)
@@ -601,53 +645,57 @@ func _roof() -> void:
 	P.add_child(lbl("STŘECHA – pozor, nepřelézat atiku!", Vector3(-6.0, y + 1.2, 2.5), 0.004, Color(0.6, 0.1, 0.1)))
 
 ## druhá polovina paneláku: vchod B se schodištěm, byty a nefunkčním výtahem
-func _section_b() -> void:
+func _section(i: int) -> void:
+	var L: String = LETTERS[i]
+	var last := i == SECTIONS - 1
 	bnode = Node3D.new()
-	bnode.position = Vector3(14, 0, 0)
+	bnode.position = Vector3(14 * i, 0, 0)
 	add_child(bnode)
 	P = bnode
 	sb(Vector3(14, 0.2, 14), Vector3(0, -0.1, 3), m_floor)
-	var sh := N * H
 	for f in N + 1:
 		var y := f * H
 		var top := f == N
 		_slab(f)
-		sb(Vector3(0.1, H, 10.3), Vector3(7, y + H / 2, 3.8), m_wall)
+		if f < GROUND and not last:
+			# společné podzemí: průchod do dalšího vchodu
+			sb(Vector3(0.1, H, 5.35), Vector3(7, y + H / 2, 1.325), m_wall)
+			sb(Vector3(0.1, H, 3.75), Vector3(7, y + H / 2, 7.075), m_wall)
+			sb(Vector3(0.1, H - 2.1, 1.2), Vector3(7, y + 2.1 + (H - 2.1) / 2, 4.6), m_wall)
+			var sg := lbl("◄ VCHOD %s   |   VCHOD %s ►" % [L, LETTERS[i + 1]], Vector3(6.9, y + 2.4, 4.6), 0.004, Color(0.15, 0.15, 0.15))
+			sg.rotation.y = -PI / 2
+			P.add_child(sg)
+		else:
+			sb(Vector3(0.1, H, 10.3), Vector3(7, y + H / 2, 3.8), m_wall)
 		if top:
 			sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, -1.3), m_wall)
 		else:
-			_back_wall(f, "VCHOD B")
+			_back_wall(f, "VCHOD " + L)
 		if f >= GROUND:
 			_flats(f, top)
 		else:
 			sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_wall)
 		if f == 0:
-			_cellar(y, 5)
+			match i:
+				1: _laundry(y)
+				2: _workshop(y)
+				_: _cellar(y, 1 + i * 4)
 		elif f == 1:
-			_laundry(y)
+			_cellar(y, 33 + i * 4)
 		var name_ := "STŘECHA ↑" if top else (fl(f) + ". PP" if f < GROUND else fl(f) + ". NP")
-		P.add_child(lbl("VCHOD B · " + name_, Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
+		P.add_child(lbl("VCHOD %s · %s" % [L, name_], Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
 		var l := OmniLight3D.new()
 		l.position = Vector3(0, y + 2.7, 3.5)
 		l.light_color = Color(1, 0.85, 0.6)
 		l.omni_range = 8
 		P.add_child(l)
-		if not top:
-			# šachta výtahu B – rozebraná, mimo provoz
-			sb(Vector3(0.82, 2.1, 0.04), Vector3(0, y + 1.05, 0.78), m_mesh)
-			sb(Vector3(0.9, 0.06, 0.06), Vector3(0, y + 2.13, 0.8), m_frame)
-			deco(Vector3(0.5, 0.2, 0.02), Vector3(0, y + 1.4, 0.82), mat(Color(0.9, 0.85, 0.2)))
-			P.add_child(lbl("MIMO PROVOZ", Vector3(0, y + 1.4, 0.835), 0.002, Color.BLACK))
-			sb(Vector3(0.38, H, 0.04), Vector3(-0.6, y + H / 2, 0.78), m_mesh)
-			sb(Vector3(0.38, H, 0.04), Vector3(0.6, y + H / 2, 0.78), m_frame)
-			sb(Vector3(0.82, H - 2.1, 0.04), Vector3(0, y + 2.1 + (H - 2.1) / 2, 0.78), m_mesh)
-	sb(Vector3(0.05, sh, 1.95), Vector3(-0.8, sh / 2, -0.2), m_mesh)
-	sb(Vector3(0.05, sh, 1.95), Vector3(0.8, sh / 2, -0.2), m_mesh)
-	sb(Vector3(1.6, sh, 0.05), Vector3(0, sh / 2, -1.17), m_mesh)
-	sb(Vector3(1.7, 0.2, 2.1), Vector3(0, sh - 0.1, -0.25), m_floor)
-	deco(Vector3(1.4, 2.4, 1.4), Vector3(0, 1.2, 0), mat(Color(0.3, 0.28, 0.25)))   # stará kabina na dně
+	var lift := Node3D.new()
+	lift.set_script(load("res://lift.gd"))
+	bnode.add_child(lift)
+	lift.build(self, L, ["", "transporta", "service", "kone"][i])
+	lifts.append(lift)
 	_stairs()
-	_roof()
+	_roof([7.0] if last else [])
 	P = self
 
 func _outside() -> void:
@@ -655,19 +703,23 @@ func _outside() -> void:
 	var grass := mat(Color(0.32, 0.5, 0.25))
 	# pevný trávník kolem obou polovin domu (x -7..21, z -1.3..12.55)
 	sb(Vector3(200, 0.4, 260), Vector3(-107.1, gy - 0.2, 0), grass)
-	sb(Vector3(200, 0.4, 260), Vector3(121.1, gy - 0.2, 0), grass)
-	sb(Vector3(28.2, 0.4, 120), Vector3(7, gy - 0.2, 72.6), grass)
-	sb(Vector3(28.2, 0.4, 120), Vector3(7, gy - 0.2, -61.35), grass)
+	sb(Vector3(200, 0.4, 260), Vector3(149.1, gy - 0.2, 0), grass)
+	sb(Vector3(56.2, 0.4, 120), Vector3(21, gy - 0.2, 72.6), grass)
+	sb(Vector3(56.2, 0.4, 120), Vector3(21, gy - 0.2, -61.35), grass)
 	# sokl domu
 	var plinth := mat(Color(0.45, 0.45, 0.43))
-	deco(Vector3(28.3, 0.7, 0.1), Vector3(7, gy + 0.25, 12.62), plinth)
-	deco(Vector3(28.3, 0.7, 0.1), Vector3(7, gy + 0.25, -1.37), plinth)
+	deco(Vector3(56.3, 0.7, 0.1), Vector3(21, gy + 0.25, 12.68), plinth)
+	deco(Vector3(56.3, 0.7, 0.1), Vector3(21, gy + 0.25, -1.37), plinth)
 	deco(Vector3(0.1, 0.7, 14), Vector3(-7.07, gy + 0.25, 5.6), plinth)
-	deco(Vector3(0.1, 0.7, 14), Vector3(21.07, gy + 0.25, 5.6), plinth)
+	deco(Vector3(0.1, 0.7, 14), Vector3(49.07, gy + 0.25, 5.6), plinth)
+	# štítové stěny s břízolitem
+	var eh := (N + 1) * H - gy + 1.0
+	for ex in [-7.08, 49.08]:
+		deco(Vector3(0.02, eh, 13.9), Vector3(ex, gy + eh / 2, 5.6), m_facade)
 	# chodník za domem ke vchodům a kolem domu k ulici
 	var walk := mat(Color(0.6, 0.6, 0.58))
-	deco(Vector3(32, 0.03, 1.6), Vector3(7, gy + 0.01, -4.3), walk)
-	deco(Vector3(1.6, 0.03, 23), Vector3(22.8, gy + 0.01, 7.2), walk)
+	deco(Vector3(60, 0.03, 1.6), Vector3(21, gy + 0.01, -4.3), walk)
+	deco(Vector3(1.6, 0.03, 23), Vector3(50.8, gy + 0.01, 7.2), walk)
 	deco(Vector3(1.6, 0.03, 23), Vector3(-8.8, gy + 0.01, 7.2), walk)
 	deco(Vector3(1.4, 0.8, 0.4), Vector3(0, gy + 0.4, -5.6), mat(Color(0.4, 0.28, 0.16)))    # lavička
 	# chodník, silnice, parkoviště
@@ -712,7 +764,7 @@ func _outside() -> void:
 	pm.uv1_triplanar = true
 	pm.uv1_scale = Vector3(0.33, 0.33, 0.33)
 	pm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	for b in [[-45, 85, 40, 36], [25, 95, 30, 45], [75, 70, 14, 42], [-80, 10, 14, 39], [80, -15, 14, 36], [0, -70, 40, 42]]:
+	for b in [[-45, 85, 40, 36], [45, 95, 30, 45], [95, 70, 14, 42], [-80, 10, 14, 39], [100, -15, 14, 36], [20, -70, 40, 42]]:
 		deco(Vector3(b[2], b[3], 12), Vector3(b[0], gy + b[3] / 2, b[1]), pm)
 	# fasáda našeho domu zvenku: střecha s atikou
 
@@ -731,7 +783,7 @@ func _cellar(y: float, first := 1) -> void:
 	# uzávěr vody s červeným kolečkem
 	deco(Vector3(0.1, 2.6, 0.1), Vector3(6.85, y + 1.3, 1.0), pipe)
 	deco(Vector3(0.05, 0.3, 0.3), Vector3(6.78, y + 1.2, 1.0), mat(Color(0.8, 0.1, 0.1)))
-	P.add_child(lbl("HLAVNÍ UZÁVĚR VODY", Vector3(6.9, y + 1.6, 1.0), 0.0025, Color(0.1, 0.1, 0.4)))
+	P.add_child(lbl("HUV – HLAVNÍ UZÁVĚR VODY", Vector3(6.9, y + 1.6, 1.0), 0.0025, Color(0.1, 0.1, 0.4)))
 	P.get_child(P.get_child_count() - 1).rotation.y = -PI / 2
 	# holé žárovky
 	for lx in [-2.0, 3.5]:
@@ -784,6 +836,7 @@ func _cellar(y: float, first := 1) -> void:
 ## prádelna a sušárna (B, -1)
 func _laundry(y: float) -> void:
 	P.add_child(lbl("PRÁDELNA A SUŠÁRNA", Vector3(3.5, y + 2.4, 8.88), 0.006, Color(0.2, 0.2, 0.2)))
+	P.get_child(P.get_child_count() - 1).rotation.y = PI
 	for i in 3:
 		furn(Vector3(0.6, 0.85, 0.6), Vector3(1.5 + i * 0.8, y + 0.42, 8.5), mat(Color(0.92, 0.92, 0.88)))
 		deco(Vector3(0.35, 0.35, 0.01), Vector3(1.5 + i * 0.8, y + 0.5, 8.19), mat(Color(0.2, 0.25, 0.3)))
@@ -837,7 +890,9 @@ func _shaft() -> void:
 func _machine_room() -> void:
 	var y := N * H
 	sb(Vector3(6, 0.2, 3.8), Vector3(0, y - 0.1, -1.1), m_floor)
-	sb(Vector3(0.1, H, 3.8), Vector3(-3, y + H / 2, -1.1), m_wall)
+	sb(Vector3(0.1, H, 0.4), Vector3(-3, y + H / 2, -2.8), m_wall)
+	sb(Vector3(0.1, H, 2.4), Vector3(-3, y + H / 2, -0.4), m_wall)
+	sb(Vector3(0.1, H - 2.1, 1.0), Vector3(-3, y + 2.1 + (H - 2.1) / 2, -2.1), m_wall)
 	sb(Vector3(0.1, H, 3.8), Vector3(3, y + H / 2, -1.1), m_wall)
 	sb(Vector3(6, H, 0.1), Vector3(0, y + H / 2, -3.0), m_wall)
 	sb(Vector3(6, 0.2, 1.75), Vector3(0, y + H - 0.1, -2.15), m_wall)
@@ -891,7 +946,7 @@ func _machine_room() -> void:
 	rv.set_meta("hint", "Rozvaděč – opravit výtah")
 	# rekonstrukční pult
 	var rk := Area3D.new()
-	rk.position = Vector3(-2.5, y + 1.0, -2.3)
+	rk.position = Vector3(-2.5, y + 1.0, -0.2)
 	add_child(rk)
 	part(rk, Vector3(0.4, 1.0, 0.8), Vector3.ZERO, mat(Color(0.3, 0.35, 0.5)), true)
 	var rkl := lbl("REKONSTRUKCE", Vector3(0.21, 0.3, 0), 0.0025, Color.WHITE)
@@ -1343,7 +1398,7 @@ func start_fire(pos = null, floor_i := -1) -> void:
 	if floor_i < 0:
 		floor_i = randi_range(GROUND, N - 1)
 	if pos == null:
-		pos = Vector3(randf_range(-6, 20), 0, randf_range(9.5, 12)) if randf() < 0.7 else Vector3(randf_range(1.5, 6) + (14.0 if randf() < 0.5 else 0.0), 0, randf_range(2, 7))
+		pos = Vector3(randf_range(-6, 48), 0, randf_range(9.5, 12)) if randf() < 0.7 else Vector3(randf_range(1.5, 6) + 14.0 * randi_range(0, SECTIONS - 1), 0, randf_range(2, 7))
 	var node := Node3D.new()
 	node.position = Vector3(pos.x, floor_i * H, pos.z)
 	add_child(node)
@@ -1372,9 +1427,12 @@ func start_fire(pos = null, floor_i := -1) -> void:
 	snd.autoplay = true
 	node.add_child(snd)
 	fires.append({"node": node, "floor": floor_i, "t": 0.0})
-	if moving:
-		_emergency_stop()
-	say("HOŘÍ! Požár v patře %s. Výtah se vypnul. Vezmi hasicí přístroj!" % fl(floor_i), 7)
+	if _old_school():
+		say("HOŘÍ! Požár v patře %s. Stará Transporta ale jede dál – vezmi hasicí přístroj!" % fl(floor_i), 7)
+	else:
+		if moving:
+			_emergency_stop()
+		say("HOŘÍ! Požár v patře %s. Moderní řízení výtah vypnulo. Vezmi hasicí přístroj!" % fl(floor_i), 7)
 
 ## oheň roste, okolí černá a hořlavé věci se rozpadají
 func _burn_step(fr: Dictionary) -> void:
@@ -1413,7 +1471,7 @@ func _burn_step(fr: Dictionary) -> void:
 		if randf() < 0.5 and fr.floor + 1 < N:
 			start_fire(Vector3(c.x + randf_range(-1, 1), 0, c.z), fr.floor + 1)   # kouř a plameny stoupají nahoru
 		else:
-			start_fire(Vector3(clampf(c.x + randf_range(-3, 3), -6.5, 20.5), 0, clampf(c.z + randf_range(-2, 2), 1.2, 12.2)), fr.floor)
+			start_fire(Vector3(clampf(c.x + randf_range(-3, 3), -6.5, 14.0 * SECTIONS - 7.5), 0, clampf(c.z + randf_range(-2, 2), 1.2, 12.2)), fr.floor)
 
 func _freefall() -> void:
 	if moving:
@@ -1440,7 +1498,7 @@ func _crash() -> void:
 	player.velocity.y = 2.0
 	if fall_from > 6 * H or parts["motor"] == GONE:
 		start_fire(Vector3(1.6, 0, 1.6), 0)   # rozbitá kabina na dně jiskří a chytne sklep
-	say("OBROVSKÁ RÁNA o dno šachty! Přežil jsi, ale výtah je na kusy. Vylez oknem, oprav ho v rozvaděči a namontuj nové díly z krabic ve sklepě.", 7)
+	say("OBROVSKÁ RÁNA o dno šachty! Přežil jsi, ale výtah je na kusy. Vylez oknem, oprav ho v rozvaděči a namontuj nové díly z dílny údržbáře u strojovny.", 7)
 
 func _emergency_stop() -> void:
 	moving = false
@@ -1489,6 +1547,11 @@ func _escape() -> void:
 
 ## nástroj (F / pravé tlačítko / tlačítko na mobilu): klíč má přednost před sekerou
 func _on_tool(act: Array) -> void:
+	if has_lighter:
+		var p: Vector3 = player.ray.get_collision_point() if player.ray.is_colliding() else player.global_position - player.global_transform.basis.z * 1.5
+		var fi := clampi(int(floor((player.global_position.y + 0.3) / H)), 0, N)
+		start_fire(Vector3(p.x, 0, p.z), fi)
+		return
 	var k := _part_key(act)
 	if has_wrench:
 		if k != "":
@@ -1506,6 +1569,9 @@ func _on_tool(act: Array) -> void:
 		say("Nemáš nástroj – sekera a klíč visí v přízemí u výtahu.")
 
 func _on_act(act: Array) -> void:
+	if act[0] == "lift":
+		act[1].handle(act[2], act[3])
+		return
 	if act[0] == "escape":
 		_escape()
 		return
@@ -1513,7 +1579,7 @@ func _on_act(act: Array) -> void:
 		say("Tohle se jen tak nepoužívá – s klíčem nebo sekerou zmáčkni NÁSTROJ (F / pravé tlačítko).")
 		return
 	if act[0] == "call" and parts["ind:%d" % act[1]] == GONE:
-		say("Přivolávač tu chybí – každé patro se musí osadit ručně (krabice ve sklepě -2).")
+		say("Přivolávač tu chybí – každé patro se musí osadit ručně (krabice v dílně údržbáře u strojovny).")
 		return
 	if act[0] in ["go", "stop"] and parts["panel"] == GONE:
 		say("Panel je demontovaný, z díry trčí dráty.")
@@ -1608,7 +1674,7 @@ func _on_act(act: Array) -> void:
 				say("Ruce máš plné – nejdřív díl odlož.")
 			else:
 				_set_carry({"kind": act[1], "mod": act[2]})
-				say("Bereš ze skladu: %s." % _kind_name(act[1], act[2]))
+				say("Bereš z dílny údržbáře: %s." % _kind_name(act[1], act[2]))
 		"pickup":
 			if carry:
 				say("Ruce máš plné.")
@@ -1617,9 +1683,17 @@ func _on_act(act: Array) -> void:
 				act[3].queue_free()
 				say("Zvedáš: %s." % _kind_name(act[1], act[2]))
 		"wrench":
+			has_lighter = false
 			has_wrench = not has_wrench
 			say("Bereš montážní klíč. Teď můžeš výtah rozebírat po dílech a montovat moderní náhrady." if has_wrench else "Vracíš nářadí.", 5)
+		"lighter":
+			has_lighter = not has_lighter
+			if has_lighter:
+				has_axe = false
+				has_wrench = false
+			say("Bereš zapalovač. NÁSTROJ (F / pravé tlačítko) = zapálit oheň tam, kam se díváš. Požár vznikne jen když ho zapálíš ty." if has_lighter else "Vracíš zapalovač.", 6)
 		"axe":
+			has_lighter = false
 			has_axe = not has_axe
 			say("Sundáš ze zdi požární sekeru. Teď můžeš do výtahu sekat (zpátky ji vrátíš tady)." if has_axe else "Vrátíš sekeru na místo.")
 		"rebuild":
@@ -1714,7 +1788,7 @@ func _hit(act: Array) -> void:
 	if moving and randf() < 0.4:
 		_breakdown()
 	if health <= 0:
-		say("Výtah je úplně zničený. Oprav ho v rozvaděči nebo přines nové díly ze skladu.", 5)
+		say("Výtah je úplně zničený. Oprav ho v rozvaděči nebo přines nové díly z dílny údržbáře u strojovny.", 5)
 
 # ---------------------------------------------------------------- fyzikální úlomky (ragdoll)
 var debris: Array = []
@@ -1868,24 +1942,70 @@ func _drop() -> void:
 var m_box: StandardMaterial3D
 
 func _store() -> void:
-	# krabice s díly ve sklepě (-2): sloupce = modely, řádky = druh dílu
+	# dílna údržbáře vedle strojovny (nahoře u motoru): regály s krabicemi dílů
 	m_box = mat(Color(0.72, 0.58, 0.38))
+	var y := N * H
+	var P0 = P
+	P = self
+	sb(Vector3(4, 0.2, 1.7), Vector3(-5, y - 0.1, -2.15), m_floor)
+	sb(Vector3(4, 0.2, 1.7), Vector3(-5, y + H - 0.1, -2.15), m_wall)
+	sb(Vector3(4, H, 0.1), Vector3(-5, y + H / 2, -3.0), m_wall)
+	sb(Vector3(0.1, H, 1.7), Vector3(-7, y + H / 2, -2.15), m_wall)
+	sb(Vector3(4, H, 0.1), Vector3(-5, y + H / 2, -1.3), m_wall)
+	var l := OmniLight3D.new()
+	l.position = Vector3(-5, y + 2.6, -2.1)
+	l.omni_range = 4
+	add_child(l)
+	add_child(lbl("DÍLNA ÚDRŽBÁŘE – DÍLY VÝTAHŮ\nTransporta · Helgos · KONE", Vector3(-5, y + 2.5, -2.94), 0.004, Color(0.2, 0.2, 0.2)))
 	var kinds := ["door", "gate", "panel", "light", "motor", "control", "ind"]
 	var models := [OLD, NEW, KONE]
-	add_child(lbl("KRABICE S DÍLY: Transporta · Helgos · KONE", Vector3(-2.3, 2.4, 1.0), 0.004, Color(0.2, 0.2, 0.2)))
 	for c in models.size():
+		deco(Vector3(3.9, 0.04, 0.5), Vector3(-5, y + c * 0.6, -2.7), m_wood)    # police regálu
 		for r in kinds.size():
 			var a := Area3D.new()
-			a.position = Vector3(-3.6 + c * 1.2, 0.2, 1.7 + r * 0.85)
+			a.position = Vector3(-6.65 + r * 0.55, y + 0.22 + c * 0.6, -2.7)
 			add_child(a)
 			part(a, Vector3(0.5, 0.4, 0.4), Vector3.ZERO, m_box, true)
 			part(a, Vector3(0.51, 0.08, 0.41), Vector3.ZERO, _kind_mat(models[c]), false)
 			var nm := _kind_name(kinds[r], models[c])
-			var l := lbl(nm.replace(" – ", "\n"), Vector3(0, 0.21, 0), 0.0012, Color(0.1, 0.1, 0.1))
-			l.rotation.x = -PI / 2
-			a.add_child(l)
+			var lb := lbl(nm.replace(" – ", "\n"), Vector3(0, 0, 0.21), 0.0011, Color(0.1, 0.1, 0.1))
+			a.add_child(lb)
 			a.set_meta("act", ["take", kinds[r], models[c]])
 			a.set_meta("hint", "Vzít krabici: " + nm)
+	P = P0
+
+## -2: plynové a vodní uzávěry (HUP, HUV) s potrubím
+func _utilities(y: float) -> void:
+	var gas := mat(Color(0.95, 0.8, 0.1))
+	gas.metallic = 0.4
+	deco(Vector3(0.1, 0.1, 9.5), Vector3(-6.85, y + 2.6, 4.0), gas)
+	deco(Vector3(0.1, 2.2, 0.1), Vector3(-6.85, y + 1.5, 1.2), gas)
+	deco(Vector3(0.25, 0.4, 0.35), Vector3(-6.8, y + 1.3, 1.2), mat(Color(0.6, 0.6, 0.6)))   # plynoměr
+	deco(Vector3(0.05, 0.08, 0.3), Vector3(-6.72, y + 1.0, 1.2), mat(Color(0.9, 0.1, 0.1)))  # páka HUP
+	var g := lbl("HUP – HLAVNÍ UZÁVĚR PLYNU", Vector3(-6.9, y + 1.8, 1.2), 0.0025, Color(0.6, 0.4, 0.0))
+	g.rotation.y = PI / 2
+	P.add_child(g)
+	for pz in [3.0, 3.3]:
+		deco(Vector3(0.14, 0.14, 0.14), Vector3(-6.8, y + 2.6, pz), mat(Color(0.3, 0.3, 0.3)))
+
+## -2 v C: dílna s ponkem
+func _workshop(y: float) -> void:
+	P.add_child(lbl("DÍLNA", Vector3(3.5, y + 2.4, 8.88), 0.006, Color(0.2, 0.2, 0.2)))
+	P.get_child(P.get_child_count() - 1).rotation.y = PI
+	furn(Vector3(3.0, 0.9, 0.8), Vector3(3.5, y + 0.45, 8.4), m_wood)              # ponk
+	deco(Vector3(0.2, 0.15, 0.15), Vector3(2.4, y + 0.98, 8.3), m_grey)             # svěrák
+	deco(Vector3(3.0, 1.2, 0.04), Vector3(3.5, y + 1.7, 8.9), mat(Color(0.4, 0.3, 0.2)))   # tabule na nářadí
+	for k in 7:
+		deco(Vector3(0.05, 0.3, 0.02), Vector3(2.3 + k * 0.4, y + 1.7, 8.86), m_grey)
+	furn(Vector3(0.8, 1.8, 0.5), Vector3(6.3, y + 0.9, 7.5), mat(Color(0.35, 0.45, 0.4)))   # skříň
+	deco(Vector3(0.6, 0.5, 0.4), Vector3(1.0, y + 0.25, 8.2), mat(Color(0.8, 0.2, 0.1)))     # kompresor
+	for pz in [2.0, 4.4]:
+		deco(Vector3(13.8, 0.12, 0.12), Vector3(0, y + 2.8, pz), m_grey)
+	var bl := OmniLight3D.new()
+	bl.position = Vector3(3.5, y + 2.5, 7.0)
+	bl.light_color = Color(0.9, 0.95, 1.0)
+	bl.omni_range = 6
+	P.add_child(bl)
 
 func _input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_R:
@@ -1943,7 +2063,7 @@ func _wrench_part(k: String) -> void:
 		_apply_part(k)
 		_set_carry({"kind": kind, "mod": st})
 		play("gate")
-		say("Povoluješ šrouby… odmontováno: %s. Neseš ho v rukou. Odlož ho a přines náhradu ze skladu v přízemí." % _part_name(k, st), 6)
+		say("Povoluješ šrouby… odmontováno: %s. Neseš ho v rukou. Odlož ho a přines náhradu z dílny údržbáře vedle strojovny." % _part_name(k, st), 6)
 	else:
 		if carry == null:
 			say("Tady chybí díl. Přines ho – nové i staré díly jsou ve skladu v přízemí.", 5)
@@ -2110,6 +2230,8 @@ func start(f: int) -> void:
 		p *= 0.2
 	if parts["motor"] == NEW:
 		p *= 0.5
+	if fires.size() > 0 and _old_school():
+		p = min(p, 0.08)   # při požáru Transporta jezdí – relé a motor to vydrží
 	if randf() < p and absf(cabin.position.y - f * H) > H:
 		break_at = lerpf(cabin.position.y, f * H, randf_range(0.3, 0.7))
 	if closing:
@@ -2143,8 +2265,6 @@ func _tick() -> void:
 		for fr in fires.duplicate():
 			_burn_step(fr)
 		health = max(health - fires.size() * 0.5, 0)
-	elif randf() < 1.0 / 300.0:   # zhruba jednou za 5 minut
-		start_fire()
 
 func _physics_process(delta: float) -> void:
 	if falling:
@@ -2199,12 +2319,14 @@ func _process(delta: float) -> void:
 		joy_knob.position = player.joy_center + player.touch_move * 90 - Vector2(50, 50)
 	var c: Object = player.looked_at()
 	hint.text = ("[E] " + c.get_meta("hint")) if c else ""
-	if c and (has_axe or has_wrench):
+	if has_lighter:
+		hint.text += "   [F] zapálit"
+	elif c and (has_axe or has_wrench):
 		hint.text += "   [F] " + ("šroubovat" if has_wrench else "sekat")
 	if tool_btn:
-		tool_btn.visible = has_axe or has_wrench
+		tool_btn.visible = has_axe or has_wrench or has_lighter
 		player.tool_rect = Rect2(tool_btn.position, tool_btn.size) if tool_btn.visible else Rect2()
-		tool_lbl.text = "ŠROUBOVAT" if has_wrench else "SEKAT"
+		tool_lbl.text = "ZAPÁLIT" if has_lighter else ("ŠROUBOVAT" if has_wrench else "SEKAT")
 	if msg_time > 0:
 		msg_time -= delta
 		if msg_time <= 0:
@@ -2228,6 +2350,8 @@ func _process(delta: float) -> void:
 		st += "\n🔥 POŽÁR – patro %s (%d ohňů)" % [_fire_floors(), fires.size()]
 	if has_ext:
 		st += "\nNeseš hasicí přístroj (%d×)" % ext_charge
+	if has_lighter:
+		st += "\nNeseš zapalovač 🔥"
 	if has_axe:
 		st += "\nNeseš sekeru 🪓"
 	if has_wrench:
