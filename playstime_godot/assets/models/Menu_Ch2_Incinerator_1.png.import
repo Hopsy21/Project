@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://djmhlm48gj2uq"
+path="res://.godot/imported/Menu_Ch2_Incinerator_1.png-a0a1e655b972d0cc2d41c6a13983b275.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "1ada176da65e7c7ea5a4773af3f45c1e"
+}
+
+[deps]
+
+source_file="res://assets/models/Menu_Ch2_Incinerator_1.png"
+dest_files=["res://.godot/imported/Menu_Ch2_Incinerator_1.png-a0a1e655b972d0cc2d41c6a13983b275.ctex"]
+
+[params]
+
+compress/mode=1
+compress/high_quality=false
+compress/lossy_quality=0.75
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

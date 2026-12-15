@@ -1,0 +1,309 @@
+keys,en,cs,de,ru,es
+PLAY,PLAY,HRÁT,SPIELEN,ИГРАТЬ,JUGAR
+CHAPTERS,CHAPTERS,KAPITOLY,KAPITEL,ГЛАВЫ,CAPÍTULOS
+SETTINGS,SETTINGS,NASTAVENÍ,EINSTELLUNGEN,НАСТРОЙКИ,AJUSTES
+CREDITS,CREDITS,TITULKY,CREDITS,АВТОРЫ,CRÉDITOS
+QUIT,QUIT,KONEC,BEENDEN,ВЫХОД,SALIR
+BACK,BACK,ZPĚT,ZURÜCK,НАЗАД,ATRÁS
+< BACK,< BACK,< ZPĚT,< ZURÜCK,< НАЗАД,< ATRÁS
+CONTINUE,CONTINUE,POKRAČOVAT,FORTSETZEN,ПРОДОЛЖИТЬ,CONTINUAR
+NEW GAME,NEW GAME,NOVÁ HRA,NEUES SPIEL,НОВАЯ ИГРА,NUEVA PARTIDA
+LOAD GAME,LOAD GAME,NAHRÁT HRU,SPIEL LADEN,ЗАГРУЗИТЬ,CARGAR PARTIDA
+No saved game yet,No saved game yet,Zatím žádná uložená hra,Noch kein Spielstand,Сохранений пока нет,Aún no hay partida guardada
+COMING SOON,COMING SOON,JIŽ BRZY,DEMNÄCHST,СКОРО,PRÓXIMAMENTE
+All chapters coming soon,All chapters coming soon,Všechny kapitoly již brzy,Alle Kapitel demnächst,Все главы скоро,Todos los capítulos próximamente
+Not available yet – coming soon!,Not available yet – coming soon!,Zatím nedostupné – již brzy!,Noch nicht verfügbar – demnächst!,Пока недоступно – скоро!,Aún no disponible – ¡próximamente!
+Chapter 4 is not available yet.,Chapter 4 is not available yet.,Kapitola 4 zatím není dostupná.,Kapitel 4 ist noch nicht verfügbar.,Глава 4 пока недоступна.,El capítulo 4 aún no está disponible.
+[ LOCKED ],[ LOCKED ],[ ZAMČENO ],[ GESPERRT ],[ ЗАКРЫТО ],[ BLOQUEADO ]
+LOCKED,LOCKED,ZAMČENO,GESPERRT,ЗАПЕРТО,CERRADO
+CHAPTER %d,CHAPTER %d,KAPITOLA %d,KAPITEL %d,ГЛАВА %d,CAPÍTULO %d
+CHAPTER 1,CHAPTER 1,KAPITOLA 1,KAPITEL 1,ГЛАВА 1,CAPÍTULO 1
+Chapter 4,Chapter 4,Kapitola 4,Kapitel 4,Глава 4,Capítulo 4
+CHAPTER 1 – THE MEOW,CHAPTER 1 – THE MEOW,KAPITOLA 1 – THE MEOW,KAPITEL 1 – THE MEOW,ГЛАВА 1 – THE MEOW,CAPÍTULO 1 – THE MEOW
+CHAPTER 2 – THE BROKEN TWINY,CHAPTER 2 – THE BROKEN TWINY,KAPITOLA 2 – THE BROKEN TWINY,KAPITEL 2 – THE BROKEN TWINY,ГЛАВА 2 – THE BROKEN TWINY,CAPÍTULO 2 – THE BROKEN TWINY
+CHAPTER 3 – SUBLEVEL HOPSY,CHAPTER 3 – SUBLEVEL HOPSY,KAPITOLA 3 – SUBLEVEL HOPSY,KAPITEL 3 – SUBLEVEL HOPSY,ГЛАВА 3 – SUBLEVEL HOPSY,CAPÍTULO 3 – SUBLEVEL HOPSY
+CHAPTER 4 – COMING SOON,CHAPTER 4 – COMING SOON,KAPITOLA 4 – JIŽ BRZY,KAPITEL 4 – DEMNÄCHST,ГЛАВА 4 – СКОРО,CAPÍTULO 4 – PRÓXIMAMENTE
+Chapter 1 – The Meow,Chapter 1 – The Meow,Kapitola 1 – The Meow,Kapitel 1 – The Meow,Глава 1 – The Meow,Capítulo 1 – The Meow
+Chapter 2 – The Broken Twiny,Chapter 2 – The Broken Twiny,Kapitola 2 – The Broken Twiny,Kapitel 2 – The Broken Twiny,Глава 2 – The Broken Twiny,Capítulo 2 – The Broken Twiny
+Chapter 3 – Sublevel Hopsy,Chapter 3 – Sublevel Hopsy,Kapitola 3 – Sublevel Hopsy,Kapitel 3 – Sublevel Hopsy,Глава 3 – Sublevel Hopsy,Capítulo 3 – Sublevel Hopsy
+To be continued in Chapter 2 – The Broken Twiny,To be continued in Chapter 2 – The Broken Twiny,Pokračování v kapitole 2 – The Broken Twiny,Fortsetzung in Kapitel 2 – The Broken Twiny,Продолжение в главе 2 – The Broken Twiny,Continuará en el capítulo 2 – The Broken Twiny
+— COMPLETE —,— COMPLETE —,— DOKONČENO —,— ABGESCHLOSSEN —,— ПРОЙДЕНО —,— COMPLETADO —
+— CHAPTERS —,— CHAPTERS —,— KAPITOLY —,— KAPITEL —,— ГЛАВЫ —,— CAPÍTULOS —
+— CHARACTERS —,— CHARACTERS —,— POSTAVY —,— FIGUREN —,— ПЕРСОНАЖИ —,— PERSONAJES —
+— CREATED BY —,— CREATED BY —,— VYTVOŘIL —,— ERSTELLT VON —,— СОЗДАТЕЛЬ —,— CREADO POR —
+— MUSIC —,— MUSIC —,— HUDBA —,— MUSIK —,— МУЗЫКА —,— MÚSICA —
+— ORIGINAL BY —,— ORIGINAL BY —,— ORIGINÁL OD —,— ORIGINAL VON —,— ОРИГИНАЛ —,— ORIGINAL DE —
+— SPECIAL THANKS —,— SPECIAL THANKS —,— ZVLÁŠTNÍ PODĚKOVÁNÍ —,— BESONDERER DANK —,— ОСОБАЯ БЛАГОДАРНОСТЬ —,— AGRADECIMIENTOS —
+EVERYONE WHO PLAYED,EVERYONE WHO PLAYED,"VŠEM, KDO HRÁLI","ALLEN, DIE GESPIELT","ВСЕМ, КТО ИГРАЛ",A TODOS LOS QUE JUGARON
+AND SUPPORTED THE GAME,AND SUPPORTED THE GAME,A PODPOŘILI HRU,UND DAS SPIEL UNTERSTÜTZT HABEN,И ПОДДЕРЖАЛ ИГРУ,Y APOYARON EL JUEGO
+MADE WITH GODOT ENGINE,MADE WITH GODOT ENGINE,VYTVOŘENO V GODOT ENGINE,ERSTELLT MIT GODOT ENGINE,СДЕЛАНО НА GODOT ENGINE,HECHO CON GODOT ENGINE
++PLAYS CO.  PRESENTS,+PLAYS CO.  PRESENTS,+PLAYS CO.  UVÁDÍ,+PLAYS CO.  PRÄSENTIERT,+PLAYS CO.  ПРЕДСТАВЛЯЕТ,+PLAYS CO.  PRESENTA
+LOADING,LOADING,NAČÍTÁNÍ,LADEN,ЗАГРУЗКА,CARGANDO
+LOADING...,LOADING...,NAČÍTÁNÍ...,LADEN...,ЗАГРУЗКА...,CARGANDO...
+Loading...,Loading...,Načítání...,Laden...,Загрузка...,Cargando...
+WARNING,WARNING,VAROVÁNÍ,WARNUNG,ПРЕДУПРЕЖДЕНИЕ,ADVERTENCIA
+GAME SAVING,GAME SAVING,UKLÁDÁNÍ HRY,SPIELSTAND,СОХРАНЕНИЕ ИГРЫ,GUARDADO
+"This game contains flashing lights, sudden loud sounds, jumpscares and VHS-style visual distortion that may affect players with photosensitive epilepsy or other sensitivities.
+
+If you feel dizzy, sick or uncomfortable, stop playing and take a break. Play in a well-lit room, keep a healthy distance from the screen and take regular breaks.
+
+The VHS effect can be turned off in SETTINGS > GRAPHICS.","This game contains flashing lights, sudden loud sounds, jumpscares and VHS-style visual distortion that may affect players with photosensitive epilepsy or other sensitivities.
+
+If you feel dizzy, sick or uncomfortable, stop playing and take a break. Play in a well-lit room, keep a healthy distance from the screen and take regular breaks.
+
+The VHS effect can be turned off in SETTINGS > GRAPHICS.","Tato hra obsahuje blikající světla, náhlé hlasité zvuky, lekačky a vizuální zkreslení ve stylu VHS, které mohou ovlivnit hráče s fotosenzitivní epilepsií nebo jinou citlivostí.
+
+Pokud se ti točí hlava, je ti špatně nebo nepříjemně, přestaň hrát a dej si pauzu. Hraj v dobře osvětlené místnosti, drž si odstup od obrazovky a pravidelně odpočívej.
+
+Efekt VHS lze vypnout v NASTAVENÍ > GRAFIKA.","Dieses Spiel enthält blinkende Lichter, plötzliche laute Geräusche, Jumpscares und VHS-Bildstörungen, die Spieler mit photosensitiver Epilepsie oder anderen Empfindlichkeiten beeinträchtigen können.
+
+Wenn dir schwindelig, übel oder unwohl wird, hör auf zu spielen und mach eine Pause. Spiele in einem gut beleuchteten Raum, halte Abstand zum Bildschirm und mache regelmäßig Pausen.
+
+Der VHS-Effekt kann unter EINSTELLUNGEN > GRAFIK deaktiviert werden.","Эта игра содержит мигающий свет, внезапные громкие звуки, скримеры и VHS-искажения изображения, которые могут повлиять на игроков с фоточувствительной эпилепсией или другой чувствительностью.
+
+Если у вас кружится голова, тошнит или вам некомфортно, прекратите игру и сделайте перерыв. Играйте в хорошо освещённой комнате, держитесь подальше от экрана и регулярно отдыхайте.
+
+Эффект VHS можно отключить в НАСТРОЙКИ > ГРАФИКА.","Este juego contiene luces parpadeantes, sonidos fuertes repentinos, sustos y distorsión visual estilo VHS que pueden afectar a jugadores con epilepsia fotosensible u otras sensibilidades.
+
+Si te sientes mareado, con náuseas o incómodo, deja de jugar y descansa. Juega en una habitación bien iluminada, mantén distancia de la pantalla y haz pausas regulares.
+
+El efecto VHS se puede desactivar en AJUSTES > GRÁFICOS."
+"This game uses an Autosave feature to save your progress.
+Do not close the application or turn off your device while the tape icon is displayed.","This game uses an Autosave feature to save your progress.
+Do not close the application or turn off your device while the tape icon is displayed.","Tato hra používá automatické ukládání postupu.
+Nezavírej aplikaci ani nevypínej zařízení, dokud je zobrazena ikona kazety.","Dieses Spiel speichert deinen Fortschritt automatisch.
+Schließe die App nicht und schalte dein Gerät nicht aus, solange das Kassettensymbol angezeigt wird.","Эта игра использует автосохранение.
+Не закрывайте приложение и не выключайте устройство, пока отображается значок кассеты.","Este juego usa guardado automático para guardar tu progreso.
+No cierres la aplicación ni apagues el dispositivo mientras se muestre el icono de la cinta."
+"2006. Years after the +Plays factory (est. 1979) was shut down, you return to find out what on earth happened here. On the stage of the main hall the beloved mascot Meow is still standing – and its eyes follow every step you take. Find the Electro and bring the power back.","2006. Years after the +Plays factory (est. 1979) was shut down, you return to find out what on earth happened here. On the stage of the main hall the beloved mascot Meow is still standing – and its eyes follow every step you take. Find the Electro and bring the power back.","2006. Roky poté, co byla továrna +Plays (zal. 1979) zavřena, se vracíš zjistit, co se tu proboha stalo. Na pódiu hlavní haly pořád stojí oblíbený maskot Meow – a jeho oči sledují každý tvůj krok. Najdi Electro a obnov napájení.","2006. Jahre nachdem die +Plays-Fabrik (gegr. 1979) geschlossen wurde, kehrst du zurück, um herauszufinden, was hier geschehen ist. Auf der Bühne der Haupthalle steht noch immer das geliebte Maskottchen Meow – und seine Augen folgen jedem deiner Schritte. Finde den Electro und bring den Strom zurück.","2006. Спустя годы после закрытия фабрики +Plays (осн. 1979) вы возвращаетесь, чтобы узнать, что здесь произошло. На сцене главного зала всё ещё стоит любимый талисман Meow – и его глаза следят за каждым вашим шагом. Найдите Electro и верните питание.","2006. Años después del cierre de la fábrica +Plays (fund. 1979), vuelves para descubrir qué demonios pasó aquí. En el escenario del salón principal sigue en pie la querida mascota Meow, y sus ojos siguen cada paso que das. Encuentra el Electro y restablece la energía."
+"Deeper inside the production wing, next to the old incinerator, waits Twiny – the two-headed toy that was broken apart and put back together wrong. Arm the Flare MK and reach the train before the fire goes out.","Deeper inside the production wing, next to the old incinerator, waits Twiny – the two-headed toy that was broken apart and put back together wrong. Arm the Flare MK and reach the train before the fire goes out.","Hlouběji ve výrobním křídle, vedle staré spalovny, čeká Twiny – dvouhlavá hračka, která byla rozbita a špatně složena zpět. Vezmi Flare MK a dostaň se k vlaku, než oheň zhasne.","Tiefer im Produktionsflügel, neben der alten Verbrennungsanlage, wartet Twiny – das zweiköpfige Spielzeug, das zerbrochen und falsch wieder zusammengesetzt wurde. Nimm die Flare MK und erreiche den Zug, bevor das Feuer erlischt.","Глубже в производственном крыле, рядом со старой печью, ждёт Twiny – двухголовая игрушка, которую разломали и неправильно собрали обратно. Возьмите Flare MK и доберитесь до поезда, пока огонь не погас.","En lo más profundo del ala de producción, junto al viejo incinerador, espera Twiny: el juguete de dos cabezas que fue roto y mal reconstruido. Toma la Flare MK y llega al tren antes de que se apague el fuego."
+"The train crashed into the sublevels. In the abandoned laboratory, among the glowing capsules, stands Hopsy. Upgrade to the Glare Gun and uncover what +Plays was hiding underground.","The train crashed into the sublevels. In the abandoned laboratory, among the glowing capsules, stands Hopsy. Upgrade to the Glare Gun and uncover what +Plays was hiding underground.","Vlak se zřítil do podúrovní. V opuštěné laboratoři mezi zářícími kapslemi stojí Hopsy. Získej Glare Gun a odhal, co +Plays skrývala pod zemí.","Der Zug ist in die Unterebenen gestürzt. Im verlassenen Labor, zwischen leuchtenden Kapseln, steht Hopsy. Rüste dich mit der Glare Gun aus und finde heraus, was +Plays unter der Erde verbarg.","Поезд рухнул на нижние уровни. В заброшенной лаборатории среди светящихся капсул стоит Hopsy. Получите Glare Gun и узнайте, что +Plays скрывала под землёй.","El tren se estrelló en los subniveles. En el laboratorio abandonado, entre cápsulas brillantes, está Hopsy. Consigue la Glare Gun y descubre lo que +Plays escondía bajo tierra."
+TAKE FLARE MK,TAKE FLARE MK,VZÍT FLARE MK,FLARE MK NEHMEN,ВЗЯТЬ FLARE MK,TOMAR FLARE MK
+Take the Flare MK.,Take the Flare MK.,Vezmi Flare MK.,Nimm die Flare MK.,Возьмите Flare MK.,Toma la Flare MK.
+FLARE MK,FLARE MK,FLARE MK,FLARE MK,FLARE MK,FLARE MK
+"Old signal pistol, modified. Fires burning flares that light up the dark and scare broken toys away. Limited ammo – look for flare shells. Drag to rotate.","Old signal pistol, modified. Fires burning flares that light up the dark and scare broken toys away. Limited ammo – look for flare shells. Drag to rotate.","Stará signální pistole, upravená. Střílí hořící světlice, které osvítí tmu a zaženou rozbité hračky. Omezená munice – hledej náboje. Táhni pro otočení.","Alte, umgebaute Signalpistole. Verschießt brennende Leuchtfackeln, die das Dunkel erhellen und kaputte Spielzeuge vertreiben. Begrenzte Munition – suche Leuchtpatronen. Ziehen zum Drehen.","Старый переделанный сигнальный пистолет. Стреляет горящими ракетами, которые освещают тьму и отпугивают сломанные игрушки. Патронов мало – ищите заряды. Тяните для вращения.",Vieja pistola de bengalas modificada. Dispara bengalas que iluminan la oscuridad y ahuyentan a los juguetes rotos. Munición limitada: busca cartuchos. Arrastra para girar.
+★ NEW!,★ NEW!,★ NOVINKA!,★ NEU!,★ НОВОЕ!,★ ¡NUEVO!
+You can now carry 2 weapons.,You can now carry 2 weapons.,Teď můžeš nosit 2 zbraně.,Du kannst jetzt 2 Waffen tragen.,Теперь можно носить 2 оружия.,Ahora puedes llevar 2 armas.
+Tap ⇄ SWITCH to change between ELECTRO and FLARE MK.,Tap ⇄ SWITCH to change between ELECTRO and FLARE MK.,Klepni na ⇄ PŘEPNOUT a střídej ELECTRO a FLARE MK.,"Tippe auf ⇄ WECHSEL, um zwischen ELECTRO und FLARE MK zu wechseln.","Нажмите ⇄ СМЕНА, чтобы переключаться между ELECTRO и FLARE MK.",Toca ⇄ CAMBIAR para alternar entre ELECTRO y FLARE MK.
+⇄ SWITCH,⇄ SWITCH,⇄ PŘEPNOUT,⇄ WECHSEL,⇄ СМЕНА,⇄ CAMBIAR
+✹ FLARE,✹ FLARE,✹ SVĚTLICE,✹ FACKEL,✹ РАКЕТА,✹ BENGALA
+NO FLARES,NO FLARES,ŽÁDNÉ SVĚTLICE,KEINE FACKELN,НЕТ РАКЕТ,SIN BENGALAS
+TAKE FLARES,TAKE FLARES,VZÍT SVĚTLICE,FACKELN NEHMEN,ВЗЯТЬ РАКЕТЫ,TOMAR BENGALAS
+BOARD TRAIN,BOARD TRAIN,NASTOUPIT DO VLAKU,IN DEN ZUG STEIGEN,СЕСТЬ В ПОЕЗД,SUBIR AL TREN
+Board the train.,Board the train.,Nastup do vlaku.,Steig in den Zug.,Сядьте в поезд.,Sube al tren.
+Reach the train station.,Reach the train station.,Dostaň se na nádraží.,Erreiche den Bahnhof.,Доберитесь до станции.,Llega a la estación.
+Hit Twiny with the FLARE MK!  (%d/%d),Hit Twiny with the FLARE MK!  (%d/%d),Zasáhni Twinyho pomocí FLARE MK!  (%d/%d),Triff Twiny mit der FLARE MK!  (%d/%d),Попадите в Twiny из FLARE MK!  (%d/%d),¡Dispara a Twiny con la FLARE MK!  (%d/%d)
+CHAPTER 2,CHAPTER 2,KAPITOLA 2,KAPITEL 2,ГЛАВА 2,CAPÍTULO 2
+To be continued in Chapter 3 – Sublevel Hopsy,To be continued in Chapter 3 – Sublevel Hopsy,Pokračování v kapitole 3 – Sublevel Hopsy,Fortsetzung in Kapitel 3 – Sublevel Hopsy,Продолжение в главе 3 – Sublevel Hopsy,Continuará en el capítulo 3 – Sublevel Hopsy
+The generators are running again... the door is open.,The generators are running again... the door is open.,Generátory zase běží... dveře jsou otevřené.,Die Generatoren laufen wieder... die Tür ist offen.,Генераторы снова работают... дверь открыта.,Los generadores vuelven a funcionar... la puerta está abierta.
+Smells like burnt plastic in here.,Smells like burnt plastic in here.,Smrdí to tu spáleným plastem.,Hier riecht es nach verbranntem Plastik.,Здесь пахнет горелым пластиком.,Aquí huele a plástico quemado.
+Wait... I know you! You were here before... in 1990!,Wait... I know you! You were here before... in 1990!,Počkej... já tě znám! Už jsi tu byl... v roce 1990!,Warte... ich kenne dich! Du warst schon mal hier... 1990!,Постой... я тебя знаю! Ты уже был здесь... в 1990-м!,Espera... ¡te conozco! Ya estuviste aquí... ¡en 1990!
+Everyone else is gone. But you came back. I'll help you!,Everyone else is gone. But you came back. I'll help you!,Všichni ostatní jsou pryč. Ale ty ses vrátil. Pomůžu ti!,Alle anderen sind weg. Aber du bist zurückgekommen. Ich helfe dir!,Все остальные ушли. Но ты вернулся. Я помогу тебе!,Todos los demás se fueron. Pero tú volviste. ¡Te ayudaré!
+"The train at the station still works. Go, I'll meet you there!","The train at the station still works. Go, I'll meet you there!","Vlak na nádraží pořád jezdí. Běž, sejdeme se tam!","Der Zug am Bahnhof fährt noch. Geh, wir treffen uns dort!","Поезд на станции ещё ходит. Иди, встретимся там!","El tren de la estación aún funciona. ¡Ve, nos vemos allí!"
+No... NO! Get away from me! Not the fire!,No... NO! Get away from me! Not the fire!,Ne... NE! Pusť mě! Jen ne oheň!,Nein... NEIN! Geh weg von mir! Nicht das Feuer!,Нет... НЕТ! Отойди от меня! Только не огонь!,No... ¡NO! ¡Aléjate de mí! ¡El fuego no!
+You were never supposed to help it.,You were never supposed to help it.,Neměl jsi mu nikdy pomáhat.,Du hättest ihm nie helfen sollen.,Тебе не следовало ему помогать.,Nunca debiste ayudarle.
+Twiny?! I have to get to that train!,Twiny?! I have to get to that train!,Twiny?! Musím se dostat k tomu vlaku!,Twiny?! Ich muss zu diesem Zug!,Twiny?! Мне нужно к поезду!,¿Twiny? ¡Tengo que llegar a ese tren!
+You left me... He burned me... because of YOU!,You left me... He burned me... because of YOU!,Nechal jsi mě... Spálil mě... kvůli TOBĚ!,Du hast mich verlassen... Er hat mich verbrannt... wegen DIR!,Ты бросил меня... Он сжёг меня... из-за ТЕБЯ!,Me abandonaste... Me quemó... ¡por TU culpa!
+AAAH! It burns again!,AAAH! It burns again!,AAAH! Zase to pálí!,AAAH! Es brennt wieder!,ААА! Опять жжёт!,¡AAAH! ¡Vuelve a quemar!
+Why are you doing this?!,Why are you doing this?!,Proč mi to děláš?!,Warum tust du das?!,Зачем ты это делаешь?!,¡¿Por qué haces esto?!
+I wanted to help you!,I wanted to help you!,Chtěl jsem ti pomoct!,Ich wollte dir helfen!,Я хотел тебе помочь!,¡Quería ayudarte!
+I... just... wanted... a friend...,I... just... wanted... a friend...,Já... jen... chtěl... kamaráda...,Ich... wollte... nur... einen Freund...,Я... просто... хотел... друга...,Yo... solo... quería... un amigo...
+It's moving... where does this tunnel even go?,It's moving... where does this tunnel even go?,Rozjíždí se... kam ten tunel vůbec vede?,Er fährt los... wohin führt dieser Tunnel überhaupt?,Поехали... куда вообще ведёт этот туннель?,Se mueve... ¿adónde lleva este túnel?
+It's going faster... too fast!,It's going faster... too fast!,Zrychluje... moc rychle!,Er wird schneller... zu schnell!,Он ускоряется... слишком быстро!,Va más rápido... ¡demasiado!
+The brakes don't work! HOLD ON!,The brakes don't work! HOLD ON!,Brzdy nefungují! DRŽ SE!,Die Bremsen funktionieren nicht! FESTHALTEN!,Тормоза не работают! ДЕРЖИСЬ!,¡Los frenos no funcionan! ¡AGÁRRATE!
+The door slammed shut behind me!,The door slammed shut behind me!,Dveře se za mnou zabouchly!,Die Tür ist hinter mir zugeknallt!,Дверь захлопнулась за мной!,¡La puerta se cerró de golpe detrás de mí!
++2 FLARE,+2 FLARE,+2 SVĚTLICE,+2 FACKELN,+2 РАКЕТЫ,+2 BENGALAS
++6 FLARE,+6 FLARE,+6 SVĚTLIC,+6 FACKELN,+6 РАКЕТ,+6 BENGALAS
+FUSE,FUSE,POJISTKA,SICHERUNG,ПРЕДОХРАНИТЕЛЬ,FUSIBLE
+NEW ITEM:  FUSE,NEW ITEM:  FUSE,NOVÝ PŘEDMĚT:  POJISTKA,NEUER GEGENSTAND:  SICHERUNG,НОВЫЙ ПРЕДМЕТ:  ПРЕДОХРАНИТЕЛЬ,NUEVO OBJETO:  FUSIBLE
+INSERT FUSE,INSERT FUSE,VLOŽIT POJISTKU,SICHERUNG EINSETZEN,ВСТАВИТЬ ПРЕДОХРАНИТЕЛЬ,PONER FUSIBLE
+A big old fuse. There is a fuse box by the exit of the playroom.,A big old fuse. There is a fuse box by the exit of the playroom.,Velká stará pojistka. U východu z herny je pojistková skříň.,Eine große alte Sicherung. Am Ausgang des Spielzimmers ist ein Sicherungskasten.,Большой старый предохранитель. У выхода из игровой есть щиток.,Un fusible grande y viejo. Junto a la salida de la sala de juegos hay una caja de fusibles.
+Put the fuse into the fuse box.,Put the fuse into the fuse box.,Vlož pojistku do pojistkové skříně.,Setz die Sicherung in den Sicherungskasten ein.,Вставьте предохранитель в щиток.,Pon el fusible en la caja de fusibles.
+Find a fuse in the playroom.,Find a fuse in the playroom.,Najdi v herně pojistku.,Finde eine Sicherung im Spielzimmer.,Найдите предохранитель в игровой.,Encuentra un fusible en la sala de juegos.
+No power... the fuse is missing.,No power... the fuse is missing.,Žádný proud... chybí pojistka.,Kein Strom... die Sicherung fehlt.,Нет питания... не хватает предохранителя.,No hay corriente... falta el fusible.
+VHS TAPE #2,VHS TAPE #2,VHS KAZETA #2,VHS-KASSETTE #2,VHS-КАССЕТА №2,CINTA VHS #2
+NEW ITEM:  VHS TAPE #2,NEW ITEM:  VHS TAPE #2,NOVÝ PŘEDMĚT:  VHS KAZETA #2,NEUER GEGENSTAND:  VHS-KASSETTE #2,НОВЫЙ ПРЕДМЕТ:  VHS-КАССЕТА №2,NUEVO OBJETO:  CINTA VHS #2
+"Twiny test, 1990. Visitor group B. Twiny loves the kids... both heads agree, for once.","Twiny test, 1990. Visitor group B. Twiny loves the kids... both heads agree, for once.","Test Twinyho, 1990. Skupina návštěvníků B. Twiny miluje děti... obě hlavy se pro jednou shodnou.","Twiny-Test, 1990. Besuchergruppe B. Twiny liebt die Kinder... beide Köpfe sind sich ausnahmsweise einig.","Тест Twiny, 1990. Группа посетителей B. Twiny обожает детей... обе головы впервые согласны.","Prueba de Twiny, 1990. Grupo de visitantes B. A Twiny le encantan los niños... por una vez, ambas cabezas están de acuerdo."
+Note: do NOT let the Prototype near it. It keeps asking about Twiny.,Note: do NOT let the Prototype near it. It keeps asking about Twiny.,Poznámka: NEPOUŠTĚJTE k němu Prototyp. Pořád se na Twinyho vyptává.,Notiz: Lasst den Prototyp NICHT in seine Nähe. Er fragt ständig nach Twiny.,Заметка: НЕ подпускайте к нему Прототипа. Он всё время спрашивает о Twiny.,Nota: NO dejéis que el Prototipo se le acerque. No para de preguntar por Twiny.
+AUDIO,AUDIO,ZVUK,AUDIO,ЗВУК,AUDIO
+GRAPHICS,GRAPHICS,GRAFIKA,GRAFIK,ГРАФИКА,GRÁFICOS
+CONTROLS,CONTROLS,OVLÁDÁNÍ,STEUERUNG,УПРАВЛЕНИЕ,CONTROLES
+GAMEPLAY,GAMEPLAY,HRATELNOST,GAMEPLAY,ИГРА,JUGABILIDAD
+LANGUAGE,LANGUAGE,JAZYK,SPRACHE,ЯЗЫК,IDIOMA
+MASTER VOLUME,MASTER VOLUME,CELKOVÁ HLASITOST,GESAMTLAUTSTÄRKE,ОБЩАЯ ГРОМКОСТЬ,VOLUMEN GENERAL
+MUSIC VOLUME,MUSIC VOLUME,HLASITOST HUDBY,MUSIKLAUTSTÄRKE,ГРОМКОСТЬ МУЗЫКИ,VOLUMEN DE MÚSICA
+SOUND EFFECTS,SOUND EFFECTS,ZVUKOVÉ EFEKTY,SOUNDEFFEKTE,ЗВУКОВЫЕ ЭФФЕКТЫ,EFECTOS DE SONIDO
+VOICES,VOICES,HLASY,STIMMEN,ГОЛОСА,VOCES
+AMBIENCE,AMBIENCE,ATMOSFÉRA,ATMOSPHÄRE,ОКРУЖЕНИЕ,AMBIENTE
+MUTE IN BACKGROUND,MUTE IN BACKGROUND,ZTLUMIT NA POZADÍ,IM HINTERGRUND STUMM,БЕЗ ЗВУКА В ФОНЕ,SILENCIAR EN SEGUNDO PLANO
+Volume of everything in the game.,Volume of everything in the game.,Hlasitost všeho ve hře.,Lautstärke von allem im Spiel.,Громкость всего в игре.,Volumen de todo el juego.
+Volume of the menu and game music.,Volume of the menu and game music.,Hlasitost hudby v menu a ve hře.,Lautstärke der Menü- und Spielmusik.,Громкость музыки в меню и игре.,Volumen de la música del menú y del juego.
+"Footsteps, doors, machines and weapons.","Footsteps, doors, machines and weapons.","Kroky, dveře, stroje a zbraně.","Schritte, Türen, Maschinen und Waffen.","Шаги, двери, машины и оружие.","Pasos, puertas, máquinas y armas."
+"Tapes, announcements and characters.","Tapes, announcements and characters.","Kazety, hlášení a postavy.","Kassetten, Durchsagen und Figuren.","Кассеты, объявления и персонажи.","Cintas, anuncios y personajes."
+"Background hum, wind and factory noises.","Background hum, wind and factory noises.","Hučení, vítr a zvuky továrny.","Hintergrundbrummen, Wind und Fabrikgeräusche.","Фоновый гул, ветер и звуки фабрики.","Zumbido de fondo, viento y ruidos de la fábrica."
+Silence the game when you switch to another app.,Silence the game when you switch to another app.,Ztlumit hru při přepnutí do jiné aplikace.,"Spiel stummschalten, wenn du zu einer anderen App wechselst.",Отключать звук при переходе в другое приложение.,Silenciar el juego al cambiar a otra aplicación.
+GRAPHICS QUALITY,GRAPHICS QUALITY,KVALITA GRAFIKY,GRAFIKQUALITÄT,КАЧЕСТВО ГРАФИКИ,CALIDAD GRÁFICA
+RESOLUTION SCALE,RESOLUTION SCALE,ŠKÁLA ROZLIŠENÍ,AUFLÖSUNGSSKALIERUNG,МАСШТАБ РАЗРЕШЕНИЯ,ESCALA DE RESOLUCIÓN
+BRIGHTNESS,BRIGHTNESS,JAS,HELLIGKEIT,ЯРКОСТЬ,BRILLO
+SHADOWS,SHADOWS,STÍNY,SCHATTEN,ТЕНИ,SOMBRAS
+VHS EFFECT,VHS EFFECT,EFEKT VHS,VHS-EFFEKT,ЭФФЕКТ VHS,EFECTO VHS
+FILM GRAIN,FILM GRAIN,FILMOVÉ ZRNO,FILMKORN,ЗЕРНО ПЛЁНКИ,GRANO DE PELÍCULA
+FIELD OF VIEW,FIELD OF VIEW,ZORNÉ POLE,SICHTFELD,ПОЛЕ ЗРЕНИЯ,CAMPO DE VISIÓN
+FPS LIMIT,FPS LIMIT,LIMIT FPS,FPS-LIMIT,ЛИМИТ FPS,LÍMITE DE FPS
+SHOW FPS,SHOW FPS,ZOBRAZIT FPS,FPS ANZEIGEN,ПОКАЗАТЬ FPS,MOSTRAR FPS
+Show FPS,Show FPS,Zobrazit FPS,FPS anzeigen,Показать FPS,Mostrar FPS
+COLOURBLIND MODE,COLOURBLIND MODE,REŽIM PRO BARVOSLEPÉ,FARBENBLIND-MODUS,РЕЖИМ ДЛЯ ДАЛЬТОНИКОВ,MODO DALTÓNICO
+CAMERA SHAKE,CAMERA SHAKE,OTŘESY KAMERY,KAMERAWACKELN,ТРЯСКА КАМЕРЫ,SACUDIDA DE CÁMARA
+HEAD BOB,HEAD BOB,POHUPOVÁNÍ HLAVY,KOPFWIPPEN,ПОКАЧИВАНИЕ,BALANCEO DE CABEZA
+Overall quality preset. Lower runs smoother on older phones.,Overall quality preset. Lower runs smoother on older phones.,Celková kvalita. Nižší běží plynuleji na starších telefonech.,Allgemeine Qualität. Niedriger läuft auf älteren Handys flüssiger.,Общее качество. Ниже – плавнее на старых телефонах.,Calidad general. Más baja va más fluida en móviles antiguos.
+"Render resolution of the 3D world. Lower = faster, blurrier.","Render resolution of the 3D world. Lower = faster, blurrier.","Rozlišení 3D světa. Nižší = rychlejší, rozmazanější.","Auflösung der 3D-Welt. Niedriger = schneller, unschärfer.","Разрешение 3D-мира. Ниже = быстрее, размытее.","Resolución del mundo 3D. Más baja = más rápido, más borroso."
+Make the dark factory easier – or harder – to see.,Make the dark factory easier – or harder – to see.,Temná továrna bude lépe – nebo hůře – vidět.,Die dunkle Fabrik leichter – oder schwerer – sichtbar machen.,Сделать тёмную фабрику светлее – или темнее.,Haz la fábrica oscura más fácil – o difícil – de ver.
+Real-time shadows from lamps and the moon.,Real-time shadows from lamps and the moon.,Stíny od lamp a měsíce v reálném čase.,Echtzeitschatten von Lampen und Mond.,Тени от ламп и луны в реальном времени.,Sombras en tiempo real de lámparas y luna.
+"Strength of the old VHS tape look (scanlines, noise, colour bleed).","Strength of the old VHS tape look (scanlines, noise, colour bleed).","Síla vzhledu staré VHS kazety (řádky, šum, rozpití barev).","Stärke des alten VHS-Looks (Zeilen, Rauschen, Farbbluten).","Сила эффекта старой VHS-кассеты (строки, шум, размытие цвета).","Intensidad del aspecto de cinta VHS (líneas, ruido, sangrado de color)."
+Subtle noise over the picture.,Subtle noise over the picture.,Jemný šum přes obraz.,Leichtes Rauschen über dem Bild.,Лёгкий шум поверх изображения.,Ruido sutil sobre la imagen.
+How wide the camera sees (in degrees).,How wide the camera sees (in degrees).,Jak široce kamera vidí (ve stupních).,Wie weit die Kamera sieht (in Grad).,Ширина обзора камеры (в градусах).,Amplitud de visión de la cámara (en grados).
+Maximum frames per second. Higher uses more battery.,Maximum frames per second. Higher uses more battery.,Maximum snímků za sekundu. Vyšší víc vybíjí baterii.,Maximale Bilder pro Sekunde. Höher verbraucht mehr Akku.,Максимум кадров в секунду. Больше – быстрее разряд батареи.,Fotogramas máximos por segundo. Más alto gasta más batería.
+Show the frame counter in the corner.,Show the frame counter in the corner.,Zobrazit počítadlo snímků v rohu.,Bildzähler in der Ecke anzeigen.,Показывать счётчик кадров в углу.,Mostrar el contador de fotogramas en la esquina.
+Adjust colours for colour vision deficiency.,Adjust colours for colour vision deficiency.,Úprava barev pro poruchy barevného vidění.,Farben für Farbsehschwäche anpassen.,Коррекция цветов при нарушениях цветового зрения.,Ajusta los colores para el daltonismo.
+Strength of camera shake during chases and jumpscares.,Strength of camera shake during chases and jumpscares.,Síla otřesů kamery při honičkách a lekačkách.,Stärke des Kamerawackelns bei Verfolgungen und Jumpscares.,Сила тряски камеры при погонях и скримерах.,Intensidad de la sacudida en persecuciones y sustos.
+Camera moves slightly while walking.,Camera moves slightly while walking.,Kamera se při chůzi lehce pohupuje.,Kamera bewegt sich beim Gehen leicht.,Камера слегка покачивается при ходьбе.,La cámara se mueve un poco al caminar.
+CAMERA SENSITIVITY,CAMERA SENSITIVITY,CITLIVOST KAMERY,KAMERAEMPFINDLICHKEIT,ЧУВСТВИТЕЛЬНОСТЬ КАМЕРЫ,SENSIBILIDAD DE CÁMARA
+INVERT CAMERA Y,INVERT CAMERA Y,OBRÁTIT OSU Y,KAMERA-Y UMKEHREN,ИНВЕРСИЯ ОСИ Y,INVERTIR EJE Y
+ENABLE GYROSCOPE,ENABLE GYROSCOPE,ZAPNOUT GYROSKOP,GYROSKOP AKTIVIEREN,ВКЛЮЧИТЬ ГИРОСКОП,ACTIVAR GIROSCOPIO
+GYROSCOPE SENSITIVITY,GYROSCOPE SENSITIVITY,CITLIVOST GYROSKOPU,GYROSKOP-EMPFINDLICHKEIT,ЧУВСТВИТЕЛЬНОСТЬ ГИРОСКОПА,SENSIBILIDAD DEL GIROSCOPIO
+JOYSTICK SIZE,JOYSTICK SIZE,VELIKOST JOYSTICKU,JOYSTICK-GRÖSSE,РАЗМЕР ДЖОЙСТИКА,TAMAÑO DEL JOYSTICK
+BUTTON OPACITY,BUTTON OPACITY,PRŮHLEDNOST TLAČÍTEK,TASTEN-DECKKRAFT,ПРОЗРАЧНОСТЬ КНОПОК,OPACIDAD DE BOTONES
+LEFT-HANDED LAYOUT,LEFT-HANDED LAYOUT,ROZLOŽENÍ PRO LEVÁKY,LINKSHÄNDER-LAYOUT,РАСКЛАДКА ДЛЯ ЛЕВШЕЙ,DISEÑO PARA ZURDOS
+CROUCH MODE,CROUCH MODE,REŽIM PŘIKRČENÍ,DUCKMODUS,РЕЖИМ ПРИСЕДА,MODO AGACHARSE
+VIBRATION,VIBRATION,VIBRACE,VIBRATION,ВИБРАЦИЯ,VIBRACIÓN
+Adjust how fast the camera turns when you drag the screen.,Adjust how fast the camera turns when you drag the screen.,Jak rychle se kamera otáčí při tažení po obrazovce.,Wie schnell sich die Kamera beim Wischen dreht.,Скорость поворота камеры при проведении по экрану.,Velocidad de giro de la cámara al arrastrar la pantalla.
+Invert up/down camera movement.,Invert up/down camera movement.,Obrátit pohyb kamery nahoru/dolů.,Kamerabewegung oben/unten umkehren.,Инвертировать движение камеры вверх/вниз.,Invertir el movimiento vertical de la cámara.
+Aim and look around by tilting your phone.,Aim and look around by tilting your phone.,Miř a rozhlížej se nakláněním telefonu.,Zielen und umsehen durch Neigen des Handys.,"Цельтесь и осматривайтесь, наклоняя телефон.",Apunta y mira inclinando el teléfono.
+How strongly tilting the phone moves the camera.,How strongly tilting the phone moves the camera.,Jak silně náklon telefonu hýbe kamerou.,Wie stark das Neigen die Kamera bewegt.,Насколько сильно наклон двигает камеру.,Cuánto mueve la cámara la inclinación del teléfono.
+Size of the on-screen movement joystick.,Size of the on-screen movement joystick.,Velikost joysticku pro pohyb.,Größe des Bewegungs-Joysticks.,Размер экранного джойстика.,Tamaño del joystick de movimiento.
+Transparency of the on-screen buttons.,Transparency of the on-screen buttons.,Průhlednost tlačítek na obrazovce.,Transparenz der Bildschirmtasten.,Прозрачность экранных кнопок.,Transparencia de los botones en pantalla.
+Swap the joystick and the action buttons.,Swap the joystick and the action buttons.,Prohodit joystick a akční tlačítka.,Joystick und Aktionstasten tauschen.,Поменять местами джойстик и кнопки.,Intercambiar el joystick y los botones.
+"Hold the button to crouch, or tap to toggle.","Hold the button to crouch, or tap to toggle.","Drž tlačítko pro přikrčení, nebo klepni pro přepnutí.",Taste halten zum Ducken oder tippen zum Umschalten.,Удерживайте кнопку или нажмите для переключения.,Mantén el botón para agacharte o toca para alternar.
+Short vibration when pressing buttons and during jumpscares.,Short vibration when pressing buttons and during jumpscares.,Krátká vibrace při stisku tlačítek a lekačkách.,Kurze Vibration beim Drücken und bei Jumpscares.,Короткая вибрация при нажатии и скримерах.,Vibración corta al pulsar botones y en los sustos.
+DIFFICULTY,DIFFICULTY,OBTÍŽNOST,SCHWIERIGKEIT,СЛОЖНОСТЬ,DIFICULTAD
+JUMPSCARE INTENSITY,JUMPSCARE INTENSITY,SÍLA LEKAČEK,JUMPSCARE-INTENSITÄT,СИЛА СКРИМЕРОВ,INTENSIDAD DE SUSTOS
+HINTS,HINTS,NÁPOVĚDY,HINWEISE,ПОДСКАЗКИ,PISTAS
+CROSSHAIR,CROSSHAIR,ZAMĚŘOVAČ,FADENKREUZ,ПРИЦЕЛ,MIRA
+AUTOSAVE,AUTOSAVE,AUTOMATICKÉ UKLÁDÁNÍ,AUTOSPEICHERN,АВТОСОХРАНЕНИЕ,AUTOGUARDADO
+How aggressive the toys are and how much help you get.,How aggressive the toys are and how much help you get.,Jak agresivní jsou hračky a kolik pomoci dostaneš.,Wie aggressiv die Spielzeuge sind und wie viel Hilfe du bekommst.,Насколько агрессивны игрушки и сколько помощи вы получаете.,Lo agresivos que son los juguetes y cuánta ayuda recibes.
+Tone down the loud sounds and flashes of jumpscares.,Tone down the loud sounds and flashes of jumpscares.,Ztlumit hlasité zvuky a záblesky lekaček.,Laute Geräusche und Blitze bei Jumpscares abschwächen.,Смягчить громкие звуки и вспышки скримеров.,Suaviza los sonidos fuertes y destellos de los sustos.
+Show objective hints when you are stuck.,Show objective hints when you are stuck.,"Zobrazit nápovědu k cíli, když se zasekneš.","Zielhinweise anzeigen, wenn du feststeckst.","Показывать подсказки, если вы застряли.",Mostrar pistas del objetivo cuando te atasques.
+Small dot in the middle of the screen.,Small dot in the middle of the screen.,Malá tečka uprostřed obrazovky.,Kleiner Punkt in der Bildschirmmitte.,Маленькая точка в центре экрана.,Pequeño punto en el centro de la pantalla.
+Save automatically at checkpoints (tape icon).,Save automatically at checkpoints (tape icon).,Automaticky ukládat na checkpointech (ikona kazety).,Automatisch an Checkpoints speichern (Kassettensymbol).,Автосохранение на контрольных точках (значок кассеты).,Guardar automáticamente en puntos de control (icono de cinta).
+Language of menus and subtitles.,Language of menus and subtitles.,Jazyk menu a titulků.,Sprache von Menüs und Untertiteln.,Язык меню и субтитров.,Idioma de menús y subtítulos.
+SUBTITLES,SUBTITLES,TITULKY,UNTERTITEL,СУБТИТРЫ,SUBTÍTULOS
+SUBTITLE SIZE,SUBTITLE SIZE,VELIKOST TITULKŮ,UNTERTITELGRÖSSE,РАЗМЕР СУБТИТРОВ,TAMAÑO DE SUBTÍTULOS
+SUBTITLE BACKGROUND,SUBTITLE BACKGROUND,POZADÍ TITULKŮ,UNTERTITEL-HINTERGRUND,ФОН СУБТИТРОВ,FONDO DE SUBTÍTULOS
+Show subtitles for voices and tapes.,Show subtitles for voices and tapes.,Zobrazit titulky pro hlasy a kazety.,Untertitel für Stimmen und Kassetten anzeigen.,Показывать субтитры для голосов и кассет.,Mostrar subtítulos de voces y cintas.
+Size of the subtitle text.,Size of the subtitle text.,Velikost textu titulků.,Größe des Untertiteltexts.,Размер текста субтитров.,Tamaño del texto de subtítulos.
+Dark box behind subtitles for readability.,Dark box behind subtitles for readability.,Tmavý pruh za titulky pro lepší čitelnost.,Dunkler Kasten hinter Untertiteln für bessere Lesbarkeit.,Тёмная подложка под субтитрами для читаемости.,Caja oscura tras los subtítulos para leer mejor.
+RESET TO DEFAULTS,RESET TO DEFAULTS,OBNOVIT VÝCHOZÍ,STANDARD WIEDERHERSTELLEN,СБРОСИТЬ НАСТРОЙКИ,RESTABLECER
+ON,ON,ZAP,AN,ВКЛ,SÍ
+OFF,OFF,VYP,AUS,ВЫКЛ,NO
+LOW,LOW,NÍZKÁ,NIEDRIG,НИЗКОЕ,BAJA
+MEDIUM,MEDIUM,STŘEDNÍ,MITTEL,СРЕДНЕЕ,MEDIA
+HIGH,HIGH,VYSOKÁ,HOCH,ВЫСОКОЕ,ALTA
+FULL,FULL,PLNÁ,VOLL,ПОЛНАЯ,COMPLETA
+SOFT,SOFT,JEMNÝ,SANFT,МЯГКИЙ,SUAVE
+STRONG,STRONG,SILNÝ,STARK,СИЛЬНЫЙ,FUERTE
+EASY,EASY,LEHKÁ,LEICHT,ЛЕГКО,FÁCIL
+NORMAL,NORMAL,NORMÁLNÍ,NORMAL,НОРМАЛЬНО,NORMAL
+HARD,HARD,TĚŽKÁ,SCHWER,СЛОЖНО,DIFÍCIL
+SMALL,SMALL,MALÁ,KLEIN,МАЛЕНЬКИЙ,PEQUEÑO
+LARGE,LARGE,VELKÁ,GROSS,БОЛЬШОЙ,GRANDE
+DOT,DOT,TEČKA,PUNKT,ТОЧКА,PUNTO
+CROSS,CROSS,KŘÍŽ,KREUZ,КРЕСТ,CRUZ
+HOLD,HOLD,DRŽET,HALTEN,УДЕРЖ.,MANTENER
+TOGGLE,TOGGLE,PŘEPNOUT,UMSCHALTEN,ПЕРЕКЛ.,ALTERNAR
+PROTANOPIA,PROTANOPIA,PROTANOPIE,PROTANOPIE,ПРОТАНОПИЯ,PROTANOPÍA
+DEUTERANOPIA,DEUTERANOPIA,DEUTERANOPIE,DEUTERANOPIE,ДЕЙТЕРАНОПИЯ,DEUTERANOPÍA
+TRITANOPIA,TRITANOPIA,TRITANOPIE,TRITANOPIE,ТРИТАНОПИЯ,TRITANOPÍA
+PAUSED,PAUSED,POZASTAVENO,PAUSIERT,ПАУЗА,EN PAUSA
+RESUME,RESUME,POKRAČOVAT,WEITER,ПРОДОЛЖИТЬ,REANUDAR
+INVENTORY,INVENTORY,INVENTÁŘ,INVENTAR,ИНВЕНТАРЬ,INVENTARIO
+QUIT TO MENU,QUIT TO MENU,ODEJÍT DO MENU,ZUM MENÜ,В МЕНЮ,SALIR AL MENÚ
+TRY AGAIN,TRY AGAIN,ZKUSIT ZNOVU,NOCHMAL,ЕЩЁ РАЗ,REINTENTAR
+II PAUSE,II PAUSE,II PAUZA,II PAUSE,II ПАУЗА,II PAUSA
+OBJECTIVE:  ,OBJECTIVE:  ,CÍL:  ,ZIEL:  ,ЦЕЛЬ:  ,OBJETIVO:  
+NEW ITEM:  ,NEW ITEM:  ,NOVÝ PŘEDMĚT:  ,NEUER GEGENSTAND:  ,НОВЫЙ ПРЕДМЕТ:  ,NUEVO OBJETO:  
+CROUCH,CROUCH,PŘIKRČIT,DUCKEN,ПРИСЕСТЬ,AGACHARSE
+STAND,STAND,VSTÁT,AUFSTEHEN,ВСТАТЬ,LEVANTARSE
+▲ JUMP,▲ JUMP,▲ SKOK,▲ SPRUNG,▲ ПРЫЖОК,▲ SALTO
+"▲
+JUMP","▲
+JUMP","▲
+SKOK","▲
+SPRUNG","▲
+ПРЫЖОК","▲
+SALTO"
+☀ LIGHT,☀ LIGHT,☀ SVĚTLO,☀ LICHT,☀ СВЕТ,☀ LUZ
+"☀
+LIGHT","☀
+LIGHT","☀
+SVĚTLO","☀
+LICHT","☀
+СВЕТ","☀
+LUZ"
+⚡ FIRE,⚡ FIRE,⚡ PAL,⚡ FEUER,⚡ ОГОНЬ,⚡ DISPARAR
+☾ OFF,☾ OFF,☾ VYP,☾ AUS,☾ ВЫКЛ,☾ NO
+OPEN,OPEN,OTEVŘÍT,ÖFFNEN,ОТКРЫТЬ,ABRIR
+◉ OPEN,◉ OPEN,◉ OTEVŘÍT,◉ ÖFFNEN,◉ ОТКРЫТЬ,◉ ABRIR
+CRAWL IN,CRAWL IN,VLÉZT DOVNITŘ,HINEINKRIECHEN,ЗАЛЕЗТЬ,ENTRAR GATEANDO
+TAKE ELECTRO,TAKE ELECTRO,VZÍT ELECTRO,ELECTRO NEHMEN,ВЗЯТЬ ELECTRO,TOMAR ELECTRO
+PLAY TAPE,PLAY TAPE,PUSTIT KAZETU,KASSETTE ABSPIELEN,ВКЛЮЧИТЬ КАССЕТУ,REPRODUCIR CINTA
+PICK UP,PICK UP,SEBRAT,AUFHEBEN,ПОДОБРАТЬ,RECOGER
+■ STOP,■ STOP,■ STOP,■ STOPP,■ СТОП,■ PARAR
+▣ CHECKPOINT SAVED,▣ CHECKPOINT SAVED,▣ CHECKPOINT ULOŽEN,▣ CHECKPOINT GESPEICHERT,▣ ТОЧКА СОХРАНЕНА,▣ PUNTO GUARDADO
+▶ CHECKPOINT LOADED,▶ CHECKPOINT LOADED,▶ CHECKPOINT NAHRÁN,▶ CHECKPOINT GELADEN,▶ ТОЧКА ЗАГРУЖЕНА,▶ PUNTO CARGADO
+◀ DRAG TO ROTATE ▶,◀ DRAG TO ROTATE ▶,◀ TÁHNI PRO OTOČENÍ ▶,◀ ZIEHEN ZUM DREHEN ▶,◀ ТЯНИТЕ ДЛЯ ВРАЩЕНИЯ ▶,◀ ARRASTRA PARA GIRAR ▶
+Your pockets are empty.,Your pockets are empty.,Máš prázdné kapsy.,Deine Taschen sind leer.,Ваши карманы пусты.,Tus bolsillos están vacíos.
+VHS TAPE #1,VHS TAPE #1,VHS KAZETA #1,VHS-KASSETTE #1,VHS-КАССЕТА №1,CINTA VHS #1
+DOSSIER,DOSSIER,SPIS,AKTE,ДОСЬЕ,EXPEDIENTE
+DOSSIER M-79-CAT,DOSSIER M-79-CAT,SPIS M-79-CAT,AKTE M-79-CAT,ДОСЬЕ M-79-CAT,EXPEDIENTE M-79-CAT
+TAPE,TAPE,KAZETA,KASSETTE,КАССЕТА,CINTA
+Handmade shock device. Stuns toys for a short time. Recharges after every shot. Drag to rotate.,Handmade shock device. Stuns toys for a short time. Recharges after every shot. Drag to rotate.,Ručně vyrobený šokový přístroj. Na chvíli omráčí hračky. Po každém výstřelu se dobíjí. Táhni pro otočení.,Selbstgebautes Schockgerät. Betäubt Spielzeuge kurzzeitig. Lädt nach jedem Schuss nach. Ziehen zum Drehen.,Самодельный электрошокер. Ненадолго оглушает игрушки. Перезаряжается после каждого выстрела. Тяните для вращения.,Dispositivo de descarga casero. Aturde a los juguetes un momento. Se recarga tras cada disparo. Arrastra para girar.
+Look around the factory.,Look around the factory.,Rozhlédni se po továrně.,Sieh dich in der Fabrik um.,Осмотрите фабрику.,Explora la fábrica.
+Find out what happened here.,Find out what happened here.,"Zjisti, co se tu stalo.","Finde heraus, was hier passiert ist.","Узнайте, что здесь произошло.",Descubre qué pasó aquí.
+Find a way deeper into the factory.,Find a way deeper into the factory.,Najdi cestu hlouběji do továrny.,Finde einen Weg tiefer in die Fabrik.,Найдите путь вглубь фабрики.,Encuentra el camino hacia el interior de la fábrica.
+Follow the vent.,Follow the vent.,Pokračuj ventilací.,Folge dem Lüftungsschacht.,Ползите по вентиляции.,Sigue el conducto.
+Find a way out.,Find a way out.,Najdi cestu ven.,Finde einen Ausweg.,Найдите выход.,Encuentra una salida.
+Stun Meow with ELECTRO!  (%d/%d),Stun Meow with ELECTRO!  (%d/%d),Omráč Meow pomocí ELECTRO!  (%d/%d),Betäube Meow mit dem ELECTRO!  (%d/%d),Оглушите Meow с помощью ELECTRO!  (%d/%d),¡Aturde a Meow con el ELECTRO!  (%d/%d)
+2006. +Plays Co. ... closed for years.,2006. +Plays Co. ... closed for years.,2006. +Plays Co. ... zavřená celé roky.,2006. +Plays Co. ... seit Jahren geschlossen.,2006. +Plays Co. ... закрыта много лет.,2006. +Plays Co. ... cerrada desde hace años.
+I have to know what happened in there.,I have to know what happened in there.,"Musím zjistit, co se tam stalo.","Ich muss wissen, was da drin passiert ist.","Я должен узнать, что там произошло.",Tengo que saber qué pasó ahí dentro.
+That's... Meow. The star of the show.,That's... Meow. The star of the show.,To je... Meow. Hvězda celé show.,Das ist... Meow. Der Star der Show.,Это... Meow. Звезда шоу.,Es... Meow. La estrella del espectáculo.
+Wait... where did it go?,Wait... where did it go?,Počkat... kam zmizel?,Moment... wo ist er hin?,Стоп... куда он делся?,Espera... ¿adónde se fue?
+"(whisper) Where are you going, friend?","(whisper) Where are you going, friend?","(šepot) Kam jdeš, kamaráde?","(flüstert) Wohin gehst du, Freund?","(шёпотом) Куда ты, дружок?","(susurro) ¿Adónde vas, amigo?"
+Peekaboo... I see you.,Peekaboo... I see you.,Kuk... vidím tě.,Kuckuck... ich sehe dich.,Ку-ку... я тебя вижу.,Cucú... te veo.
+It moved. It's watching me...,It moved. It's watching me...,Pohnul se. Sleduje mě...,Er hat sich bewegt. Er beobachtet mich...,Он пошевелился. Он следит за мной...,Se ha movido. Me está mirando...
+Too quiet. Way too quiet...,Too quiet. Way too quiet...,Moc ticho. Až moc velké ticho...,Zu still. Viel zu still...,Слишком тихо. Слишком...,Demasiado silencio. Demasiado...
+You left me alone... in the dark.,You left me alone... in the dark.,Nechal jsi mě samotného... ve tmě.,Du hast mich allein gelassen... im Dunkeln.,Ты оставил меня одного... в темноте.,Me dejaste solo... en la oscuridad.
+I... can't... move...,I... can't... move...,Ne... můžu... se... hýbat...,Ich... kann mich... nicht... bewegen...,Я... не могу... двигаться...,No... puedo... moverme...
+Ow... that tickles!,Ow... that tickles!,Au... to lechtá!,Au... das kitzelt!,Ай... щекотно!,¡Ay... eso hace cosquillas!
+STOP IT!,STOP IT!,PŘESTAŇ!,HÖR AUF!,ПРЕКРАТИ!,¡PARA!
+It's locked.,It's locked.,Je zamčeno.,Es ist verschlossen.,Заперто.,Está cerrado.
+A research file... about Meow?,A research file... about Meow?,Výzkumný spis... o Meow?,Eine Forschungsakte... über Meow?,Исследовательское досье... о Meow?,¿Un expediente de investigación... sobre Meow?
+"Welcome to +Plays Co.! Meet Meow, the star of our stage... she loves new friends.","Welcome to +Plays Co.! Meet Meow, the star of our stage... she loves new friends.","Vítejte v +Plays Co.! Seznamte se s Meow, hvězdou našeho pódia... miluje nové kamarády.","Willkommen bei +Plays Co.! Das ist Meow, der Star unserer Bühne... sie liebt neue Freunde.","Добро пожаловать в +Plays Co.! Знакомьтесь, Meow – звезда нашей сцены... она обожает новых друзей.","¡Bienvenidos a +Plays Co.! Conoced a Meow, la estrella de nuestro escenario... le encantan los nuevos amigos."
+Remember: never leave Meow alone in the dark.,Remember: never leave Meow alone in the dark.,Pamatuj: nikdy nenechávej Meow samotnou ve tmě.,Denk daran: Lass Meow niemals allein im Dunkeln.,Помни: никогда не оставляй Meow одну в темноте.,Recuerda: nunca dejes a Meow sola en la oscuridad.
+Shhh... don't cry. The show is over now.,Shhh... don't cry. The show is over now.,Pšš... neplač. Představení teď skončilo.,Schhh... nicht weinen. Die Show ist jetzt vorbei.,Тсс... не плачь. Шоу окончено.,Shhh... no llores. El espectáculo ha terminado.
+You came back after all these years... just to see me?,You came back after all these years... just to see me?,Vrátil ses po všech těch letech... jen kvůli mně?,Du bist nach all den Jahren zurückgekommen... nur um mich zu sehen?,Ты вернулся спустя столько лет... только ради меня?,¿Volviste después de tantos años... solo para verme?
+Stay. Forever. On my stage. Everyone stays.,Stay. Forever. On my stage. Everyone stays.,Zůstaň. Navždy. Na mém pódiu. Všichni zůstávají.,Bleib. Für immer. Auf meiner Bühne. Alle bleiben.,Останься. Навсегда. На моей сцене. Все остаются.,Quédate. Para siempre. En mi escenario. Todos se quedan.
+Now we are both broken. Isn't that fun?,Now we are both broken. Isn't that fun?,Teď jsme rozbití oba. Není to zábava?,Jetzt sind wir beide kaputt. Ist das nicht lustig?,Теперь мы оба сломаны. Разве не весело?,Ahora los dos estamos rotos. ¿No es divertido?
+"We were thrown into the fire too, you know.","We were thrown into the fire too, you know.","Nás taky hodili do ohně, víš.","Wir wurden auch ins Feuer geworfen, weißt du.","Нас тоже бросили в огонь, знаешь.","A nosotros también nos tiraron al fuego, ¿sabes?"
+Hehe... hehehe... did you hear the furnace singing?,Hehe... hehehe... did you hear the furnace singing?,Hehe... hehehe... slyšel jsi zpívat pec?,Hehe... hehehe... hast du den Ofen singen hören?,"Хе-хе... хе-хе-хе... слышал, как поёт печь?",Jeje... jejeje... ¿oíste cantar al horno?
+Come play again... we'll be waiting. Both of us.,Come play again... we'll be waiting. Both of us.,Přijď si zase hrát... budeme čekat. Oba.,Komm wieder spielen... wir warten. Wir beide.,Приходи поиграть ещё... мы будем ждать. Оба.,Vuelve a jugar... te esperaremos. Los dos.
+"Bzzt... you should not have run, friend.","Bzzt... you should not have run, friend.","Bzzt... neměl jsi utíkat, kamaráde.","Bzzt... du hättest nicht weglaufen sollen, Freund.","Бззт... не стоило убегать, дружок.","Bzzt... no deberías haber corrido, amigo."
+Good boy... good boy... GOOD BOY.,Good boy... good boy... GOOD BOY.,Hodný pejsek... hodný... HODNÝ PEJSEK.,Braver Junge... braver Junge... BRAVER JUNGE.,Хороший мальчик... хороший... ХОРОШИЙ МАЛЬЧИК.,Buen chico... buen chico... BUEN CHICO.
+Master said: guard the door. Nobody gets past.,Master said: guard the door. Nobody gets past.,Pán řekl: hlídej dveře. Nikdo neprojde.,Herrchen sagte: Bewache die Tür. Niemand kommt vorbei.,Хозяин сказал: охраняй дверь. Никто не пройдёт.,El amo dijo: vigila la puerta. Nadie pasa.
+You think you are the first to come back here?,You think you are the first to come back here?,"Myslíš, že jsi první, kdo se sem vrátil?","Glaubst du, du bist der Erste, der zurückkommt?","Думаешь, ты первый, кто сюда вернулся?",¿Crees que eres el primero en volver aquí?
+They all thought they could save this place.,They all thought they could save this place.,"Všichni si mysleli, že tohle místo zachrání.","Sie alle dachten, sie könnten diesen Ort retten.","Все они думали, что смогут спасти это место.",Todos creían que podrían salvar este lugar.
+I made them part of something bigger.,I made them part of something bigger.,Udělal jsem z nich součást něčeho většího.,Ich habe sie zu einem Teil von etwas Größerem gemacht.,Я сделал их частью чего-то большего.,Los convertí en parte de algo más grande.
+Try again. I enjoy watching you fail.,Try again. I enjoy watching you fail.,"Zkus to znovu. Baví mě sledovat, jak selháváš.",Versuch es nochmal. Ich sehe dir gern beim Scheitern zu.,"Попробуй снова. Мне нравится смотреть, как ты проигрываешь.",Inténtalo otra vez. Disfruto viéndote fracasar.
+> Subject returned in 2006. Subject should not have returned.,> Subject returned in 2006. Subject should not have returned.,> Subjekt se vrátil v roce 2006. Subjekt se neměl vracet.,> Subjekt kehrte 2006 zurück. Subjekt hätte nicht zurückkehren sollen.,> Субъект вернулся в 2006. Субъекту не следовало возвращаться.,> El sujeto regresó en 2006. El sujeto no debió regresar.
+> Please remain calm. You are being recycled.,> Please remain calm. You are being recycled.,> Zachovejte prosím klid. Probíhá vaše recyklace.,> Bitte bleiben Sie ruhig. Sie werden recycelt.,> Сохраняйте спокойствие. Вы перерабатываетесь.,> Mantenga la calma. Está siendo reciclado.
+> ERROR. INTRUDER TERMINATED.,> ERROR. INTRUDER TERMINATED.,> CHYBA. VETŘELEC ZLIKVIDOVÁN.,> FEHLER. EINDRINGLING ELIMINIERT.,> ОШИБКА. НАРУШИТЕЛЬ УСТРАНЁН.,> ERROR. INTRUSO ELIMINADO.
+> Restarting experiment...,> Restarting experiment...,> Restartuji experiment...,> Experiment wird neu gestartet...,> Перезапуск эксперимента...,> Reiniciando experimento...

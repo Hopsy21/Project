@@ -36,3 +36,17 @@ godot --headless --path voxies3_godot --export-debug "Android" export/NightAtVox
 
 ---
 Původní projekt VoxelCraft (`Voxel.html`, `Voxel Craft alpha.html`) zůstává v kořeni repozitáře.
+
+---
+
+## PlaysTime (`playstime_godot/`) · prototyp
+
+Mobilní horor (Android, Godot 4.3) z továrny na hračky **+Plays Co.**, založené roku 1979. Hráč se vrací v roce 2006, kdy už je továrna dávno zavřená.
+
+- **Kapitola 1 – The Meow:** intro, Meow na pódiu, zbraň Electro, VHS kazeta na televizi, boss fight, checkpointy.
+- **Kapitola 2 – The Broken Twiny:** Flare MK a přepínání dvou zbraní, Twiny, který si hráče pamatuje z roku 1990, pojistkový puzzle, boss u vlaku (20 zásahů) a vykolejení v nekonečném tunelu.
+- Jazyky: angličtina, čeština, němčina, ruština, španělština. Ovládání: retro joystick a tlačítka ve stylu VHS.
+
+Autoři: SELESTIA · ORIGINAL BY UNI & CREATE AND BUILD (UnnicPlay).
+Podpisový klíč pro Android a jeho heslo v repozitáři nejsou, uložené jsou jen lokálně.
+

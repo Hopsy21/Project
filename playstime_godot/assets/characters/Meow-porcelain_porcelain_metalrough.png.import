@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cm1iu8n654xma"
+path="res://.godot/imported/Meow-porcelain_porcelain_metalrough.png-44256920e306e46db9613b1d171d47a5.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "141f1280c9db8707c398aa162fd7e047"
+}
+
+[deps]
+
+source_file="res://assets/characters/Meow-porcelain_porcelain_metalrough.png"
+dest_files=["res://.godot/imported/Meow-porcelain_porcelain_metalrough.png-44256920e306e46db9613b1d171d47a5.ctex"]
+
+[params]
+
+compress/mode=1
+compress/high_quality=false
+compress/lossy_quality=0.75
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
