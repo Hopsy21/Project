@@ -115,6 +115,7 @@ var bnode: Node3D
 const SECTIONS := 4
 const LETTERS := ["A", "B", "C", "D"]
 var lifts: Array = []
+var clad: Array = []        # plechové opláštění šachty A po patrech (KONE)
 
 func _ready() -> void:
 	randomize()
@@ -876,6 +877,18 @@ func _shaft() -> void:
 			sb(Vector3(0.07, sh, 0.07), Vector3(x, sh / 2, z), m_frame)
 	for f in N:
 		sb(Vector3(1.6, 0.06, 0.06), Vector3(0, f * H + 2.5, -1.17), m_frame)
+	# plechové opláštění (KONE) – skryté, dokud se v patře nenamontují dveře KONE
+	var dark := mat(Color(0.25, 0.27, 0.3))
+	dark.metallic = 0.7
+	dark.roughness = 0.35
+	for f in N:
+		var cn := Node3D.new()
+		cn.visible = false
+		add_child(cn)
+		var cy := f * H + H / 2
+		for pc in [[Vector3(0.02, H, 1.98), Vector3(-0.84, cy, -0.2)], [Vector3(0.02, H, 1.98), Vector3(0.84, cy, -0.2)], [Vector3(1.7, H, 0.02), Vector3(0, cy, -1.21)], [Vector3(0.4, H, 0.02), Vector3(-0.62, cy, 0.84)], [Vector3(0.4, H, 0.02), Vector3(0.62, cy, 0.84)], [Vector3(0.84, H - 2.15, 0.02), Vector3(0, f * H + 2.15 + (H - 2.15) / 2, 0.84)]]:
+			part(cn, pc[0], pc[1], dark, false)
+		clad.append(cn)
 	# vodítka a závaží
 	sb(Vector3(0.04, sh, 0.04), Vector3(-0.3, sh / 2, -0.95), m_grey)
 	sb(Vector3(0.04, sh, 0.04), Vector3(0.3, sh / 2, -0.95), m_grey)
@@ -2083,6 +2096,8 @@ func _apply_part(k: String) -> void:
 	var here := st != GONE
 	if k.begins_with("door:") or k.begins_with("ind:"):
 		var f := int(k.split(":")[1])
+		if k.begins_with("door:"):
+			clad[f].visible = st == KONE   # KONE má šachtu zakrytou plechem – pletivo není vidět
 		if k.begins_with("ind:"):
 			indicators[f].visible = here
 			indicators[f].modulate = {OLD: Color(1, 0.1, 0.1), NEW: Color(0.3, 0.9, 1.0), KONE: Color(1, 1, 1), GONE: Color.WHITE}[st]
