@@ -107,7 +107,7 @@ func build(main: Node, l: String, k := "transporta") -> void:
 	bulb.light_energy = 0.8
 	cabin.add_child(bulb)
 	motor = AudioStreamPlayer3D.new()
-	motor.stream = M.sfx["motor"]
+	motor.stream = M.sfx["kone_motor" if kind == "kone" else "motor"]
 	motor.unit_size = 6
 	motor.position.y = 2.6
 	cabin.add_child(motor)
@@ -158,7 +158,7 @@ func handle(cmd: String, f: int) -> void:
 		M.say("Výtah %s je MIMO PROVOZ – probíhá rekonstrukce. Servisní spínač je v přízemí vedle šachty." % letter, 5)
 		return
 	if kind == "kone" and cmd in ["call", "go"]:
-		M.play("ding")
+		M.play("kone_btn")
 		if moving:
 			M.say("KONE: výtah jede, čekejte prosím.")
 		elif _at(f):
@@ -203,7 +203,7 @@ func _go(f: int) -> void:
 		M.say("Hoří, ale stará Transporta %s jede dál – relé cvakají!" % letter, 4)
 	target = f
 	moving = true
-	M.play("start")
+	M.play("kone_start" if kind == "kone" else "start")
 	get_tree().create_timer(1.0).timeout.connect(_motor_on)
 
 func _motor_on() -> void:
@@ -219,9 +219,8 @@ func _physics_process(delta: float) -> void:
 		if is_equal_approx(cabin.position.y, ty):
 			moving = false
 			motor.stop()
-			M.play("brake")
+			M.play("kone_brake" if kind == "kone" else "brake")
 			if kind == "kone":
-				M.play("ding")
 				M.say("KONE: patro %s." % M.fl(target))
 				_kone_set(target, true)
 			else:

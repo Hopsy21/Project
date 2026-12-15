@@ -1241,18 +1241,27 @@ func _sounds() -> void:
 	sfx["fire"] = _gen_crackle()
 	sfx["spray"] = _gen_noise(1.5, 0.6, 0.5, 0.5)
 	sfx["ding"] = _gen_ding()
+	for pre in ["helgos_", "kone_"]:
+		sfx[pre + "btn"] = sfx["relay"]
+		sfx[pre + "start"] = sfx["start"]
+		sfx[pre + "motor"] = sfx["motor"]
+		sfx[pre + "brake"] = sfx["brake"]
 	for k in sfx.keys():
 		for ext in ["ogg", "wav", "mp3"]:
 			var p := "res://sounds/%s.%s" % [k, ext]
 			if ResourceLoader.exists(p):
 				var s = load(p)
-				if (k == "motor" or k == "fire") and "loop" in s:
+				if (k.ends_with("motor") or k == "fire") and "loop" in s:
 					s.loop = true
 				sfx[k] = s
 				break
 	oneshot = AudioStreamPlayer.new()
 	oneshot.max_polyphony = 8
 	add_child(oneshot)
+
+## předpona zvuků podle namontovaného dílu (Transporta = původní nahrávky)
+func _pre(k: String) -> String:
+	return {NEW: "helgos_", KONE: "kone_"}.get(parts[k], "")
 
 func play(k: String) -> void:
 	oneshot.stream = sfx[k]
@@ -1599,7 +1608,7 @@ func _on_act(act: Array) -> void:
 		return
 	match act[0]:
 		"call":
-			play("relay")
+			play(_pre("ind:%d" % act[1]) + "btn" if _pre("ind:%d" % act[1]) != "" else "relay")
 			if moving:
 				say("Výtah už jede – svítí OBSAZENO.")
 			elif at_floor(act[1]):
@@ -1610,13 +1619,13 @@ func _on_act(act: Array) -> void:
 			else:
 				start(act[1])
 		"go":
-			play("relay")
+			play(_pre("panel") + "btn" if _pre("panel") != "" else "relay")
 			if stuck:
 				say("Tlačítko nereaguje… kabina uvízla.")
 			elif not moving and not at_floor(act[1]):
 				start(act[1])
 		"stop":
-			play("relay")
+			play(_pre("panel") + "btn" if _pre("panel") != "" else "relay")
 			var now := Time.get_ticks_msec() / 1000.0
 			stop_times.append(now)
 			while stop_times.size() > 0 and now - stop_times[0] > 3.0:
@@ -2253,7 +2262,8 @@ func start(f: int) -> void:
 		moving = false
 		await get_tree().create_timer(1.0).timeout
 		moving = true
-	play("start")
+	play(_pre("motor") + "start")
+	motor.stream = sfx[_pre("motor") + "motor"]
 	get_tree().create_timer(1.0).timeout.connect(_motor_on)
 
 func _motor_on() -> void:
@@ -2301,7 +2311,7 @@ func _physics_process(delta: float) -> void:
 		elif is_equal_approx(cabin.position.y, ty):
 			moving = false
 			motor.stop()
-			play("brake")
+			play(_pre("motor") + "brake")
 			say("Zabrzdění – patro %s. Kabina se ještě zhoupne na lanech." % fl(target))
 			_auto_open(target)
 	# lana a závaží
