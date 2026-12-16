@@ -171,6 +171,57 @@ class Tvor:
                 self.add(mat, mp, rot, list(p1))
         return body[-1]
 
+    def zb(self, mat, pos, size, r=0.02, n=8):
+        """Zaobleny kvadr - telo spotrebice nema ostre hrany."""
+        x, y, z = size
+        self.b(mat, pos, [x-2*r, y, z-2*r])
+        self.b(mat, pos, [x, y-2*r, z-2*r])
+        self.b(mat, pos, [x-2*r, y-2*r, z])
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                self.val(mat, [pos[0]+sx*(x/2-r), pos[1]+sy*(y/2-r), pos[2]],
+                         r, z-2*r, 'z', n=n)
+            for sz in (-1, 1):
+                self.val(mat, [pos[0]+sx*(x/2-r), pos[1], pos[2]+sz*(z/2-r)],
+                         r, y-2*r, 'y', n=n)
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                self.val(mat, [pos[0], pos[1]+sy*(y/2-r), pos[2]+sz*(z/2-r)],
+                         r, x-2*r, 'x', n=n)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                for sz in (-1, 1):
+                    self.kou(mat, [pos[0]+sx*(x/2-r), pos[1]+sy*(y/2-r),
+                                   pos[2]+sz*(z/2-r)], r, sub=1)
+
+    def trubka(self, mat, body, r, n=14, kolena=True):
+        """Kulata trubka podel drahy, v ohybech koule - spoj je plynuly."""
+        body = [np.array(p, float) for p in body]
+        for i in range(len(body)-1):
+            p0, p1 = body[i], body[i+1]
+            d = p1-p0; dl = float(np.linalg.norm(d))
+            if dl < 1e-6: continue
+            m = CYL(radius=r, height=dl, sections=n)
+            osa = d/dl; z = np.array([0, 0, 1.0])
+            v = np.cross(z, osa); sn = float(np.linalg.norm(v))
+            rot = R(math.atan2(sn, float(np.dot(z, osa))), v/sn) if sn > 1e-6 else None
+            self.add(mat, m, rot, list((p0+p1)/2))
+            if kolena and 0 < i < len(body)-1:
+                self.kou(mat, list(p0), r*1.04, sub=2)
+        if kolena:
+            for p in (body[0], body[-1]):
+                self.kou(mat, list(p), r*1.04, sub=2)
+
+    def oko_zapustene(self, pos, r=0.04, smer=(0, 0, 1), mat_duhovka="oko"):
+        """Oko zapustene do tmave jamky - nevypada jako nalepeny micek."""
+        s = np.array(smer, float); s = s/np.linalg.norm(s)
+        self.kou("cerna", pos, r*1.35, (1, 1, 0.55), sub=2)
+        self.kou(mat_duhovka, list(np.array(pos) + s*r*0.45), r*0.95,
+                 (1, 1, 0.5), sub=3)
+        self.kou("zornice", list(np.array(pos) + s*r*0.80), r*0.46, (1, 1, 0.4), sub=2)
+        self.kou("zub", list(np.array(pos) + s*r*0.95
+                             + np.array([r*0.25, r*0.26, 0])), r*0.11, sub=1)
+
     def scena(self):
         S = trimesh.Scene()
         for mat, lst in self.dily.items():
@@ -239,46 +290,59 @@ t.vicko([0.14, 0.905, 0.12], 0.045, (0, 0.6, 0.8))
 
 # ============================================================ 2. KABELY A CIPY
 t = tvor("kabely_cipy_ozivle")
-# hnizdo kabelu
 r_ = np.random.default_rng(7)
-for i in range(16):
-    a0 = r_.uniform(0, 6.28); a1 = a0 + r_.uniform(1.5, 4.0)
-    rr = r_.uniform(0.18, 0.42)
-    barva = r_.choice(["cerna", "guma", "med", "zelen_tm", "rez"])
-    t.chapadlo(barva,
-               [rr*np.cos(a0), 0.02, rr*np.sin(a0)],
-               [rr*1.9*np.cos(a1), r_.uniform(0.05, 0.55), rr*1.9*np.sin(a1)],
-               9, r_.uniform(0.016, 0.03), 0.012, r_.uniform(-0.15, 0.30),
-               r_.uniform(-0.1, 0.1))
-# jadro: svazek desek plosnych spoju
-for i, (ry, h) in enumerate([(0.0, 0.30), (1.1, 0.40), (2.2, 0.24), (3.4, 0.34)]):
-    t.b("zelen_tm", [0.05*np.cos(ry), h, 0.05*np.sin(ry)], [0.26, 0.19, 0.012],
-        rot=R(ry, [0, 1, 0]) @ R(r_.uniform(-0.3, 0.3), [1, 0, 0]))
-    # cipy na desce
-    for k in range(4):
-        t.b("cerna", [0.05*np.cos(ry)+(k-1.5)*0.055, h+0.03, 0.05*np.sin(ry)+0.012],
-            [0.04, 0.035, 0.012], rot=R(ry, [0, 1, 0]))
-        for nz in (-1, 1):                                    # nozicky cipu
-            for q in range(4):
-                t.b("kov", [0.05*np.cos(ry)+(k-1.5)*0.055-0.012+q*0.008,
-                            h+0.03, 0.05*np.sin(ry)+0.012+nz*0.022],
-                    [0.004, 0.004, 0.012], rot=R(ry, [0, 1, 0]))
-    # zlate cestky
-    for k in range(6):
-        t.b("mosaz", [0.05*np.cos(ry), h-0.06+k*0.022, 0.05*np.sin(ry)+0.007],
-            [0.22, 0.004, 0.002], rot=R(ry, [0, 1, 0]))
-# konektory jako tlamy se zuby
+# svazek silovych kabelu - cerna a seda guma, ne drevo
+for i in range(14):
+    a0 = r_.uniform(0, 6.28); a1 = a0 + r_.uniform(1.2, 3.4)
+    d0 = r_.uniform(0.10, 0.30); d1 = r_.uniform(0.35, 0.60)
+    barva = ["cerna", "guma", "cerna", "plech_tm"][i % 4]
+    t.chapadlo(barva, [d0*np.cos(a0), 0.015, d0*np.sin(a0)],
+               [d1*np.cos(a1), r_.uniform(0.05, 0.40), d1*np.sin(a1)],
+               10, r_.uniform(0.012, 0.022), 0.010, r_.uniform(-0.06, 0.16),
+               r_.uniform(-0.08, 0.08))
+# zvednuta "hlava" svazku
+t.chapadlo("cerna", [0, 0.04, -0.05], [0.04, 0.46, 0.14], 10, 0.045, 0.030, -0.10)
+t.chapadlo("guma", [0.05, 0.04, 0.02], [-0.06, 0.40, 0.16], 9, 0.035, 0.024, -0.08)
+# plochy kabel (ribbon) jako jazyk
+for i in range(10):
+    f = i/9.0
+    t.b("plech_tm", [0.02+0.16*f, 0.30-0.12*f+0.10*math.sin(math.pi*f), 0.20+0.22*f],
+        [0.085, 0.004, 0.030], rot=R(0.5*f, [1, 0, 0]) @ R(0.3*f, [0, 1, 0]))
+# zakladni deska jako hrudni kost
+t.b("zelen_tm", [0, 0.26, -0.02], [0.30, 0.34, 0.014], rot=R(0.12, [1, 0, 0]))
+for k in range(9):                                  # zlate cestky
+    t.b("mosaz", [-0.12+k*0.03, 0.26, -0.013], [0.004, 0.30, 0.002],
+        rot=R(0.12, [1, 0, 0]))
+for k in range(7):
+    t.b("mosaz", [0, 0.12+k*0.045, -0.013], [0.28, 0.003, 0.002], rot=R(0.12, [1, 0, 0]))
+# procesor uprostred
+t.b("plech_tm", [0, 0.28, -0.030], [0.095, 0.095, 0.010], rot=R(0.12, [1, 0, 0]))
+t.b("cerna", [0, 0.28, -0.038], [0.070, 0.070, 0.006], rot=R(0.12, [1, 0, 0]))
+for i in range(8):                                  # chladic
+    t.b("kov", [-0.035+i*0.010, 0.28, -0.048], [0.004, 0.085, 0.016],
+        rot=R(0.12, [1, 0, 0]))
+# mensi cipy s nozickami
+for (cx, cy) in [(-0.10, 0.15), (0.10, 0.16), (-0.09, 0.39), (0.10, 0.38)]:
+    t.b("cerna", [cx, cy, -0.026], [0.058, 0.026, 0.009], rot=R(0.12, [1, 0, 0]))
+    for nz in (-1, 1):
+        for q in range(6):
+            t.b("kov", [cx-0.022+q*0.009, cy+nz*0.016, -0.024],
+                [0.003, 0.009, 0.003], rot=R(0.12, [1, 0, 0]))
+# kondenzatory
+for (cx, cy, h) in [(-0.11, 0.27, 0.030), (0.11, 0.26, 0.024), (0.04, 0.42, 0.020)]:
+    t.val("plech_tm", [cx, cy, -0.028-h/2], 0.011, h, 'z', n=10, rot=R(0.12, [1, 0, 0]))
+    t.val("cerna", [cx, cy, -0.028-h], 0.011, 0.004, 'z', n=10)
+# konektory jako tlamy
 for sx in (-1, 1):
-    t.b("bila" if False else "plech", [sx*0.30, 0.16, 0.22], [0.10, 0.07, 0.05])
-    t.zuby([sx*0.30-0.04, 0.165, 0.245], [sx*0.30+0.04, 0.165, 0.245], 5, 0.022)
-    for q in range(5):
-        t.b("mosaz", [sx*0.30-0.035+q*0.018, 0.145, 0.243], [0.008, 0.02, 0.004])
-# oci: dve LED hluboko v hnizde
-t.oko([-0.07, 0.46, 0.14], 0.05, (0, 0.3, 1.0), zlost=0.5)
-t.oko([0.09, 0.50, 0.11], 0.042, (0, 0.3, 1.0), zlost=0.5)
-t.kou("led_mod", [-0.18, 0.30, 0.19], 0.018, sub=2)
-t.kou("led_mod", [0.21, 0.22, 0.14], 0.015, sub=2)
-t.kou("zluta", [0.02, 0.58, -0.05], 0.016, sub=2)
+    t.b("plech", [sx*0.21, 0.10, 0.12], [0.085, 0.055, 0.045])
+    for q in range(6):
+        t.b("mosaz", [sx*0.21-0.030+q*0.012, 0.088, 0.140], [0.005, 0.016, 0.004])
+    t.zuby([sx*0.21-0.032, 0.118, 0.142], [sx*0.21+0.032, 0.118, 0.142], 5, 0.018)
+# oci
+t.oko_zapustene([-0.055, 0.40, 0.012], 0.034, (0, 0.25, 1))
+t.oko_zapustene([0.062, 0.42, 0.010], 0.030, (0, 0.25, 1))
+t.kou("led_mod", [-0.15, 0.22, 0.10], 0.012, sub=2)
+t.kou("zluta", [0.17, 0.30, 0.04], 0.010, sub=2)
 
 # ============================================================ 3. TELEVIZOR
 t = tvor("televize_oziva")
@@ -357,113 +421,153 @@ for sx in (-1, 1):
 
 # ============================================================ 5. POTRUBI
 t = tvor("potrubi_ozivle")
-# svisle stoupacky
-for sx, r in ((-0.16, 0.055), (0.16, 0.045)):
-    t.val("rez", [sx, 1.05, 0], r, 2.10)
+# dve stoupacky v rohu, pozinkovane, s objimkami do zdi
+for sx, r_t, barva in ((-0.15, 0.045, "kov_tm"), (0.14, 0.036, "rez")):
+    t.trubka(barva, [[sx, 0.0, 0], [sx, 2.20, 0]], r_t, n=16)
     for i in range(5):
-        t.prst("kov_tm", [sx, 0.25+i*0.45, 0], r+0.012, 0.012, osa='y', n=12)
-# vodorovna odbocka s kolenem - ohyba se jako krk
-t.val("rez", [0.16, 1.70, 0.16], 0.045, 0.32, 'z')
-t.kou("rez", [0.16, 1.70, 0.0], 0.055, sub=2)
-t.val("rez", [0.16, 1.62, 0.34], 0.045, 0.28, 'y', rot=R(0.6, [1, 0, 0]))
-# ustí s tlamou
-t.val("rez", [0.16, 1.38, 0.46], 0.062, 0.12, 'z')
-t.prst("kov", [0.16, 1.38, 0.52], 0.075, 0.016, osa='z', n=16)
-t.val("cerna", [0.16, 1.38, 0.50], 0.05, 0.06, 'z', n=14)
-for i in range(8):
-    a = 2*np.pi*i/8
-    m = CONE(radius=0.014, height=0.055, sections=7)
+        y = 0.28 + i*0.46
+        t.prst("kov", [sx, y, 0], r_t+0.014, 0.012, osa='y', n=14)   # objimka
+        t.b("kov_tm", [sx, y, -0.085], [0.05, 0.05, 0.09])            # drzak do zdi
+        t.sroub("kov", [sx, y, -0.132], 0.009, 0.012, 'z')
+    # svar kazdych 0.7 m
+    for i in range(3):
+        t.prst(barva, [sx, 0.55 + i*0.70, 0], r_t+0.005, 0.006, osa='y', n=14)
+# odbocka s kolenem: nahoru, do strany a dopredu - plynuly ohyb
+draha = [[0.14, 1.62, 0], [0.14, 1.74, 0], [0.14, 1.80, 0.10],
+         [0.14, 1.74, 0.26], [0.14, 1.56, 0.40], [0.14, 1.36, 0.46]]
+t.trubka("rez", draha, 0.036, n=14)
+t.prst("kov", [0.14, 1.62, 0], 0.052, 0.012, osa='y', n=14)
+# usti s tlamou
+t.trubka("rez", [[0.14, 1.36, 0.46], [0.14, 1.34, 0.54]], 0.050, n=16)
+t.prst("kov", [0.14, 1.335, 0.555], 0.064, 0.013, osa='z', n=18)
+t.val("cerna", [0.14, 1.335, 0.545], 0.042, 0.03, 'z', n=16)
+for i in range(9):
+    a = 2*np.pi*i/9
+    m = CONE(radius=0.011, height=0.048, sections=7)
     m.apply_transform(R(np.pi/2, [1, 0, 0]))
     m.apply_transform(R(a, [0, 0, 1]))
-    t.add("zub", m, None, [0.16+0.052*np.cos(a), 1.38+0.052*np.sin(a), 0.52])
-t.oko([0.16, 1.38, 0.44], 0.03, (0, 0, 1), zlost=0.6)
-# ventil - kanon: netoci se dokola, jen drzi
-t.val("kov_tm", [-0.16, 1.30, 0], 0.07, 0.09, 'y')
-t.prst("med", [-0.16, 1.38, 0], 0.11, 0.014, osa='y', n=18)
-for i in range(4):
-    a = 2*np.pi*i/4
-    t.b("med", [-0.16+0.055*np.cos(a), 1.38, 0.055*np.sin(a)],
-        [0.11, 0.012, 0.016], rot=R(a, [0, 1, 0]))
-# prirubove sroubky
+    t.add("zub", m, None, [0.14+0.045*np.cos(a), 1.335+0.045*np.sin(a), 0.556])
+t.oko_zapustene([0.14, 1.335, 0.50], 0.026, (0, 0, 1))
+# ventil - kanon: netoci se, jen tam je
+t.val("kov_tm", [-0.15, 1.24, 0], 0.062, 0.085, 'y', n=16)
+t.prst("kov", [-0.15, 1.20, 0], 0.066, 0.010, osa='y', n=14)
+t.prst("med", [-0.15, 1.33, 0], 0.095, 0.013, osa='y', n=18)
+for i in range(5):
+    a = 2*np.pi*i/5
+    t.b("med", [-0.15+0.048*np.cos(a), 1.33, 0.048*np.sin(a)],
+        [0.095, 0.011, 0.014], rot=R(a, [0, 1, 0]))
+t.val("med", [-0.15, 1.335, 0], 0.016, 0.022, 'y', n=10)
 for i in range(6):
     a = 2*np.pi*i/6
-    t.sroub("kov", [-0.16+0.085*np.cos(a), 1.255, 0.085*np.sin(a)])
-# kapky
-for i, (yy, rr) in enumerate([(1.22, 0.012), (1.08, 0.009), (0.92, 0.007)]):
-    t.kou("sklo", [0.16, yy, 0.52], rr, (1, 1.5, 1), sub=2)
+    t.sroub("kov", [-0.15+0.078*np.cos(a), 1.197, 0.078*np.sin(a)], 0.008, 0.01, 'y')
+# izolace na kousku stoupacky
+for i in range(6):
+    t.prst("plech", [-0.15, 1.72+i*0.055, 0], 0.062, 0.022, osa='y', n=14)
+# kapky pod ustim
+for (yy, rr) in ((1.26, 0.011), (1.14, 0.008), (1.02, 0.006)):
+    t.kou("sklo", [0.14, yy, 0.555], rr, (1, 1.5, 1), sub=2)
+t.val("rez", [0.14, 0.004, 0.55], 0.07, 0.004, 'y', n=18)      # loužička
 # oci na stoupacce
-t.oko([-0.16, 1.80, 0.06], 0.045, (0, 0.2, 1))
-t.oko([-0.16, 1.80, -0.06], 0.045, (0, 0.2, -1))
+t.oko_zapustene([-0.15, 1.86, 0.042], 0.034, (0, 0.2, 1))
+t.oko_zapustene([-0.15, 1.86, -0.042], 0.034, (0, 0.2, -1))
 
 # ============================================================ 6. KOHOUTEK
 t = tvor("kohoutek_ozivy")
-# kus umyvadla pod nim
-t.b("plech", [0, 0.02, 0.06], [0.52, 0.04, 0.38])
-t.val("plech", [0, 0.03, 0.10], 0.14, 0.03, 'y', n=20)
-t.val("cerna", [0, 0.025, 0.10], 0.035, 0.02, 'y', n=12)
-# telo baterie
-t.val("mosaz", [0, 0.09, -0.08], 0.045, 0.12)
-t.prst("mosaz", [0, 0.16, -0.08], 0.05, 0.012, osa='y', n=14)
-# vyvysena hubice, ohnuta jako krk
-t.val("mosaz", [0, 0.26, -0.08], 0.032, 0.22)
-t.kou("mosaz", [0, 0.37, -0.08], 0.038, sub=2)
-t.val("mosaz", [0, 0.37, -0.01], 0.030, 0.16, 'z', rot=R(0.25, [1, 0, 0]))
-t.val("mosaz", [0, 0.345, 0.075], 0.030, 0.10, 'z', rot=R(0.9, [1, 0, 0]))
-# tlama na konci hubice
-t.val("kov_tm", [0, 0.30, 0.115], 0.040, 0.05, 'y')
-t.prst("mosaz", [0, 0.285, 0.115], 0.044, 0.010, osa='y', n=12)
-for i in range(7):
-    a = 2*np.pi*i/7
-    m = CONE(radius=0.008, height=0.034, sections=6)
+# umyvadlo: misa s okrajem, ne placka
+t.val("plech", [0, 0.062, 0.06], 0.245, 0.030, 'y', n=30)       # deska umyvadla
+t.val("plech", [0, 0.078, 0.06], 0.238, 0.012, 'y', n=30)       # lem
+t.val("plech", [0, 0.084, 0.06], 0.222, 0.010, 'y', n=30)
+for i in range(9):                                              # vybrana misa
+    f = i/8.0
+    t.val("plech", [0, 0.074-f*0.058, 0.06], 0.205-f*0.135, 0.012, 'y', n=26)
+t.val("cerna", [0, 0.016, 0.06], 0.028, 0.012, 'y', n=14)      # odpad
+t.prst("kov", [0, 0.020, 0.06], 0.030, 0.005, osa='y', n=12)
+# telo baterie - chromovane, stihle
+t.val("kov", [0, 0.085, -0.13], 0.034, 0.075, 'y', n=20)
+t.prst("kov", [0, 0.050, -0.13], 0.040, 0.009, osa='y', n=18)
+t.val("kov", [0, 0.170, -0.13], 0.026, 0.110, 'y', n=18)
+# hubice: plynuly oblouk dopredu
+oblouk = [[0, 0.225, -0.13], [0, 0.258, -0.118], [0, 0.272, -0.085],
+          [0, 0.272, -0.040], [0, 0.262, -0.005], [0, 0.240, 0.018]]
+t.trubka("kov", oblouk, 0.020, n=16)
+# perlator = tlama
+t.val("kov", [0, 0.222, 0.018], 0.027, 0.028, 'y', n=18)
+t.prst("kov", [0, 0.207, 0.018], 0.030, 0.007, osa='y', n=16)
+t.val("cerna", [0, 0.205, 0.018], 0.021, 0.008, 'y', n=14)
+for i in range(8):
+    a = 2*np.pi*i/8
+    m = CONE(radius=0.0065, height=0.028, sections=6)
     m.apply_transform(R(np.pi, [1, 0, 0]))
-    t.add("zub", m, None, [0.030*np.cos(a), 0.272, 0.115+0.030*np.sin(a)])
-t.kou("maso", [0, 0.30, 0.115], 0.026, (1, 0.6, 1), sub=2)
-# kapka, co prave padá
-t.kou("sklo", [0, 0.22, 0.115], 0.013, (1, 1.6, 1), sub=2)
-t.kou("sklo", [0, 0.13, 0.115], 0.009, (1, 1.4, 1), sub=2)
-# kohoutky teplá/studená jako usi
+    t.add("zub", m, None, [0.021*np.cos(a), 0.190, 0.018+0.021*np.sin(a)])
+t.kou("maso", [0, 0.206, 0.018], 0.016, (1, 0.55, 1), sub=2)
+# kapky
+t.kou("sklo", [0, 0.150, 0.018], 0.010, (1, 1.5, 1), sub=2)
+t.kou("sklo", [0, 0.098, 0.018], 0.007, (1, 1.35, 1), sub=2)
+# krizove kohouty po stranach
 for sx, barva in ((-1, "oko"), (1, "led_mod")):
-    t.val("mosaz", [sx*0.12, 0.10, -0.08], 0.022, 0.07, 'x')
-    t.val("mosaz", [sx*0.17, 0.10, -0.08], 0.042, 0.02, 'x', n=16)
+    t.val("kov", [sx*0.075, 0.095, -0.13], 0.016, 0.085, 'x', n=14)
+    t.val("kov", [sx*0.125, 0.095, -0.13], 0.030, 0.014, 'x', n=16)
     for i in range(4):
-        a = 2*np.pi*i/4
-        t.b("mosaz", [sx*0.18, 0.10+0.032*np.cos(a), -0.08+0.032*np.sin(a)],
-            [0.016, 0.055, 0.012], rot=R(a, [1, 0, 0]))
-    t.kou(barva, [sx*0.19, 0.10, -0.08], 0.012, sub=2)
+        a = np.pi*i/4
+        t.b("kov", [sx*0.133, 0.095+0.030*np.cos(a), -0.13+0.030*np.sin(a)],
+            [0.010, 0.062, 0.010], rot=R(a, [1, 0, 0]))
+    t.kou(barva, [sx*0.141, 0.095, -0.13], 0.010, sub=2)
 # oci na tele baterie
-t.oko([-0.028, 0.135, -0.042], 0.024, (-0.3, 0.2, 1))
-t.oko([0.028, 0.135, -0.042], 0.024, (0.3, 0.2, 1))
+t.oko_zapustene([-0.021, 0.128, -0.100], 0.019, (-0.3, 0.1, 1))
+t.oko_zapustene([0.021, 0.128, -0.100], 0.019, (0.3, 0.1, 1))
 
 # ============================================================ 7. ZELENE BERUSKY
 t = tvor("berusky_toxicke")
 rr = np.random.default_rng(42)
 def beruska(cx, cz, s=1.0, nat=0.0):
-    y = 0.030*s
-    t.kou("zelen", [cx, y, cz], 0.055*s, (1.0, 0.62, 1.22), sub=3)     # krovky
-    t.b("zelen_tm", [cx, y+0.030*s, cz], [0.004*s, 0.02*s, 0.13*s],
-        rot=R(nat, [0, 1, 0]))                                          # sev
-    for (ox, oz, rp) in [(-0.025, -0.020, 0.013), (0.025, -0.018, 0.012),
-                         (-0.022, 0.028, 0.011), (0.024, 0.030, 0.012),
-                         (-0.030, 0.006, 0.009), (0.031, 0.004, 0.009)]:
-        t.kou("zelen_tm", [cx+ox*s, y+0.028*s, cz+oz*s], rp*s, (1, 0.4, 1), sub=2)
-    t.kou("cerna", [cx, y+0.004*s, cz-0.052*s], 0.030*s, (1, 0.75, 0.85), sub=3)  # hlava
-    for sx in (-1, 1):                                                  # oci
-        t.kou("oko", [cx+sx*0.014*s, y+0.014*s, cz-0.072*s], 0.009*s, sub=2)
-    for sx in (-1, 1):                                                  # tykadla
-        t.val("cerna", [cx+sx*0.012*s, y+0.022*s, cz-0.086*s], 0.0025*s, 0.035*s,
-              'z', rot=R(sx*0.4, [0, 1, 0]) @ R(-0.5, [1, 0, 0]))
-    for i in range(3):                                                  # nozicky
+    """Electro green lady bug - kanon, faze 4: otrava babicky."""
+    rot = R(nat, [0, 1, 0])
+    def P(x, y, z):
+        v = np.array([x*s, y*s, z*s, 1.0])
+        v = rot @ v
+        return [cx+v[0], v[1], cz+v[2]]
+    y0 = 0.022*s
+    # krovky: klenuta kopule, delsi nez sirsi
+    t.kou("zelen", P(0, 0.020, 0.012), 0.062*s, (0.92, 0.78, 1.18), sub=3)
+    t.kou("zelen", P(0, 0.016, 0.045), 0.040*s, (0.80, 0.62, 0.85), sub=2)   # zadecek
+    # sev mezi krovkami
+    t.b("zelen_tm", P(0, 0.078, 0.012), [0.004*s, 0.012*s, 0.125*s], rot=rot)
+    # cerne tecky
+    for (ox, oz, rp) in [(-0.028, -0.012, 0.014), (0.028, -0.010, 0.013),
+                         (-0.024, 0.030, 0.012), (0.026, 0.032, 0.012),
+                         (-0.034, 0.012, 0.010), (0.034, 0.010, 0.010),
+                         (0.0, 0.055, 0.009)]:
+        t.kou("cerna", P(ox, 0.052, oz+0.012), rp*s, (1, 0.45, 1.1), sub=2)
+    # stitek (pronotum) a hlava
+    t.kou("cerna", P(0, 0.028, -0.048), 0.040*s, (1.05, 0.55, 0.70), sub=3)
+    t.kou("zelen", P(-0.022, 0.040, -0.052), 0.011*s, (1, 0.5, 1), sub=2)
+    t.kou("zelen", P(0.022, 0.040, -0.052), 0.011*s, (1, 0.5, 1), sub=2)
+    t.kou("cerna", P(0, 0.020, -0.082), 0.026*s, (1.0, 0.80, 0.85), sub=3)
+    # oci a tykadla
+    for sx in (-1, 1):
+        t.kou("oko", P(sx*0.017, 0.026, -0.098), 0.008*s, sub=2)
+        t.kou("zornice", P(sx*0.017, 0.026, -0.104), 0.004*s, sub=1)
+        t.trubka("cerna", [P(sx*0.012, 0.034, -0.096),
+                           P(sx*0.024, 0.050, -0.124),
+                           P(sx*0.040, 0.044, -0.140)], 0.0028*s, n=6)
+    # nozicky se dvema klouby
+    for i, zz in enumerate((-0.052, -0.012, 0.030)):
         for sx in (-1, 1):
-            t.val("cerna", [cx+sx*0.050*s, y-0.012*s, cz-0.030*s+i*0.030*s],
-                  0.0035*s, 0.045*s, 'x', rot=R(sx*0.6, [0, 0, 1]))
-    t.kou("zelen", [cx, y+0.052*s, cz], 0.016*s, (1, 0.5, 1), sub=2)    # jedovaty lesk
-# hejno
-beruska(0.0, 0.0, 1.6, 0.0)
-for i in range(11):
-    a = rr.uniform(0, 6.28); d = rr.uniform(0.14, 0.42)
-    beruska(d*math.cos(a), d*math.sin(a), rr.uniform(0.7, 1.15), rr.uniform(0, 3.14))
-# kalu¾ jedu pod nimi
-t.val("zelen_tm", [0, 0.002, 0.05], 0.30, 0.004, 'y', n=28)
+            k1 = P(sx*0.034, 0.024, zz)
+            k2 = P(sx*0.062, 0.016, zz + sx*0.004)
+            k3 = P(sx*0.072, 0.0, zz + 0.014)
+            t.trubka("cerna", [k1, k2, k3], 0.0038*s, n=6)
+    # jedovaty lesk a kapka jedu
+    t.kou("zelen", P(0, 0.090, 0.012), 0.016*s, (1, 0.42, 1), sub=2)
+    if s > 1.0:
+        t.kou("zelen", P(0.02, 0.006, -0.10), 0.010*s, (1, 1.4, 1), sub=2)
+beruska(0.0, 0.0, 1.7, 0.2)
+for i in range(10):
+    a = rr.uniform(0, 6.28); d = rr.uniform(0.16, 0.44)
+    beruska(d*math.cos(a), d*math.sin(a), rr.uniform(0.75, 1.2), rr.uniform(0, 6.28))
+# kaluz jedu
+t.val("zelen_tm", [0, 0.0015, 0.04], 0.33, 0.003, 'y', n=30)
+t.val("zelen", [0, 0.0030, 0.04], 0.18, 0.002, 'y', n=24)
 
 # ============================================================ 8. LEDNICE
 t = tvor("lednice_oziva")
@@ -572,42 +676,84 @@ for sx in (-1, 1):                                        # drzaky do zdi
 
 # ============================================================ 13. ZARIVKA
 t = tvor("zarivka_oziva")
-t.b("plech_tm", [0, 2.86, 0], [1.26, 0.09, 0.16])         # teleso u stropu
+Y = 2.74
+# plechove korytko s odraznou plochou
+t.b("plech_tm", [0, Y+0.120, 0], [1.26, 0.030, 0.15])           # strop korytka
+for sz in (-1, 1):                                               # sikme boky
+    t.b("plech_tm", [0, Y+0.072, sz*0.098], [1.26, 0.115, 0.016],
+        rot=R(sz*0.55, [1, 0, 0]))
+t.b("plech", [0, Y+0.112, 0], [1.22, 0.004, 0.13])              # odrazka
+for sx in (-1, 1):                                               # celni vika
+    t.b("plech_tm", [sx*0.625, Y+0.068, 0], [0.026, 0.135, 0.20])
+    t.val("kov", [sx*0.60, Y, 0], 0.022, 0.05, 'x', n=14)        # objimka
+    for q in (-1, 1):
+        t.val("kov", [sx*0.585, Y+q*0.006, 0], 0.004, 0.02, 'x', n=6)  # kolicky
+# trubice se sklenenym koncem
+t.val("sklo", [0, Y, 0], 0.019, 1.16, 'x', n=18)
+t.val("zluta", [0, Y, 0], 0.014, 1.12, 'x', n=14)
+t.val("plech", [-0.56, Y, 0], 0.020, 0.03, 'x', n=14)
+t.val("plech", [0.56, Y, 0], 0.020, 0.03, 'x', n=14)
+# startér a predradnik
+t.val("plech", [0.30, Y+0.040, 0.06], 0.016, 0.040, 'y', n=12)
+t.b("plech_tm", [-0.15, Y+0.150, 0], [0.22, 0.040, 0.06])
+# oci v korytku a zuby na okraji
+t.oko_zapustene([-0.19, Y+0.012, 0.072], 0.030, (0, -0.25, 1))
+t.oko_zapustene([0.19, Y+0.012, 0.072], 0.030, (0, -0.25, 1))
+t.zuby([-0.30, Y-0.030, 0.082], [0.30, Y-0.030, 0.082], 9, 0.028)
+# zaveseni na dvou retizcich ke stropu
 for sx in (-1, 1):
-    t.b("plech", [sx*0.62, 2.84, 0], [0.04, 0.12, 0.14])
-t.val("sklo", [0, 2.80, 0], 0.028, 1.18, 'x', n=16)       # trubice
-t.val("zluta", [0, 2.80, 0], 0.020, 1.10, 'x', n=12)      # svetlo uvnitr
-t.val("kov", [-0.60, 2.80, 0], 0.030, 0.05, 'x', n=12)
-t.val("kov", [0.60, 2.80, 0], 0.030, 0.05, 'x', n=12)
-t.oko([-0.20, 2.80, 0.035], 0.038, (0, -0.3, 1), zlost=0.7)
-t.oko([0.20, 2.80, 0.035], 0.038, (0, -0.3, 1), zlost=0.7)
-t.zuby([-0.30, 2.745, 0.05], [0.30, 2.745, 0.05], 9, 0.03)
-# visi na dratech a kyve se
-for sx in (-1, 1):
-    t.val("cerna", [sx*0.40, 2.95, 0], 0.006, 0.14, 'y', rot=R(sx*0.08, [0, 0, 1]))
+    for i in range(9):
+        t.prst("kov_tm", [sx*0.42, Y+0.150+i*0.022, 0], 0.009, 0.0022,
+               osa='x' if i % 2 else 'z', n=8)
+    t.b("plech_tm", [sx*0.42, Y+0.355, 0], [0.05, 0.018, 0.05])
 
 # ============================================================ 14. TELEFON
 t = tvor("telefon_ozivy")
-t.b("cerna", [0, 0.05, 0], [0.24, 0.10, 0.20])
-t.b("cerna", [0, 0.115, -0.02], [0.22, 0.04, 0.14], rot=R(-0.1, [1, 0, 0]))
-t.val("plech", [0, 0.115, 0.055], 0.055, 0.015, 'y', n=20)      # cisel. kotouc
+# telo: zaobleny klin, vzadu vyssi
+t.zb("cerna", [0, 0.055, 0.01], [0.235, 0.085, 0.215], r=0.022, n=8)
+t.zb("cerna", [0, 0.105, -0.055], [0.225, 0.075, 0.095], r=0.020, n=8)
+for sx in (-1, 1):                                   # nozky
+    for sz in (-1, 1):
+        t.val("guma", [sx*0.085, 0.010, 0.01+sz*0.075], 0.010, 0.016)
+# cislovy kotouc se seti dirkami
+t.val("plech_tm", [0, 0.100, 0.045], 0.062, 0.010, 'y', n=26)
+t.val("cerna", [0, 0.106, 0.045], 0.054, 0.004, 'y', n=24)
 for i in range(10):
-    a = 2*np.pi*i/10
-    t.val("cerna", [0.038*np.cos(a), 0.124, 0.055+0.038*np.sin(a)], 0.009, 0.006,
-          'y', n=8)
-# sluchatko lezici navrchu, zveda se jako hlava
-t.b("cerna", [0, 0.20, 0.0], [0.22, 0.05, 0.06], rot=R(0.15, [1, 0, 0]))
+    a = -0.5 + 2*np.pi*i/13
+    t.val("cerna", [0.040*np.sin(a), 0.108, 0.045+0.040*np.cos(a)], 0.009, 0.010,
+          'y', n=10)
+    t.prst("plech", [0.040*np.sin(a), 0.108, 0.045+0.040*np.cos(a)], 0.011, 0.002,
+           osa='y', n=8)
+t.val("plech", [0, 0.112, 0.045], 0.016, 0.006, 'y', n=14)   # stred kotouce
+t.b("kov", [0.052, 0.108, 0.078], [0.012, 0.008, 0.022], rot=R(0.5, [0, 1, 0]))  # zarazka
+# vidlice
 for sx in (-1, 1):
-    t.val("cerna", [sx*0.10, 0.17, 0.0], 0.038, 0.05, 'y', n=14)
-t.oko([-0.05, 0.225, 0.035], 0.026, (0, 0.3, 1))
-t.oko([0.05, 0.225, 0.035], 0.026, (0, 0.3, 1))
-t.zuby([-0.07, 0.185, 0.035], [0.07, 0.185, 0.035], 5, 0.022)
-# kroucena snura
-for i in range(26):
-    f = i/25.0
-    a = f*20.0
-    t.kou("cerna", [0.12+0.22*f+0.018*math.cos(a), 0.14-0.09*f+0.018*math.sin(a),
-                    -0.04+0.10*f], 0.009, sub=1)
+    t.b("cerna", [sx*0.072, 0.152, -0.055], [0.030, 0.030, 0.050])
+# sluchatko: dva sirsi konce a tenci stred, zvednute jako hlava
+t.zb("cerna", [0, 0.205, -0.045], [0.072, 0.048, 0.060], r=0.016, n=8)   # naslouchatko
+t.zb("cerna", [0, 0.196, 0.075], [0.066, 0.044, 0.056], r=0.015, n=8)    # mluvitko
+for i in range(7):                                                        # rukojet
+    f = i/6.0
+    t.b("cerna", [0, 0.206+0.018*math.sin(math.pi*f), -0.045+f*0.12],
+        [0.034, 0.024, 0.022])
+t.val("plech_tm", [0, 0.185, 0.080], 0.024, 0.006, 'y', n=16)            # mrizka mluvitka
+for i in range(6):
+    a = 2*np.pi*i/6
+    t.val("cerna", [0.012*np.cos(a), 0.182, 0.080+0.012*np.sin(a)], 0.003, 0.006,
+          'y', n=6)
+# oci a zuby na sluchatku
+t.oko_zapustene([-0.026, 0.228, -0.062], 0.019, (-0.2, 0.3, -1))
+t.oko_zapustene([0.026, 0.228, -0.062], 0.019, (0.2, 0.3, -1))
+t.zuby([-0.026, 0.186, 0.098], [0.026, 0.186, 0.098], 5, 0.018)
+# kroucena snura: pravidelna spirala od tela ke sluchatku
+for i in range(44):
+    f = i/43.0
+    a = f*26.0
+    t.kou("cerna", [0.105 + 0.11*f + 0.019*math.cos(a),
+                    0.115 - 0.055*f + 0.019*math.sin(a),
+                    -0.02 + 0.07*f], 0.0075, sub=1)
+# privodni snura do zdi
+t.chapadlo("cerna", [-0.10, 0.040, -0.10], [-0.40, 0.012, -0.28], 10, 0.009, 0.008, 0.05)
 
 # ============================================================ 15. ROZVADEC
 t = tvor("rozvadec_ozivy")
@@ -647,52 +793,83 @@ t.oko([0.22, 0.95, 0.05], 0.03, (0, 0.2, 1))
 t.oko([0.00, 0.65, 0.05], 0.03, (0, 0.2, 1))
 
 # ============================================================ 17. ANTENA
-# kanon: na nadrazi spadlo "molo" do batohu a u Mikea doma z nej vznikla
-# zradna antena. Tahle stoji na strese panelaku.
+# Kanon: sirenove "molo" se u Mikea doma udelalo antenou. Tahle stoji
+# na strese panelaku a tvari se, ze chyta signal.
 t = tvor("antena_oziva")
-t.val("kov_tm", [0, 1.10, 0], 0.045, 2.20)
+# stozar z trubky s patkou a vzperami
+t.trubka("kov_tm", [[0, 0.0, 0], [0, 2.30, 0]], 0.032, n=16)
+t.val("kov_tm", [0, 0.012, 0], 0.16, 0.024, 'y', n=20)
 for i in range(4):
-    for sx in (-1, 1):
-        y = 0.60 + i*0.45
-        t.val("kov", [sx*0.01, y, 0], 0.012, 0.50 - i*0.07, 'x',
-              rot=R(sx*0.1, [0, 1, 0]))
-        t.kou("kov", [sx*(0.26-i*0.035), y, 0], 0.018, sub=2)
-t.b("plech_tm", [0, 2.26, 0], [0.16, 0.12, 0.16])
-t.kou("maso", [0, 2.40, 0], 0.11, (1.0, 0.85, 1.0), sub=3)   # hlava, co se otevre
-t.zuby([-0.08, 2.40, 0.075], [0.08, 2.40, 0.075], 7, 0.04)
-t.oko([-0.045, 2.46, 0.085], 0.03, (0, 0.3, 1), zlost=0.8)
-t.oko([0.045, 2.46, 0.085], 0.03, (0, 0.3, 1), zlost=0.8)
-for i in range(3):                                            # kotvici lanka
-    a = 2*np.pi*i/3
-    t.chapadlo("kov_tm", [0.35*np.cos(a), 0.02, 0.35*np.sin(a)],
-               [0, 1.60, 0], 8, 0.006, 0.005, -0.05)
+    a = 2*np.pi*i/4 + 0.4
+    t.sroub("kov", [0.12*np.cos(a), 0.026, 0.12*np.sin(a)], 0.010, 0.016, 'y')
+    t.trubka("kov_tm", [[0.115*np.cos(a), 0.035, 0.115*np.sin(a)],
+                        [0.030*np.cos(a), 0.62, 0.030*np.sin(a)]], 0.011, n=8)
+# nosnik (boom) a prvky - klasicka Yagi
+t.trubka("kov", [[0, 1.95, -0.52], [0, 1.95, 0.62]], 0.018, n=14)
+delky = [0.78, 0.74, 0.62, 0.54, 0.48, 0.42, 0.38, 0.34]
+for i, d in enumerate(delky):
+    z = -0.44 + i*0.135
+    t.trubka("kov", [[-d/2, 1.95, z], [d/2, 1.95, z]], 0.008, n=10)
+    t.b("plech_tm", [0, 1.95, z], [0.030, 0.026, 0.026])
+# reflektor vzadu: mrizka
+for i in range(5):
+    t.trubka("kov", [[-0.42, 1.95-0.18+i*0.09, -0.50],
+                     [0.42, 1.95-0.18+i*0.09, -0.50]], 0.006, n=8)
+for sx in (-1, 1):
+    t.trubka("kov", [[sx*0.40, 1.77, -0.50], [sx*0.40, 2.13, -0.50]], 0.006, n=8)
+# svorka na stozar a svod
+t.b("kov_tm", [0, 1.95, 0.0], [0.07, 0.08, 0.07])
+t.chapadlo("cerna", [0.03, 1.90, 0.04], [0.16, 0.30, 0.22], 14, 0.009, 0.008, 0.12)
+# hlava nahore - to, co se tvari jako anténní krabička
+t.b("plech_tm", [0, 2.34, 0], [0.13, 0.10, 0.13])
+t.kou("maso", [0, 2.45, 0], 0.095, (1.0, 0.92, 1.05), sub=3)
+t.zuby([-0.065, 2.45, 0.070], [0.065, 2.45, 0.070], 7, 0.034)
+t.oko_zapustene([-0.038, 2.50, 0.078], 0.024, (0, 0.3, 1))
+t.oko_zapustene([0.038, 2.50, 0.078], 0.024, (0, 0.3, 1))
+# kotvici lanka
+for i in range(3):
+    a = 2*np.pi*i/3 + 0.9
+    t.trubka("kov_tm", [[0.46*np.cos(a), 0.02, 0.46*np.sin(a)],
+                        [0.012*np.cos(a), 1.70, 0.012*np.sin(a)]], 0.004, n=6)
 
 # ============================================================ 18. NUZ
-# Obycejny kuchynsky nuz z panelakove kuchyne: ocelova cepel,
-# drevena strenka na tri nyty. Neozil - je to vec do ruky.
+# Kuchynsky nuz z panelakove kuchyne. Cepel ma hrbet, bricho a spicku,
+# strenka je ze dvou drevenych stranic na tri nyty.
 t = tvor("nuz")
-# cepel: od strenky se rozsiruje a pak se svazuje do spicky
-for i in range(14):
-    f = i/13.0
-    sir = 0.034 + 0.013*math.sin(math.pi*min(1.0, f*1.15)) - 0.030*max(0.0, f-0.72)/0.28
-    tl = 0.0030 - 0.0014*f
-    t.b("kov", [0, 0.0, 0.035 + f*0.165], [max(sir, 0.003), tl, 0.014])
-t.b("kov", [0, -0.012, 0.11], [0.004, 0.022, 0.15])          # hrbet neni, jen zuzeni
-for i in range(12):                                           # nabrouseny bril
-    f = i/11.0
-    sir = 0.034 + 0.013*math.sin(math.pi*min(1.0, f*1.15)) - 0.030*max(0.0, f-0.72)/0.28
-    t.b("zub", [0, -0.0, 0.035 + f*0.165], [max(sir, 0.003)*0.14, 0.0016, 0.013],
-        rot=None)
-t.b("kov", [0, 0, 0.028], [0.046, 0.006, 0.018])              # zaruba
-# strenka
-for i in range(9):
-    f = i/8.0
-    t.b("drevo", [0, 0, -0.012 - f*0.105], [0.030 - 0.006*math.sin(math.pi*f),
-                                            0.019 - 0.004*f, 0.016])
-t.kou("drevo", [0, 0, -0.125], 0.016, (1.0, 0.62, 0.9), sub=2)
-for i, z in enumerate((-0.035, -0.070, -0.105)):              # nyty
-    t.val("kov", [0, 0, z], 0.004, 0.034, 'y', n=10)
-t.b("kov", [0, 0, 0.010], [0.034, 0.0065, 0.016])             # patka cepele
+L = 0.195                                          # delka cepele
+def profil(f):
+    """sirka cepele v podilu delky: u zaruby nejsirsi, pak do spicky"""
+    if f < 0.70:
+        return 0.040 - 0.004*f
+    return 0.037 * max(0.0, 1.0 - (f-0.70)/0.30)**0.85
+for i in range(26):
+    f = i/25.0
+    sir = max(profil(f), 0.0025)
+    tl = 0.0026 - 0.0013*f                         # ztencuje se ke spicce
+    y_s = -0.004*max(0.0, f-0.55)                  # hrbet klesa ke spicce
+    t.b("kov", [0, y_s + sir*0.5 - 0.020, 0.030 + f*L], [tl, sir, L/26*1.05])
+    # nabrouseny bril po spodni hrane
+    t.b("zub", [0, y_s - 0.020, 0.030 + f*L], [tl*0.5, 0.0030, L/26*1.05])
+t.kou("kov", [0, -0.0205, 0.030+L], 0.0022, (0.6, 1.2, 1.6), sub=2)   # spicka
+# zaruba
+t.b("kov", [0, -0.004, 0.022], [0.0135, 0.034, 0.018])
+t.kou("kov", [0, -0.004, 0.0155], 0.0085, (1.6, 2.0, 0.8), sub=2)
+# trn skrz strenku
+t.b("kov", [0, -0.002, -0.052], [0.0045, 0.019, 0.125])
+# dve drevene stranice
+for sx in (-1, 1):
+    for i in range(10):
+        f = i/9.0
+        h = 0.0225 - 0.0035*math.sin(math.pi*f)
+        t.b("drevo", [sx*0.0062, -0.002, -0.004 - f*0.108],
+            [0.0075, h*2, 0.0122])
+    t.kou("drevo", [sx*0.0045, -0.002, -0.118], 0.010, (1.2, 2.0, 1.1), sub=2)
+t.b("drevo", [0, 0.0175, -0.058], [0.0125, 0.004, 0.115])      # hrbet strenky
+t.b("drevo", [0, -0.0215, -0.058], [0.0125, 0.004, 0.115])
+for z in (-0.016, -0.058, -0.100):                             # nyty
+    t.val("kov", [0, -0.002, z], 0.0038, 0.0135, 'x', n=10)
+    for sx in (-1, 1):
+        t.val("kov", [sx*0.0068, -0.002, z], 0.0045, 0.0012, 'x', n=10)
 
 # ============================================================ 19. LOD
 # Co Zed hazi po domech. Rezava naklad'ak, delka 92 m.
