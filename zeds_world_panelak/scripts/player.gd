@@ -60,13 +60,9 @@ func _ready() -> void:
 	baterka.visible = false
 	kamera.add_child(baterka)
 
-	var props := load("res://assets/models/props_zed.glb") as PackedScene
+	var props := load("res://assets/models/zive/sekera.glb") as PackedScene
 	if props:
-		var inst := props.instantiate()
-		for n in inst.find_children("sekera*", "", true, false):
-			sekera_model = n.duplicate()
-			break
-		inst.queue_free()
+		sekera_model = props.instantiate()
 	if sekera_model:
 		# sekera v ruce: malá a vpravo dole, ať nezakrývá výhled
 		sekera_model.position = Vector3(0.30, -0.46, -0.52)

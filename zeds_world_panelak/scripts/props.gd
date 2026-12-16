@@ -2,9 +2,14 @@ extends Node3D
 ## Oživlé předměty. Občas v domě něco ožije — pozná se podle očí a zvuku.
 ## Zneškodní se sekerou.
 
-const MODEL := "res://assets/models/props_zed.glb"
-## ALIVER oživuje techniku, ne nábytek — kánon Edice 2.5, odd. 1.
-const DRUHY := ["lednice_oziva", "televize_oziva", "pracka_oziva", "radio_oziva"]
+## ALIVER oživuje techniku — kánon Edice 2.5, odd. 1.
+## Každý tvor má vlastní model ve složce zive/.
+const DRUHY := ["pracka_oziva", "televize_oziva", "lednice_oziva", "radio_oziva",
+	"sporak_oziva", "vysavac_oziva", "radiator_oziva", "telefon_ozivy",
+	"kabely_cipy_ozivle", "ventilace_oziva", "potrubi_ozivle", "kohoutek_ozivy",
+	"zarivka_oziva", "rozvadec_ozivy", "schranky_ozivle", "zidle_oziva",
+	"berusky_toxicke"]
+const CESTA := "res://assets/models/zive/%s.glb"
 
 var zvuk: Node
 var hrac: CharacterBody3D
@@ -19,18 +24,11 @@ func _process(delta: float) -> void:
 func _oziv() -> void:
 	if hrac == null:
 		return
-	var scn := load(MODEL) as PackedScene
+	var druh: String = DRUHY[randi() % DRUHY.size()]
+	var scn := load(CESTA % druh) as PackedScene
 	if scn == null:
 		return
-	var inst := scn.instantiate()
-	var druh: String = DRUHY[randi() % DRUHY.size()]
-	var model: Node3D = null
-	for n in inst.find_children(druh + "*", "MeshInstance3D", true, false):
-		model = n.duplicate()
-		break
-	inst.queue_free()
-	if model == null:
-		return
+	var model: Node3D = scn.instantiate()
 
 	var p := preload("res://scripts/prop_alive.gd").new()
 	p.zvuk = zvuk
