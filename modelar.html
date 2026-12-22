@@ -18,7 +18,7 @@ button.on{background:var(--acc);color:#1a0010;border-color:var(--acc);font-weigh
 input[type=range]{width:100%}
 input[type=color]{width:100%;height:36px;border:0;background:none}
 .row{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
-#camui{position:fixed;right:10px;top:10px;z-index:3;display:grid;grid-template-columns:repeat(3,48px);gap:4px}#camui button{min-height:44px;margin:0;font-size:18px}
+#camui{position:fixed;right:10px;bottom:56px;z-index:3;display:grid;grid-template-columns:repeat(3,48px);gap:4px}#camui button{min-height:44px;margin:0;font-size:18px}
 #msg{position:fixed;right:10px;bottom:10px;background:#000a;padding:8px 12px;border-radius:8px;z-index:2;max-width:70vw}
 #sel{color:var(--cy);font-size:12px;word-break:break-all}
 input[type=file]{display:none}
@@ -86,7 +86,11 @@ function prepMat(m){
   if(m.map&&m.map.image){const im=m.map.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);
     const t=new THREE.CanvasTexture(c);t.flipY=m.map.flipY;t.encoding=THREE.sRGBEncoding;t.wrapS=m.map.wrapS;t.wrapT=m.map.wrapT;m.map=t;texOf.set(m,c)}
   return m}
-function loadBuf(buf){msg('Načítám…');new THREE.GLTFLoader().parse(buf,'',g=>{
+function inlineImgs(buf){try{const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)return buf;const jl=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bo=20+jl+8,bl=dv.getUint32(20+jl,true);
+  if(!j.images)return buf;for(const im of j.images){if(im.bufferView==null)continue;const bv=j.bufferViews[im.bufferView],u=new Uint8Array(buf,bo+(bv.byteOffset||0),bv.byteLength);let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));im.uri='data:'+(im.mimeType||'image/png')+';base64,'+btoa(b);delete im.bufferView;delete im.mimeType}
+  let js=new TextEncoder().encode(JSON.stringify(j));const pad=(4-js.length%4)%4,jp=new Uint8Array(js.length+pad).fill(32);jp.set(js);const bin=new Uint8Array(buf,20+jl,8+bl+((4-bl%4)%4)>buf.byteLength-20-jl?buf.byteLength-20-jl:8+bl);
+  const out=new Uint8Array(12+8+jp.length+bin.length),o=new DataView(out.buffer);o.setUint32(0,0x46546C67,true);o.setUint32(4,2,true);o.setUint32(8,out.length,true);o.setUint32(12,jp.length,true);o.setUint32(16,0x4E4F534A,true);out.set(jp,20);out.set(bin,20+jp.length);return out.buffer}catch(e){console.log(e);return buf}}
+function loadBuf(buf){msg('Načítám…');buf=inlineImgs(buf);new THREE.GLTFLoader().parse(buf,'',g=>{
     root.clear();meshes=[];undo=[];const parts=new Map();g.scene.updateMatrixWorld(true);
     const list=[];g.scene.traverse(o=>{if(o.isMesh)list.push(o)});
     for(const o of list){
