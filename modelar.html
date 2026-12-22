@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Voxie modelář</title>
+<style>
+:root{--bg:#0d0710;--pan:#1c1020;--ink:#f3e9f5;--mut:#a993ad;--acc:#ff4fa3;--cy:#3fe0d0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#v{position:fixed;inset:0;touch-action:none}
+#ui{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--pan);overflow-y:auto;padding:12px;border-right:1px solid #3a2440;z-index:2}
+#ui.hide{transform:translateX(-100%)}
+#tog{position:fixed;left:258px;top:8px;z-index:3;width:44px;height:44px}
+#ui.hide~#tog{left:8px}
+h1{font-size:18px;margin:0 0 8px;color:var(--acc)}
+h2{font-size:12px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+button,label.f{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 10px;margin:2px;border:1px solid #4a2f52;border-radius:8px;background:#2a1830;color:var(--ink);font:inherit;cursor:pointer}
+button.on{background:var(--acc);color:#1a0010;border-color:var(--acc);font-weight:700}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+input[type=range]{width:100%}
+input[type=color]{width:100%;height:36px;border:0;background:none}
+.row{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+#msg{position:fixed;right:10px;bottom:10px;background:#000a;padding:8px 12px;border-radius:8px;z-index:2;max-width:70vw}
+#sel{color:var(--cy);font-size:12px;word-break:break-all}
+input[type=file]{display:none}
+</style></head><body>
+<canvas id="v"></canvas>
+<div id="ui">
+<h1>Voxie modelář</h1>
+<label class="f" style="width:100%">📂 Načíst model (.glb)<input type="file" id="file" accept=".glb,.gltf"></label>
+<h2>Nástroj</h2>
+<div class="g" id="tools"></div>
+<h2>Štětec</h2>
+<div class="row"><span>Velikost</span><span id="sz">0.30</span></div><input type="range" id="size" min="0.03" max="1.5" step="0.01" value="0.3">
+<div class="row"><span>Síla</span><span id="st">0.40</span></div><input type="range" id="str" min="0.02" max="1" step="0.01" value="0.4">
+<div class="row"><span>Barva malování</span></div><input type="color" id="col" value="#1a0f08">
+<h2>Vybraný díl</h2>
+<div id="sel">klikni nástrojem „Vybrat díl“</div>
+<div class="g">
+<button id="del">Smazat díl</button><button id="sub">Zjemnit síť</button>
+</div>
+<div class="row"><span>Posun X / Y / Z</span></div>
+<input type="range" id="px" min="-3" max="3" step="0.01" value="0"><input type="range" id="py" min="-3" max="3" step="0.01" value="0"><input type="range" id="pz" min="-3" max="3" step="0.01" value="0">
+<div class="row"><span>Otočení X / Y / Z</span></div>
+<input type="range" id="rx" min="-3.14" max="3.14" step="0.01" value="0"><input type="range" id="ry" min="-3.14" max="3.14" step="0.01" value="0"><input type="range" id="rz" min="-3.14" max="3.14" step="0.01" value="0">
+<h2>Celé</h2>
+<div class="g"><button id="undo">↶ Zpět</button><button id="light">💡 Světlo</button><button id="exp" style="grid-column:span 2">💾 Uložit .glb</button></div>
+<p style="color:var(--mut);font-size:12px">Táhni po modelu = nástroj. Táhni mimo model nebo s nástrojem „Kamera“ = otáčení, dvěma prsty zoom. „Zjemnit síť“ před řezáním děr dá hladší okraje.</p>
+</div>
+<button id="tog">☰</button>
+<div id="msg">Načti model – např. squirm.glb ze složky models</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), msg=t=>$('msg').textContent=t;
+const TOOLS=[['orbit','🎥 Kamera'],['push','Promáčknout'],['pull','Vytáhnout'],['crumple','Pomačkat'],['smooth','Vyhladit'],['cut','✂ Díra'],['burn','🔥 Ohořet'],['paint','🖌 Malovat'],['eye','🔴 Rudé oko'],['pick','Vybrat díl']];
+let tool='push';
+$('tools').innerHTML=TOOLS.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('');
+const setTool=k=>{tool=k;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t==k))};
+$('tools').onclick=e=>{if(e.target.dataset.t)setTool(e.target.dataset.t)};setTool('push');
+$('tog').onclick=()=>$('ui').classList.toggle('hide');
+['size','str'].forEach(i=>$(i).oninput=()=>{$('sz').textContent=(+$('size').value).toFixed(2);$('st').textContent=(+$('str').value).toFixed(2)});
+
+const R=new THREE.WebGLRenderer({canvas:$('v'),antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color(0x140a16);
+const C=new THREE.PerspectiveCamera(40,1,0.01,200);C.position.set(0,4,12);
+const O=new THREE.OrbitControls(C,R.domElement);O.target.set(0,3,0);O.update();
+S.add(new THREE.HemisphereLight(0xffffff,0x332233,0.9));const dl=new THREE.DirectionalLight(0xffeedd,0.9);dl.position.set(4,8,6);S.add(dl);
+const root=new THREE.Group();S.add(root);
+const resize=()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};addEventListener('resize',resize);resize();
+(function loop(){requestAnimationFrame(loop);R.render(S,C)})();
+
+let meshes=[],sel=null,undo=[];
+const texOf=new Map();
+function prepMat(m){
+  m=m.clone();m.side=THREE.DoubleSide;
+  if(m.map&&m.map.image){const im=m.map.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);
+    const t=new THREE.CanvasTexture(c);t.flipY=m.map.flipY;t.encoding=THREE.sRGBEncoding;t.wrapS=m.map.wrapS;t.wrapT=m.map.wrapT;m.map=t;texOf.set(m,c)}
+  return m}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;msg('Načítám…');
+  f.arrayBuffer().then(buf=>new THREE.GLTFLoader().parse(buf,'',g=>{
+    root.clear();meshes=[];undo=[];g.scene.updateMatrixWorld(true);
+    const list=[];g.scene.traverse(o=>{if(o.isMesh)list.push(o)});
+    for(const o of list){
+      let geo=o.geometry.clone();
+      if(o.isSkinnedMesh){const p=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);o.boneTransform(i,v);p.setXYZ(i,v.x,v.y,v.z)}geo.applyMatrix4(o.matrixWorld)}
+      else geo.applyMatrix4(o.matrixWorld);
+      ['skinIndex','skinWeight'].forEach(a=>geo.deleteAttribute(a));
+      if(geo.index)geo=geo.toNonIndexed();
+      const mat=Array.isArray(o.material)?o.material.map(prepMat):prepMat(o.material);
+      const m=new THREE.Mesh(geo,mat);m.name=o.name||'dil';m.userData.base=new THREE.Vector3();root.add(m);meshes.push(m);
+    }
+    const b=new THREE.Box3().setFromObject(root),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
+    O.target.copy(c);C.position.copy(c).add(new THREE.Vector3(0,s*0.1,s*1.1));O.update();
+    msg(`Načteno: ${meshes.length} dílů`);
+  },err=>msg('Chyba: '+err)))};
+
+// ----- raycast & tahání -----
+const rc=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function hit(e){const r=R.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(ndc,C);return rc.intersectObjects(meshes,false)[0]}
+let drag=false,last=0;
+R.domElement.addEventListener('pointerdown',e=>{
+  if(tool=='orbit')return;const h=hit(e);if(!h)return;
+  O.enabled=false;drag=true;
+  if(tool=='pick'){select(h.object);return}
+  saveUndo(h.object);apply(h);
+},true);
+R.domElement.addEventListener('pointermove',e=>{if(!drag||tool=='pick'||tool=='eye'||tool=='cut')return;const now=performance.now();if(now-last<30)return;last=now;const h=hit(e);if(h)apply(h)});
+addEventListener('pointerup',()=>{if(drag){drag=false;O.enabled=true;meshes.forEach(m=>m.geometry.computeBoundingSphere())}});
+
+function saveUndo(m){
+  const c=texOf.get(Array.isArray(m.material)?m.material[0]:m.material);
+  undo.push({m,geo:m.geometry.clone(),img:c?[c,c.getContext('2d').getImageData(0,0,c.width,c.height)]:null,kids:[...root.children]});if(undo.length>25)undo.shift()}
+$('undo').onclick=()=>{const u=undo.pop();if(!u)return;u.m.geometry.dispose();u.m.geometry=u.geo;
+  if(u.img){u.img[0].getContext('2d').putImageData(u.img[1],0,0);(Array.isArray(u.m.material)?u.m.material:[u.m.material]).forEach(x=>x.map&&(x.map.needsUpdate=true))}
+  root.children.slice().forEach(k=>{if(!u.kids.includes(k))root.remove(k)});u.kids.forEach(k=>{if(!k.parent){root.add(k);if(k.isMesh&&!meshes.includes(k))meshes.push(k)}});meshes=meshes.filter(k=>k.parent);msg('Vráceno')};
+
+const noise=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
+const vn=(x,y,z)=>{let t=0,a=1;for(let o=0;o<3;o++){const f=3*(1<<o);t+=a*(Math.sin(x*f+1.3)*Math.sin(y*f*1.1+0.7)*Math.sin(z*f*0.9+2.1));a*=0.5}return t};
+function apply(h){
+  const m=h.object,rad=+$('size').value,k=+$('str').value,p=h.point,n=h.face.normal.clone();
+  if(tool=='burn'||tool=='paint')return paint(h,rad,k);
+  if(tool=='eye')return addEye(h,rad);
+  const pos=m.geometry.attributes.position,a=pos.array,v=new THREE.Vector3();
+  if(tool=='cut')return cut(m,p,rad);
+  let cx=0,cy=0,cz=0,cn=0;
+  if(tool=='smooth'){for(let i=0;i<a.length;i+=3){const dx=a[i]-p.x,dy=a[i+1]-p.y,dz=a[i+2]-p.z;if(dx*dx+dy*dy+dz*dz<rad*rad){cx+=a[i];cy+=a[i+1];cz+=a[i+2];cn++}}if(!cn)return;cx/=cn;cy/=cn;cz/=cn}
+  for(let i=0;i<a.length;i+=3){
+    const dx=a[i]-p.x,dy=a[i+1]-p.y,dz=a[i+2]-p.z,d2=dx*dx+dy*dy+dz*dz;if(d2>rad*rad)continue;
+    const f=Math.pow(1-Math.sqrt(d2)/rad,2)*k*rad*0.35;
+    if(tool=='push'){a[i]-=n.x*f;a[i+1]-=n.y*f;a[i+2]-=n.z*f}
+    else if(tool=='pull'){a[i]+=n.x*f;a[i+1]+=n.y*f;a[i+2]+=n.z*f}
+    else if(tool=='crumple'){const q=vn(a[i]*2/rad,a[i+1]*2/rad,a[i+2]*2/rad)*f*1.6;a[i]+=n.x*q+(noise(a[i],a[i+1],a[i+2])-.5)*f*.3;a[i+1]+=n.y*q;a[i+2]+=n.z*q}
+    else if(tool=='smooth'){const w=f/(rad*0.35)*0.5;a[i]+=(cx-a[i])*w;a[i+1]+=(cy-a[i+1])*w;a[i+2]+=(cz-a[i+2])*w}
+  }
+  pos.needsUpdate=true;m.geometry.computeVertexNormals()}
+function cut(m,p,rad){
+  const g=m.geometry,pos=g.attributes.position,keep=[];
+  for(let t=0;t<pos.count;t+=3){let x=0,y=0,z=0;for(let j=0;j<3;j++){x+=pos.getX(t+j);y+=pos.getY(t+j);z+=pos.getZ(t+j)}x/=3;y/=3;z/=3;
+    const d=Math.hypot(x-p.x,y-p.y,z-p.z);if(d>rad*(0.85+noise(x,y,z)*0.3))keep.push(t)}
+  const ng=new THREE.BufferGeometry();
+  for(const name in g.attributes){const at=g.attributes[name],is=at.itemSize,out=new at.array.constructor(keep.length*3*is);let o=0;
+    for(const t of keep)for(let j=0;j<3;j++)for(let c=0;c<is;c++)out[o++]=at.array[(t+j)*is+c];ng.setAttribute(name,new THREE.BufferAttribute(out,is,at.normalized))}
+  if(g.groups.length){/* víc materiálů: zjednodušeně jeden */}
+  g.dispose();m.geometry=ng;msg('Díra vyříznuta')}
+function paint(h,rad,k){
+  const m=h.object,mat=Array.isArray(m.material)?m.material[h.face.materialIndex||0]:m.material,c=texOf.get(mat);
+  if(!c||!h.uv){if(!Array.isArray(m.material)){const col=new THREE.Color($('col').value);mat.color.lerp(tool=='burn'?new THREE.Color(0x140c08):col,k*0.3)}return}
+  const x=h.uv.x*c.width,y=(mat.map.flipY?1-h.uv.y:h.uv.y)*c.height,r=Math.max(4,rad*c.width*0.08),g=c.getContext('2d');
+  if(tool=='burn'){
+    for(let s=0;s<6;s++){const ox=x+(Math.random()-.5)*r,oy=y+(Math.random()-.5)*r,rr=r*(0.3+Math.random()*0.7);const gr=g.createRadialGradient(ox,oy,0,ox,oy,rr);
+      gr.addColorStop(0,`rgba(${Math.random()<.5?'8,5,3':'40,22,10'},${k*0.6})`);gr.addColorStop(1,'rgba(20,10,5,0)');g.fillStyle=gr;g.fillRect(ox-rr,oy-rr,rr*2,rr*2)}
+  }else{const gr=g.createRadialGradient(x,y,0,x,y,r),cc=new THREE.Color($('col').value),rgb=`${cc.r*255|0},${cc.g*255|0},${cc.b*255|0}`;gr.addColorStop(0,`rgba(${rgb},${k})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+  mat.map.needsUpdate=true}
+function addEye(h,rad){
+  const n=h.face.normal,p=h.point.clone().addScaledVector(n,-rad*0.4),grp=new THREE.Group();grp.name='RudeOko';
+  const s=new THREE.Mesh(new THREE.SphereGeometry(rad*0.18,16,12),new THREE.MeshStandardMaterial({color:0xff1a08,emissive:0xff1a08,emissiveIntensity:4}));grp.add(s);
+  const l=new THREE.PointLight(0xff2010,2,rad*4);l.position.addScaledVector(n,rad*0.5);grp.add(l);grp.position.copy(p);root.add(grp);msg('Rudé oko přidáno (nejlépe do vyříznuté díry)')}
+$('light').onclick=()=>{const l=new THREE.PointLight(0xff3020,1.5,6);l.position.copy(C.position).lerp(O.target,0.7);root.add(l);msg('Světlo přidáno u kamery')};
+
+// ----- díly -----
+function select(m){sel=m;$('sel').textContent=m.name+` (${m.geometry.attributes.position.count/3|0} trojúhelníků)`;['px','py','pz'].forEach((k,i)=>$(k).value=m.position.getComponent(i));['rx','ry','rz'].forEach((k,i)=>$(k).value=m.rotation.toArray()[i]);
+  meshes.forEach(x=>(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(x==m?0x331022:0)))}
+['px','py','pz','rx','ry','rz'].forEach(k=>$(k).oninput=()=>{if(!sel)return;sel.position.set(+$('px').value,+$('py').value,+$('pz').value);sel.rotation.set(+$('rx').value,+$('ry').value,+$('rz').value)});
+$('del').onclick=()=>{if(!sel)return;saveUndo(sel);root.remove(sel);meshes=meshes.filter(x=>x!=sel);msg('Díl smazán: '+sel.name);sel=null;$('sel').textContent='—'};
+$('sub').onclick=()=>{if(!sel)return msg('Nejdřív vyber díl');saveUndo(sel);const g=sel.geometry,at=g.attributes,out={};
+  if(at.position.count>900000)return msg('Síť už je dost jemná');
+  for(const k in at)out[k]=[];
+  const T=at.position.count/3;
+  for(let t=0;t<T;t++){const P={};for(const k in at){const is=at[k].itemSize,v=[0,1,2].map(j=>Array.from({length:is},(_,c)=>at[k].array[(t*3+j)*is+c])),mid=(a,b)=>a.map((x,i)=>(x+b[i])/2);
+      const m01=mid(v[0],v[1]),m12=mid(v[1],v[2]),m20=mid(v[2],v[0]);P[k]=[v[0],m01,m20, m01,v[1],m12, m20,m12,v[2], m01,m12,m20]}
+    for(const k in at)P[k].forEach(x=>out[k].push(...x))}
+  const ng=new THREE.BufferGeometry();for(const k in at)ng.setAttribute(k,new THREE.BufferAttribute(new at[k].array.constructor(out[k]),at[k].itemSize,at[k].normalized));
+  g.dispose();sel.geometry=ng;select(sel);msg('Síť zjemněna')};
+
+// ----- export -----
+$('exp').onclick=()=>{msg('Ukládám…');meshes.forEach(x=>(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(0)));
+  new THREE.GLTFExporter().parse(root,r=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r],{type:'model/gltf-binary'}));a.download='model_upraveny.glb';a.click();msg('Uloženo: model_upraveny.glb')},e=>msg('Chyba exportu: '+e),{binary:true})};
+}
+</script>
+</body></html>
