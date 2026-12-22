@@ -1,0 +1,59 @@
+7 NIGHT'S AT VOXIE'S 4 – VOICELINES
+Nahraj každou větu do souboru s tímto názvem (wav). Zatím jsou ve hře jako titulky.
+
+NIGHTMARE VOXIE – hluboký, pomalý, chraplavý, jako rozbitý zpěvák
+nv1.wav   Little one... open the door for old Voxie.   [otevírá dveře / skříň]
+nv2.wav   The show is not over. The show is never over.   [otevírá dveře / skříň]
+nv3.wav   I can see you from the rain, Ema.   [u okna]
+nv4.wav   Turn it off! That light burns!   [zahnán světlem]
+nv5.wav   I will come back... with a louder song.   [zahnán světlem]
+nv6.wav   Two mouths. Both hungry.   [lekačka]
+
+NIGHTMARE HOLLOW BUNNY – D., tichý, milý a proto děsivý, skoro šeptá
+nb1.wav   One... two... three... I know this closet.   [otevírá dveře / skříň]
+nb2.wav   Don't turn around, Ema.   [stojí za Emou]
+nb3.wav   I'm right behind you. I always was.   [stojí za Emou]
+nb4.wav   Where did you go? This is my favourite part.   [hledá ji]
+nb5.wav   Good. Hide again. I like it when you hide.   [zahnán světlem]
+nb6.wav   Found you.   [lekačka]
+nb7.wav   You know what I did. So you can't wake up.   [jen 7. noc]
+nb8.wav   No Voxie tonight. No puppet. Just you and me.   [jen 7. noc]
+nb9.wav   Your dad is not coming. He never saw a thing.   [jen 7. noc]
+
+DARK NIGHTTIME – trhaný, jako zaseknutá deska, chvílemi pozpátku
+dn1.wav   Your song... is running... out...   [ukolébavka zpomaluje]
+dn2.wav   Rewind. Rewind. Let's play that night again.   [spouští se ze stropu]
+dn3.wav   Four hands. One little girl. Where are you?   [hledá ji]
+dn4.wav   I can hear your heart. It's off the beat.   [hledá ji]
+dn5.wav   Is somebody... sleeping under the bed?   [kouká pod postel]
+dn6.wav   Next track, then. Sleep tight.   [odchází]
+dn7.wav   Drop the needle!   [lekačka]
+
+EMA – holčička, šeptá, bojí se (jen věty, které ještě nemají nahrávku)
+em1.wav   One o'clock... still so long.
+em2.wav   Two. I wish Dad would come.
+em3.wav   Three. This is the worst hour.
+em4.wav   It's four already. Hold on, Ema.
+em5.wav   Five. It will be light soon.
+em6.wav   Cocoa, are you here with me?
+em7.wav   DJ Rewind looks different in the dark.
+em8.wav   It's just a dream. It's just a dream.
+em9.wav   I can hear footsteps...
+em10.wav  Why does he keep looking for me?
+em11.wav  Hollow Bunny... I don't want to play anymore.
+em12.wav  Dad, where are you?
+em13.wav  I can't fall asleep.
+em14.wav  This storm never ends.
+em15.wav  Go away!
+em16.wav  He ran away... for now.
+em17.wav  He is scared of the light. It works.
+em18.wav  Leave me alone!
+em19.wav  My hands are shaking.
+em20.wav  The flashlight is dying... please, not now.
+em21.wav  I have to save the light.
+em23.wav  I know what you did.
+em25.wav  When the lullaby stops, I have to hide under the bed.
+em26.wav  Quiet. Not a sound.
+em27.wav  The lullaby... it's slowing down.
+em28.wav  He's gone. I can come out.
+em29.wav  Someone is breathing behind me.
