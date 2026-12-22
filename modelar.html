@@ -35,7 +35,7 @@ input[type=file]{display:none}
 <h2>Vybraný díl</h2>
 <div id="sel">klikni nástrojem „Vybrat díl“</div>
 <div class="g">
-<button id="del">Smazat díl</button><button id="sub">Zjemnit síť</button>
+<button id="del">Smazat díl</button><button id="sub">Zjemnit síť</button><button id="fill" style="grid-column:span 2">⚪ Bílý vnitřek</button>
 </div>
 <div class="row"><span>Posun X / Y / Z</span></div>
 <input type="range" id="px" min="-3" max="3" step="0.01" value="0"><input type="range" id="py" min="-3" max="3" step="0.01" value="0"><input type="range" id="pz" min="-3" max="3" step="0.01" value="0">
@@ -43,7 +43,7 @@ input[type=file]{display:none}
 <input type="range" id="rx" min="-3.14" max="3.14" step="0.01" value="0"><input type="range" id="ry" min="-3.14" max="3.14" step="0.01" value="0"><input type="range" id="rz" min="-3.14" max="3.14" step="0.01" value="0">
 <h2>Celé</h2>
 <div class="g"><button id="undo">↶ Zpět</button><button id="light">💡 Světlo</button><button id="exp" style="grid-column:span 2">💾 Uložit .glb</button></div>
-<p style="color:var(--mut);font-size:12px">Táhni po modelu = nástroj. Táhni mimo model nebo s nástrojem „Kamera“ = otáčení, dvěma prsty zoom. „Zjemnit síť“ před řezáním děr dá hladší okraje.</p>
+<p style="color:var(--mut);font-size:12px">Táhni po modelu = nástroj. Táhni mimo model nebo s nástrojem „Kamera“ = otáčení, dvěma prsty zoom. „Zjemnit síť“ před řezáním děr dá hladší okraje. „Bílý vnitřek“ vyplní model zevnitř bílou vrstvou, kterou po vyříznutí díry můžeš pomačkat a dát do ní oko.</p>
 </div>
 <button id="tog">☰</button>
 <div id="msg">Načti model – např. squirm.glb ze složky models</div>
@@ -175,6 +175,15 @@ $('sub').onclick=()=>{if(!sel)return msg('Nejdřív vyber díl');saveUndo(sel);c
   const ng=new THREE.BufferGeometry();for(const k in at)ng.setAttribute(k,new THREE.BufferAttribute(new at[k].array.constructor(out[k]),at[k].itemSize,at[k].normalized));
   g.dispose();sel.geometry=ng;select(sel);msg('Síť zjemněna')};
 
+$('fill').onclick=()=>{const list=sel?[sel]:meshes.filter(m=>!m.userData.inner&&!/guitar|strap|hat|cream|object_(7|9|11|13)$/i.test(m.name));if(!list.length)return msg('Nejdřív načti model');
+  for(const m of list){if(m.userData.hasInner)continue;const g=m.geometry.clone();g.computeBoundingBox();const c=g.boundingBox.getCenter(new THREE.Vector3()),sz=g.boundingBox.getSize(new THREE.Vector3());
+    const th=Math.max(0.01,Math.min(sz.x,sz.y,sz.z)*0.05),a=g.attributes.position;g.computeVertexNormals();const nr=g.attributes.normal,acc=new Map(),key=i=>`${a.getX(i).toFixed(4)},${a.getY(i).toFixed(4)},${a.getZ(i).toFixed(4)}`;
+    for(let i=0;i<a.count;i++){const k=key(i),v=acc.get(k)||[0,0,0];v[0]+=nr.getX(i);v[1]+=nr.getY(i);v[2]+=nr.getZ(i);acc.set(k,v)}
+    const ks=[];for(let i=0;i<a.count;i++)ks.push(key(i));
+    let out=0,tot=0;for(let i=0;i<a.count;i++){const v=acc.get(ks[i]);out+=(a.getX(i)-c.x)*v[0]+(a.getY(i)-c.y)*v[1]+(a.getZ(i)-c.z)*v[2]>0?1:0;tot++}const sg=out>tot/2?1:-1;
+    for(let i=0;i<a.count;i++){const v=acc.get(ks[i]).map(x=>x*sg),L=Math.hypot(...v)||1;a.setXYZ(i,a.getX(i)-v[0]/L*th,a.getY(i)-v[1]/L*th,a.getZ(i)-v[2]/L*th)}
+    g.computeVertexNormals();const im=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xf2f0ea,roughness:0.8,side:THREE.DoubleSide}));im.name=m.name+'_vnitrek';im.userData.inner=true;m.userData.hasInner=true;root.add(im);meshes.push(im)}
+  msg(sel?'Vnitřek přidán k vybranému dílu':'Bílý vnitřek přidán ke všem dílům – po vyříznutí díry ho můžeš mačkat a dát do něj oko')};
 // ----- export -----
 $('exp').onclick=()=>{msg('Ukládám…');meshes.forEach(x=>(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(0)));
   new THREE.GLTFExporter().parse(root,r=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r],{type:'model/gltf-binary'}));a.download='model_upraveny.glb';a.click();msg('Uloženo: model_upraveny.glb')},e=>msg('Chyba exportu: '+e),{binary:true})};
