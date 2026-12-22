@@ -1,0 +1,126 @@
+{
+ "2": {
+  "title": "ARCHIV 1997 · OSLAVA",
+  "hero": "voxie",
+  "bg": "party",
+  "len": 2300,
+  "intro": "14. června 1997, 20:00. Narozeninová oslava. Jsi Voxie – teda pan Vojtěch v kostýmu. Rozdej dorty!",
+  "goals": [
+   {
+    "x": 520,
+    "kind": "kid",
+    "c": "#ff6b6b",
+    "text": "Dort pro Aničku! „Děkuju, Voxie!“"
+   },
+   {
+    "x": 900,
+    "kind": "kid",
+    "c": "#6bb2ff",
+    "text": "Dort pro Tomáše! „Voxie, proč ti nesvítí oči?“"
+   },
+   {
+    "x": 1300,
+    "kind": "kid",
+    "c": "#7cff6b",
+    "text": "Dort pro Ellu! „Cocoo, pojď si hrát!“"
+   },
+   {
+    "x": 1750,
+    "kind": "bunny",
+    "text": "Cocoa: „Pane Vojtěchu, ten oblek jiskří…“"
+   },
+   {
+    "x": 2100,
+    "kind": "cake",
+    "text": "Poslední dort. Oslavenec sfoukne svíčky…"
+   }
+  ],
+  "end": [
+   "Pak zhasla světla.",
+   "Děti utekly s rodiči ven. Zámky dveří se samy zamkly.",
+   "Na pódiu zůstal jen Voxie. A z kostýmu bylo slyšet: „Pomoc… nejde to sundat.“"
+  ]
+ },
+ "3": {
+  "title": "ARCHIV 1997 · SCHOVKA",
+  "hero": "bunny",
+  "bg": "arcade",
+  "len": 2300,
+  "intro": "Ta samá noc, 21:30. Jsi Cocoa. V herně se ztratila malá holčička. Najdi ji.",
+  "goals": [
+   {
+    "x": 600,
+    "kind": "cab",
+    "text": "Za automatem nikdo není…"
+   },
+   {
+    "x": 1100,
+    "kind": "tube",
+    "text": "„Cocoo? Bojím se tmy.“ – „Neboj, jsem tady. Schovej se v trubkách.“"
+   },
+   {
+    "x": 1600,
+    "kind": "shadow",
+    "text": "Ve tmě stojí Voxie. Oči mu nesvítí. „Kde jsou všichni? Nevidím…“"
+   },
+   {
+    "x": 2050,
+    "kind": "door",
+    "text": "Cocoa otevřela zadní dveře. Holčička utekla ven k mámě."
+   }
+  ],
+  "end": [
+   "Cocoa se vrátila pro pana Vojtěcha.",
+   "Ale Voxie už nemluvil. Jen šel. Pomalu. Ke kanceláři.",
+   "Od té noci Cocoa čeká na někoho, kdo jí pomůže ho dostat ven."
+  ]
+ },
+ "4": {
+  "title": "ARCHIV 1997 · OBCHŮZKA",
+  "hero": "guard",
+  "bg": "hall",
+  "len": 2300,
+  "intro": "15. června 1997, 2:00. Jsi noční hlídač. Ten, co ti teď volá. Udělej obchůzku.",
+  "goals": [
+   {
+    "x": 550,
+    "kind": "paper",
+    "text": "Policejní páska. Na papíře: „Nehoda. Spis uzavřen.“"
+   },
+   {
+    "x": 1000,
+    "kind": "ticket",
+    "text": "Kapitán Ticket sám počítá: LÍSTKY 0/5. „Kdo má pět, dostane klíč.“"
+   },
+   {
+    "x": 1500,
+    "kind": "voxie",
+    "text": "Voxie stojí u dveří kanceláře. Klepe. „Pusť mě. Prosím.“"
+   },
+   {
+    "x": 2000,
+    "kind": "lock",
+    "text": "ZAMČENÁ MÍSTNOST – kancelář pana Vojtěcha. Hlídač si vzal klíč a utekl."
+   }
+  ],
+  "end": [
+   "Hlídač dal druhý den výpověď.",
+   "Herna zavřela. Animatronici zůstali zapnutí. Nikdo nevěděl, jak je vypnout.",
+   "Pět lístků. Někde v herně. A klíč, který se nikdy nevrátil."
+  ]
+ },
+ "5": {
+  "title": "ARCHIV 1997 · ZÁMKY OBLEKU",
+  "hero": "man",
+  "bg": "hall",
+  "len": 2400,
+  "sl": true,
+  "intro": "„Tyhle springlock obleky jsou naprosto v pohodě, není se čeho bát…“",
+  "goals": [],
+  "end": [
+   "Bývalý hlídač už se z chodby nevrátil.",
+   "Pružinové zámky obleku selhaly.",
+   "Od té noci se v herně nic nevypíná."
+  ]
+ }
+}
