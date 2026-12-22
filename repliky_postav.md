@@ -204,6 +204,61 @@ Všechny věty, které postavy ve hře říkají (zdroj: `NaV1/data/texts.json`)
 96. Tak zatím! A dávej pozor na levé dveře!
    - Odpovědi hráče (Cocoa je neříká): [Konec]
 
-## SQUIRM
+## SQUIRM (nové – návrh, zatím není ve hře)
 
-Ve hře zatím nemá žádné repliky (zatím není ve hře).
+Squirm se ve hře teprve objeví. Návrh vět ve stejném stylu jako u Voxieho a Cocoy: hudebník z pódia s kytarou, krémem a party kloboučkem.
+
+### Začátek noci (`start`)
+97. Raz, dva, tři… ladím! Show může začít!
+98. Ahoj, hlídači! Přišel ses podívat na koncert?
+99. Dneska zahraju jen pro tebe.
+
+### Na chodbě (`hall`)
+100. Plazím se, plazím… a brnkám.
+101. Slyšíš tu kytaru? To jsem já!
+102. Čtyři nožičky, žádný spěch.
+
+### U dveří (`door`)
+103. Ťuk ťuk! Mám pro tebe písničku!
+104. Pustíš mě? Krém se mi rozpouští.
+105. Jen jednu sloku. Slibuju.
+
+### Zavřené dveře (`closed`)
+106. Hm… tak zahraju za dveřmi.
+107. Publikum odešlo… zase.
+
+### Posvícení baterkou (`flash`)
+108. Au, reflektor! Moc brzo, ještě nehraju!
+109. Dobře, dobře… jdu se naladit.
+
+### Dlouhé zírání (`stare`)
+110. Fanoušek? Nebo… pozoruješ?
+111. Nekoukej tak. Ztrácím rytmus.
+
+### Na kameře (`camera`)
+112. Ahoj, kamero! Natáčíš můj koncert?
+113. Usměj se! Tohle bude na kazetě.
+
+### Tma (`dark`)
+114. Tma… Tohle je ta písnička. Ta narozeninová.
+115. Světla zhasla. Přídavek hraju já.
+
+### Varování (`help`)
+116. Pssst… Voxie zpívá falešně. Je blízko!
+117. Slyším kroky vlevo. To nejsem já!
+
+### Příběh (`lore`)
+118. Ten večer jsem hrál pořád dokola. Nikdo mi neřekl, ať přestanu.
+119. Cocoa je moje kamarádka. A Voxie… dřív zpíval hezky.
+120. Na kazetě z devadesát osmého hraju taky. Viděl jsi ji?
+
+### Ráno, 6:00 (`win`)
+121. Konec koncertu! Díky, žes zůstal až do konce.
+
+### Poškozený (`broken`)
+122. Str-str-struny… praskly…
+123. Ne-nevidím… hmatník…
+124. Pís-písnička… se… zasekla…
+
+### Jumpscare (`scare`)
+125. PŘÍDAVEK!
