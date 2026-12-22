@@ -204,61 +204,88 @@ Všechny věty, které postavy ve hře říkají (zdroj: `NaV1/data/texts.json`)
 96. Tak zatím! A dávej pozor na levé dveře!
    - Odpovědi hráče (Cocoa je neříká): [Konec]
 
-## SQUIRM (nové – návrh, zatím není ve hře)
+## SQUIRM (nová postava – zatím není ve hře)
 
-Squirm se ve hře teprve objeví. Návrh vět ve stejném stylu jako u Voxieho a Cocoy: hudebník z pódia s kytarou, krémem a party kloboučkem.
+### Kdo to je
+- **Rockový animatronik**, kytarista Voxieho kapely. Postaven v roce **1997** jako náhrada za DJ Rewinda: děti chtěly „opravdovou kapelu“.
+- **Není to uvězněné dítě ani duše.** Je to čistý stroj, jediný bez duše.
+- **Polovodičový animatronik (bez springlocků).** Stejně jako Cocoa je z nové generace 1997:
+  - Staré obleky (Old Voxie 1979, Hollow Bunny) jsou na pružinové zámky a člověk v nich může být uvnitř.
+  - Cocoa a Squirm jsou plně robotické, s polovodičovými deskami místo pružin.
+- **Čip osobnosti.** Squirm má experimentální polovodičový „personality chip“, který se učí z reakcí dětí, aby věděl, jaké písničky je baví.
 
-### Začátek noci (`start`)
-97. Raz, dva, tři… ladím! Show může začít!
-98. Ahoj, hlídači! Přišel ses podívat na koncert?
-99. Dneska zahraju jen pro tebe.
+### Minulost a hráč
+- **1998:** hráč měl u Voxieho narozeninovou oslavu. Celou show stál u pódia, tleskal Squirmovi a pak mu přišel ukázat svou nafukovací kytaru.
+- Čip si ho uložil jako **„Number One Fan“**. Nikdo ho nikdy nepřeprogramoval.
+- Po zavření podniku stál Squirm přes 25 let ve tmě a pořád dokola přehrával tuhle jednu vzpomínku.
+- Teď hráč (30+) přichází jako noční hlídač a **Squirm ho pozná**.
 
-### Na chodbě (`hall`)
-100. Plazím se, plazím… a brnkám.
-101. Slyšíš tu kytaru? To jsem já!
-102. Čtyři nožičky, žádný spěch.
+### Osobnost
+- Hlučný, přátelský rocker, mluví jako moderátor koncertu. Má rád lidi, nejvíc hráče.
+- **Nechce ublížit. Chce, abys zůstal na jeho show… navždy.** Jeho láska je stejně nebezpečná jako cizí nenávist.
+- Bez hudby je smutný a neklidný, a proto se hýbe.
 
-### U dveří (`door`)
-103. Ťuk ťuk! Mám pro tebe písničku!
-104. Pustíš mě? Krém se mi rozpouští.
-105. Jen jednu sloku. Slibuju.
+### Mechanika (místo DJ Rewinda)
+- Na tabletu mu pouštíš hudbu. Dokud hraje, Squirm „koncertuje“ na pódiu.
+- Když hudba dojde, jde tě hledat, protože potřebuje publikum.
+- V pozdějších nocích chce konkrétní písničky. Špatná písnička ho naštve a zrychlí ho.
+- **Twist (noc 6–7):** jako jediný stojí na tvé straně. Přehluší ostatní hudbou a zablokuje jim cestu: „Nobody touches my fan!“
 
-### Zavřené dveře (`closed`)
-106. Hm… tak zahraju za dveřmi.
-107. Publikum odešlo… zase.
+### Repliky (EN = ve hře, CZ = překlad)
 
-### Posvícení baterkou (`flash`)
-108. Au, reflektor! Moc brzo, ještě nehraju!
-109. Dobře, dobře… jdu se naladit.
+#### Začátek noci (`start`)
+97. "Check, one, two… IS THAT YOU? My number one fan is BACK!" — Raz, dva… JSI TO TY? Můj fanoušek číslo jedna je ZPÁTKY!
+98. "You got taller, kid. I didn't. Ha!" — Vyrostl jsi, prcku. Já ne. Ha!
+99. "Tonight's show? Just for you. Like in ninety-eight." — Dnešní show? Jen pro tebe. Jako v devadesát osm.
 
-### Dlouhé zírání (`stare`)
-110. Fanoušek? Nebo… pozoruješ?
-111. Nekoukej tak. Ztrácím rytmus.
+#### Hudba hraje (`music`)
+100. "YEAH! That's the one! Stay right there, I'm playing!" — JO! To je ona! Zůstaň tam, hraju!
+101. "You remember the chorus? You sang it so loud…" — Pamatuješ refrén? Zpíval jsi ho tak nahlas…
 
-### Na kameře (`camera`)
-112. Ahoj, kamero! Natáčíš můj koncert?
-113. Usměj se! Tohle bude na kazetě.
+#### Hudba dohrála (`silence`)
+102. "Hey… the music stopped. Where's my audience?" — Hej… hudba přestala. Kde je moje publikum?
+103. "Don't leave the show early. Nobody leaves early." — Neodcházej ze show dřív. Nikdo neodchází dřív.
+104. "I'll come find you. A fan should be front row." — Najdu tě. Fanoušek má být v první řadě.
 
-### Tma (`dark`)
-114. Tma… Tohle je ta písnička. Ta narozeninová.
-115. Světla zhasla. Přídavek hraju já.
+#### Špatná písnička (`wrong_song`)
+105. "That's not our song. You FORGOT?" — To není naše písnička. ZAPOMNĚL JSI?
+106. "Wrong track… my chip doesn't like that." — Špatná skladba… můj čip to nemá rád.
 
-### Varování (`help`)
-116. Pssst… Voxie zpívá falešně. Je blízko!
-117. Slyším kroky vlevo. To nejsem já!
+#### Na chodbě (`hall`)
+107. "Hear that riff? I'm coming backstage!" — Slyšíš ten riff? Jdu do zákulisí!
+108. "Twenty-five years of silence. I tuned my strings every night." — Dvacet pět let ticha. Každou noc jsem ladil struny.
 
-### Příběh (`lore`)
-118. Ten večer jsem hrál pořád dokola. Nikdo mi neřekl, ať přestanu.
-119. Cocoa je moje kamarádka. A Voxie… dřív zpíval hezky.
-120. Na kazetě z devadesát osmého hraju taky. Viděl jsi ji?
+#### U dveří (`door`)
+109. "Knock knock! VIP pass for my favorite fan!" — Ťuk ťuk! VIP vstupenka pro mého nejoblíbenějšího fanouška!
+110. "Open up. I just want you to stay. Forever's a long encore." — Otevři. Chci jen, abys zůstal. Navždy je dlouhý přídavek.
 
-### Ráno, 6:00 (`win`)
-121. Konec koncertu! Díky, žes zůstal až do konce.
+#### Zavřené dveře (`closed`)
+111. "Closed doors don't stop rock and roll!" — Zavřené dveře rock and roll nezastaví!
+112. "You used to run TO the stage…" — Dřív jsi k pódiu běžel…
 
-### Poškozený (`broken`)
-122. Str-str-struny… praskly…
-123. Ne-nevidím… hmatník…
-124. Pís-písnička… se… zasekla…
+#### Posvícení baterkou (`flash`)
+113. "Spotlight! Okay, okay, I'll go warm up." — Reflektor! Dobře, dobře, jdu se rozehrát.
 
-### Jumpscare (`scare`)
-125. PŘÍDAVEK!
+#### Na kameře (`camera`)
+114. "Is this the live broadcast? Wave to the crowd!" — Je to přímý přenos? Zamávej publiku!
+
+#### Příběh (`lore`)
+115. "Cocoa and me, we're the new ones. No springs. Just chips and wires." — Já a Cocoa jsme ti noví. Žádné pružiny. Jen čipy a dráty.
+116. "The old suits had springs. People went inside them. Not me. There's nobody in me." — Staré obleky měly pružiny. Lidi do nich lezli. Do mě ne. Ve mně nikdo není.
+117. "My chip learns what kids love. It learned… you." — Můj čip se učí, co děti milují. Naučil se… tebe.
+118. "Ninety-eight. Your birthday. Inflatable guitar. Best show of my life." — Devadesát osm. Tvoje narozeniny. Nafukovací kytara. Nejlepší show mého života.
+
+#### Na tvé straně (noc 6–7) (`protect`)
+119. "Back off, Voxie! NOBODY touches my fan!" — Ustup, Voxie! NIKDO nesahá na mého fanouška!
+120. "I'll play loud. They hate loud. Stay behind me!" — Budu hrát nahlas. Oni nesnáší hluk. Drž se za mnou!
+
+#### Ráno, 6:00 (`win`)
+121. "Show's over… come back tomorrow? Promise?" — Konec show… přijdeš zítra? Slibuješ?
+
+#### Poškozený (`broken`)
+122. "Str-str-strings… snapped…" — Str-str-struny… praskly…
+123. "Ch-chip… overheating… still… remember… you…" — Č-čip… přehřívá se… pořád… si tě… pamatuju…
+124. "Encore… encore… en—" — Přídavek… přídavek… pří—
+
+#### Jumpscare (`scare`)
+125. "FRONT ROW, FOREVER!" — PRVNÍ ŘADA, NAVŽDY!
