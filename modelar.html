@@ -31,7 +31,8 @@ input[type=file]{display:none}
 <h2>Štětec</h2>
 <div class="row"><span>Velikost</span><span id="sz">0.30</span></div><input type="range" id="size" min="0.03" max="1.5" step="0.01" value="0.3">
 <div class="row"><span>Síla</span><span id="st">0.40</span></div><input type="range" id="str" min="0.02" max="1" step="0.01" value="0.4">
-<div class="row"><span>Barva malování</span></div><input type="color" id="col" value="#1a0f08">
+<div class="row"><span>Tvar k vložení</span></div><select id="shp" style="width:100%;min-height:40px;font-size:16px;background:#2a1830;color:#f3e9f5;border:1px solid #4a2f52;border-radius:8px"><option value="sph">Koule</option><option value="box">Krychle</option><option value="cyl">Válec</option><option value="cone">Kužel</option></select>
+<div class="row"><span>Barva malování / tvaru</span></div><input type="color" id="col" value="#1a0f08">
 <h2>Vybraný díl</h2>
 <div id="sel">klikni nástrojem „Vybrat díl“</div>
 <div class="g">
@@ -43,7 +44,7 @@ input[type=file]{display:none}
 <input type="range" id="rx" min="-3.14" max="3.14" step="0.01" value="0"><input type="range" id="ry" min="-3.14" max="3.14" step="0.01" value="0"><input type="range" id="rz" min="-3.14" max="3.14" step="0.01" value="0">
 <h2>Celé</h2>
 <div class="g"><button id="undo">↶ Zpět</button><button id="light">💡 Světlo</button><button id="exp" style="grid-column:span 2">💾 Uložit .glb</button></div>
-<p style="color:var(--mut);font-size:12px">Táhni po modelu = nástroj. Táhni mimo model nebo s nástrojem „Kamera“ = otáčení, dvěma prsty zoom. „Zjemnit síť“ před řezáním děr dá hladší okraje. „Bílý vnitřek“ vyplní model zevnitř bílou vrstvou, kterou po vyříznutí díry můžeš pomačkat a dát do ní oko.</p>
+<p style="color:var(--mut);font-size:12px">Táhni po modelu = nástroj. Táhni mimo model nebo s nástrojem „Kamera“ = otáčení, dvěma prsty zoom. „Zjemnit síť“ před řezáním děr dá hladší okraje. „Bulva + rudé světlo“ vloží do díry černou bulvu se svítící zornicí. „Vložit tvar“ přidá kouli, krychli, válec nebo kužel v barvě malování. „Bílý vnitřek“ vyplní model zevnitř bílou vrstvou, kterou po vyříznutí díry můžeš pomačkat a dát do ní oko.</p>
 </div>
 <button id="tog">☰</button>
 <div id="msg">Načti model – např. squirm.glb ze složky models</div>
@@ -54,7 +55,7 @@ input[type=file]{display:none}
 <script>
 {
 const $=id=>document.getElementById(id), msg=t=>$('msg').textContent=t;
-const TOOLS=[['orbit','🎥 Kamera'],['push','Promáčknout'],['pull','Vytáhnout'],['crumple','Pomačkat'],['smooth','Vyhladit'],['cut','✂ Díra'],['burn','🔥 Ohořet'],['paint','🖌 Malovat'],['eye','🔴 Rudé oko'],['pick','Vybrat díl']];
+const TOOLS=[['orbit','🎥 Kamera'],['push','Promáčknout'],['pull','Vytáhnout'],['crumple','Pomačkat'],['smooth','Vyhladit'],['cut','✂ Díra'],['burn','🔥 Ohořet'],['paint','🖌 Malovat'],['eye','👁 Bulva + rudé světlo'],['shape','➕ Vložit tvar'],['pick','Vybrat díl']];
 let tool='push';
 $('tools').innerHTML=TOOLS.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('');
 const setTool=k=>{tool=k;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.t==k))};
@@ -99,7 +100,7 @@ $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;msg('Načítám…
 
 // ----- raycast & tahání -----
 const rc=new THREE.Raycaster(),ndc=new THREE.Vector2();
-function hit(e){const r=R.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(ndc,C);return rc.intersectObjects(meshes,false)[0]}
+function hit(e){const r=R.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(ndc,C);const h=rc.intersectObjects(meshes,false)[0];if(h&&h.face&&h.face.normal.dot(rc.ray.direction)>0)h.face.normal.negate();return h}
 let drag=false,last=0;
 R.domElement.addEventListener('pointerdown',e=>{
   if(tool=='orbit')return;const h=hit(e);if(!h)return;
@@ -107,7 +108,7 @@ R.domElement.addEventListener('pointerdown',e=>{
   if(tool=='pick'){select(h.object);return}
   saveUndo(h.object);apply(h);
 },true);
-R.domElement.addEventListener('pointermove',e=>{if(!drag||tool=='pick'||tool=='eye'||tool=='cut')return;const now=performance.now();if(now-last<30)return;last=now;const h=hit(e);if(h)apply(h)});
+R.domElement.addEventListener('pointermove',e=>{if(!drag||tool=='pick'||tool=='eye'||tool=='shape'||tool=='cut')return;const now=performance.now();if(now-last<30)return;last=now;const h=hit(e);if(h)apply(h)});
 addEventListener('pointerup',()=>{if(drag){drag=false;O.enabled=true;meshes.forEach(m=>m.geometry.computeBoundingSphere())}});
 
 function saveUndo(m){
@@ -123,6 +124,7 @@ function apply(h){
   const m=h.object,rad=+$('size').value,k=+$('str').value,p=h.point,n=h.face.normal.clone();
   if(tool=='burn'||tool=='paint')return paint(h,rad,k);
   if(tool=='eye')return addEye(h,rad);
+  if(tool=='shape')return addShape(h,rad);
   const pos=m.geometry.attributes.position,a=pos.array,v=new THREE.Vector3();
   if(tool=='cut')return cut(m,p,rad);
   let cx=0,cy=0,cz=0,cn=0;
@@ -155,17 +157,24 @@ function paint(h,rad,k){
   }else{const gr=g.createRadialGradient(x,y,0,x,y,r),cc=new THREE.Color($('col').value),rgb=`${cc.r*255|0},${cc.g*255|0},${cc.b*255|0}`;gr.addColorStop(0,`rgba(${rgb},${k})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
   mat.map.needsUpdate=true}
 function addEye(h,rad){
-  const n=h.face.normal,p=h.point.clone().addScaledVector(n,-rad*0.4),grp=new THREE.Group();grp.name='RudeOko';
-  const s=new THREE.Mesh(new THREE.SphereGeometry(rad*0.18,16,12),new THREE.MeshStandardMaterial({color:0xff1a08,emissive:0xff1a08,emissiveIntensity:4}));grp.add(s);
-  const l=new THREE.PointLight(0xff2010,2,rad*4);l.position.addScaledVector(n,rad*0.5);grp.add(l);grp.position.copy(p);root.add(grp);msg('Rudé oko přidáno (nejlépe do vyříznuté díry)')}
+  const n=h.face.normal,r=rad*0.5,p=h.point.clone().addScaledVector(n,-r*0.45),grp=new THREE.Group();grp.name='OcniBulva';grp.position.copy(p);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(r,32,20),new THREE.MeshStandardMaterial({color:0x050505,roughness:0.25,metalness:0.2}));ball.name='Bulva';grp.add(ball);
+  const pu=new THREE.Mesh(new THREE.SphereGeometry(r*0.28,20,12),new THREE.MeshStandardMaterial({color:0xff1a08,emissive:0xff1a08,emissiveIntensity:4}));pu.name='RudaZornice';pu.position.copy(n).multiplyScalar(r*0.82);grp.add(pu);
+  const l=new THREE.PointLight(0xff2010,2.5,r*8);l.name='RudeSvetlo';l.position.copy(n).multiplyScalar(r*1.3);grp.add(l);
+  root.add(grp);meshes.push(ball,pu);ball.grpRef=grp;pu.grpRef=grp;undo.push({m:ball,geo:ball.geometry.clone(),img:null,kids:root.children.filter(k=>k!=grp)});
+  msg('Oční bulva vložena – velikost = štětec. „Vybrat díl“ ji pak posuneš.')}
+function addShape(h,rad){
+  const t=$('shp').value,r=rad*0.5,G={sph:()=>new THREE.SphereGeometry(r,32,20),box:()=>new THREE.BoxGeometry(r*1.6,r*1.6,r*1.6),cyl:()=>new THREE.CylinderGeometry(r*0.6,r*0.6,r*2,24),cone:()=>new THREE.ConeGeometry(r*0.7,r*2,24)}[t]();
+  const m=new THREE.Mesh(G,new THREE.MeshStandardMaterial({color:$('col').value,roughness:0.6,side:THREE.DoubleSide}));m.name='Tvar_'+t;m.position.copy(h.point).addScaledVector(h.face.normal,-r*0.3);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),h.face.normal);undo.push({m,geo:m.geometry.clone(),img:null,kids:[...root.children]});root.add(m);meshes.push(m);select(m);msg('Tvar vložen – posuň/otoč ho posuvníky vlevo')}
 $('light').onclick=()=>{const l=new THREE.PointLight(0xff3020,1.5,6);l.position.copy(C.position).lerp(O.target,0.7);root.add(l);msg('Světlo přidáno u kamery')};
 
 // ----- díly -----
-function select(m){sel=m;$('sel').textContent=m.name+` (${m.geometry.attributes.position.count/3|0} trojúhelníků)`;['px','py','pz'].forEach((k,i)=>$(k).value=m.position.getComponent(i));['rx','ry','rz'].forEach((k,i)=>$(k).value=m.rotation.toArray()[i]);
-  meshes.forEach(x=>(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(x==m?0x331022:0)))}
+function select(m){if(m.grpRef)m=m.grpRef;sel=m;$('sel').textContent=m.name+(m.geometry?` (${m.geometry.attributes.position.count/3|0} trojúhelníků)`:'');['px','py','pz'].forEach((k,i)=>$(k).value=m.position.getComponent(i));['rx','ry','rz'].forEach((k,i)=>$(k).value=m.rotation.toArray()[i]);
+  meshes.forEach(x=>{if(x.name=='RudaZornice')return;(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(x==m?0x331022:0))})}
 ['px','py','pz','rx','ry','rz'].forEach(k=>$(k).oninput=()=>{if(!sel)return;sel.position.set(+$('px').value,+$('py').value,+$('pz').value);sel.rotation.set(+$('rx').value,+$('ry').value,+$('rz').value)});
-$('del').onclick=()=>{if(!sel)return;saveUndo(sel);root.remove(sel);meshes=meshes.filter(x=>x!=sel);msg('Díl smazán: '+sel.name);sel=null;$('sel').textContent='—'};
-$('sub').onclick=()=>{if(!sel)return msg('Nejdřív vyber díl');saveUndo(sel);const g=sel.geometry,at=g.attributes,out={};
+$('del').onclick=()=>{if(!sel)return;if(sel.geometry)saveUndo(sel);root.remove(sel);meshes=meshes.filter(x=>x!=sel&&x.grpRef!=sel);msg('Díl smazán: '+sel.name);sel=null;$('sel').textContent='—'};
+$('sub').onclick=()=>{if(!sel||!sel.geometry)return msg('Nejdřív vyber díl');saveUndo(sel);const g=sel.geometry,at=g.attributes,out={};
   if(at.position.count>900000)return msg('Síť už je dost jemná');
   for(const k in at)out[k]=[];
   const T=at.position.count/3;
@@ -185,7 +194,7 @@ $('fill').onclick=()=>{const list=sel?[sel]:meshes.filter(m=>!m.userData.inner&&
     g.computeVertexNormals();const im=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xf2f0ea,roughness:0.8,side:THREE.DoubleSide}));im.name=m.name+'_vnitrek';im.userData.inner=true;m.userData.hasInner=true;root.add(im);meshes.push(im)}
   msg(sel?'Vnitřek přidán k vybranému dílu':'Bílý vnitřek přidán ke všem dílům – po vyříznutí díry ho můžeš mačkat a dát do něj oko')};
 // ----- export -----
-$('exp').onclick=()=>{msg('Ukládám…');meshes.forEach(x=>(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(0)));
+$('exp').onclick=()=>{msg('Ukládám…');meshes.forEach(x=>{if(x.name!='RudaZornice')(Array.isArray(x.material)?x.material:[x.material]).forEach(mm=>mm.emissive&&mm.emissive.setHex(0))});
   new THREE.GLTFExporter().parse(root,r=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r],{type:'model/gltf-binary'}));a.download='model_upraveny.glb';a.click();msg('Uloženo: model_upraveny.glb')},e=>msg('Chyba exportu: '+e),{binary:true})};
 }
 </script>
