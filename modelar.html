@@ -99,6 +99,7 @@ function loadBuf(buf){msg('Načítám…');new THREE.GLTFLoader().parse(buf,'',g
       const m=new THREE.Mesh(geo,mat);m.name=o.name||'dil';const pn=(o.parent&&o.parent.isGroup&&o.parent!==g.scene&&!o.parent.isBone?o.parent.name:o.name)||'dil';
       let pg=parts.get(pn);if(!pg){pg=new THREE.Group();pg.name=pn;parts.set(pn,pg);root.add(pg)}pg.add(m);meshes.push(m);
     }
+    const st=parts.get('GuitarStrap');if(st){root.remove(st);meshes=meshes.filter(x=>x.parent!==st)}
     const b=new THREE.Box3().setFromObject(root),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
     O.target.copy(c);C.position.copy(c).add(new THREE.Vector3(0,s*0.1,s*1.1));O.update();
     msg(`Načteno: ${meshes.length} dílů`);
