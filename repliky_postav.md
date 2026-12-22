@@ -226,10 +226,12 @@ Všechny věty, které postavy ve hře říkají (zdroj: `NaV1/data/texts.json`)
 - Bez hudby je smutný a neklidný, a proto se hýbe.
 
 ### Mechanika (místo DJ Rewinda)
-- Na tabletu mu pouštíš hudbu. Dokud hraje, Squirm „koncertuje“ na pódiu.
-- Když hudba dojde, jde tě hledat, protože potřebuje publikum.
-- V pozdějších nocích chce konkrétní písničky. Špatná písnička ho naštve a zrychlí ho.
-- **Twist (noc 6–7):** jako jediný stojí na tvé straně. Přehluší ostatní hudbou a zablokuje jim cestu: „Nobody touches my fan!“
+- **Žádná „puppet“ mechanika:** nejde o hudební skříňku, kterou musíš natahovat.
+- Squirm chodí po mapě jako ostatní animatronici.
+- **Rozdíl:** Voxie a Cocoa mají každý svou stranu. Squirm chodí **po obou stranách**, levé i pravé chodbě, a může strany měnit.
+  - Musíš hlídat obě dveře a na kamerách sledovat, kterou cestou jde.
+  - Kytara ho prozradí: z chodby, kde je, slyšíš riff.
+- **Twist (noc 6–7):** jako jediný stojí na tvé straně. Přehluší ostatní a zablokuje jim cestu: „Nobody touches my fan!“
 
 ### Repliky (EN = ve hře, CZ = překlad)
 
@@ -238,18 +240,18 @@ Všechny věty, které postavy ve hře říkají (zdroj: `NaV1/data/texts.json`)
 98. "You got taller, kid. I didn't. Ha!" — Vyrostl jsi, prcku. Já ne. Ha!
 99. "Tonight's show? Just for you. Like in ninety-eight." — Dnešní show? Jen pro tebe. Jako v devadesát osm.
 
-#### Hudba hraje (`music`)
-100. "YEAH! That's the one! Stay right there, I'm playing!" — JO! To je ona! Zůstaň tam, hraju!
+#### Levá chodba (`hall_left`)
+100. "Left side! Front row's this way, right?" — Levá strana! První řada je tudy, ne?
 101. "You remember the chorus? You sang it so loud…" — Pamatuješ refrén? Zpíval jsi ho tak nahlas…
 
-#### Hudba dohrála (`silence`)
-102. "Hey… the music stopped. Where's my audience?" — Hej… hudba přestala. Kde je moje publikum?
+#### Pravá chodba (`hall_right`)
+102. "Right side now! Can't hide from the band!" — Teď pravá strana! Před kapelou se neschováš!
 103. "Don't leave the show early. Nobody leaves early." — Neodcházej ze show dřív. Nikdo neodchází dřív.
-104. "I'll come find you. A fan should be front row." — Najdu tě. Fanoušek má být v první řadě.
 
-#### Špatná písnička (`wrong_song`)
-105. "That's not our song. You FORGOT?" — To není naše písnička. ZAPOMNĚL JSI?
-106. "Wrong track… my chip doesn't like that." — Špatná skladba… můj čip to nemá rád.
+#### Mění stranu (`switch`)
+104. "Surprise! I took the other stage door!" — Překvápko! Vzal jsem to druhými dveřmi!
+105. "Left, right, left… like a drum beat!" — Vlevo, vpravo, vlevo… jako bubnový rytmus!
+106. "You watched the wrong door, kid." — Hlídal jsi špatné dveře, prcku.
 
 #### Na chodbě (`hall`)
 107. "Hear that riff? I'm coming backstage!" — Slyšíš ten riff? Jdu do zákulisí!
