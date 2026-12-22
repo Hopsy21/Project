@@ -254,8 +254,11 @@ Všechny věty, které postavy ve hře říkají (zdroj: `NaV1/data/texts.json`)
 106. "You watched the wrong door, kid." — Hlídal jsi špatné dveře, prcku.
 
 #### Na chodbě (`hall`)
-107. "Hear that riff? I'm coming backstage!" — Slyšíš ten riff? Jdu do zákulisí!
+107. "Hear that riff? That's me, walking your way!" — Slyšíš ten riff? To jsem já, jdu k tobě!
 108. "Twenty-five years of silence. I tuned my strings every night." — Dvacet pět let ticha. Každou noc jsem ladil struny.
+108a. "Which door, which door… eeny, meeny, ROCK!" — Které dveře, které dveře… en ten tyky, ROCK!
+108b. "Two doors, one fan. I like these odds." — Dvoje dveře, jeden fanoušek. Ta šance se mi líbí.
+108c. "You close the left, I knock on the right!" — Zavřeš levé, zaklepu na pravé!
 
 #### U dveří (`door`)
 109. "Knock knock! VIP pass for my favorite fan!" — Ťuk ťuk! VIP vstupenka pro mého nejoblíbenějšího fanouška!
