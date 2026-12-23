@@ -1,0 +1,299 @@
+7 NIGHTS AT VOXIE'S #4 · VOICELINES K NAHRÁNÍ
+
+Celkem chybí 115 vět.
+
+Jak na to:
+- Každou větu ulož pod názvem, který je u ní napsaný (stačí mp3 nebo wav).
+- Všechno dej do jednoho zipu a pošli. Hra si je podle názvu sama přiřadí.
+- Nemusíš všechno najednou. Co chybí, zůstane jen jako titulek.
+
+================================================================
+NIGHTMARE VOXIE · počet vět: 6
+Jak mluví: Starý, chraplavý, hluboký. Zkažený gramofon, pomalu.
+================================================================
+
+[Během noci]
+nv1                        Little one... open the door for old Voxie.
+nv2                        The show is not over. The show is never over.
+nv3                        I can see you from the rain, Ema.
+nv4                        Turn it off! That light burns!
+nv5                        I will come back... with a louder song.
+nv6                        Two mouths. Both hungry.
+
+================================================================
+NIGHTMARE HOLLOW BUNNY · počet vět: 9
+Jak mluví: Šeptá těsně u ucha. Hravý a krutý.
+================================================================
+
+[Během noci]
+nb1                        One... two... three... I know this closet.
+nb2                        Don't turn around, Ema.
+nb3                        I'm right behind you. I always was.
+nb4                        Where did you go? This is my favourite part.
+nb5                        Good. Hide again. I like it when you hide.
+nb6                        Found you.
+nb7                        You know what I did. So you can't wake up.
+nb8                        No Voxie tonight. No puppet. Just you and me.
+nb9                        Your dad is not coming. He never saw a thing.
+
+================================================================
+DJ REWIND · počet vět: 4
+Jak mluví: Přehnaně veselý DJ z dětské kazety.
+================================================================
+
+[Během noci]
+dj1                        Hi Ema! It's me, DJ Rewind! Wanna dance?
+dj2                        Don't hide, Ema. I'm your friend. You drew me!
+dj3                        One more song, and then... we play my game.
+dj4                        Good night, Ema! See you in the next song!
+
+================================================================
+DARK NIGHTTIME · počet vět: 7
+Jak mluví: Hluboký, zpomalený, zasekává se jako deska.
+================================================================
+
+[Během noci]
+dn1                        Your song... is running... out...
+dn2                        Rewind. Rewind. Let's play that night again.
+dn3                        Four hands. One little girl. Where are you?
+dn4                        I can hear your heart. It's off the beat.
+dn5                        Is somebody... sleeping under the bed?
+dn6                        I was never your friend, Ema. I was only a drawing.
+dn7                        Drop the needle!
+
+================================================================
+EMA · počet vět: 54
+Jak mluví: Holčička, 9 let, tichá a zvědavá. V noci šeptá, bojí se, ale nekřičí.
+================================================================
+
+[Během noci]
+em1                        One o'clock... still so long.
+em2                        Two. I wish Dad would come.
+em3                        Three. This is the worst hour.
+em4                        It's four already. Hold on, Ema.
+em5                        Five. It will be light soon.
+em6                        Cocoa, are you here with me?
+em7                        DJ Rewind looks different in the dark.
+em8                        It's just a dream. It's just a dream.
+em9                        I can hear footsteps...
+em10                       Why does he keep looking for me?
+em11                       Hollow Bunny... I don't want to play anymore.
+em12                       Dad, where are you?
+em13                       I can't fall asleep.
+em14                       This storm never ends.
+em15                       Go away!
+em16                       He ran away... for now.
+em17                       He is scared of the light. It works.
+em18                       Leave me alone!
+em19                       My hands are shaking.
+em20                       The flashlight is dying... please, not now.
+em21                       I have to save the light.
+em23                       I know what you did.
+em25                       When the lullaby stops, I have to hide under the bed.
+em26                       Quiet. Not a sound.
+em27                       The lullaby... it's slowing down.
+em28                       He's gone. I can come out.
+em29                       Someone is breathing behind me.
+
+[Minihra 1997 · THE SHOW]
+m_show_01_ema              Dad? The sign says he is out of order.
+m_show_03_ema              Then who is singing?
+
+[Minihra 1997 · HIDE AND SEEK]
+m_hide_01_ema              Let's play hide and seek!
+m_hide_03_ema              Hee hee. He walked right past me!
+m_hide_05_ema              You cheated. You never counted to three.
+
+[Minihra 1997 · THE PIPES]
+m_tubes_03_ema             Anicka? There is a yellow glove here.
+m_tubes_05_ema             Did you write this? EMA. And lines. Somebody was counting.
+
+[Minihra 1997 · DRAWING]
+m_rewind_01_ema            He needs colours. He can't dance without colours.
+m_rewind_02_ema            There. Hello, DJ Rewind!
+m_rewind_03_ema            Why is the music so slow?
+m_rewind_04_ema            I didn't draw him that many teeth.
+
+[Minihra 1997 · THE CAR]
+m_car_01_ema               Dad? Let's go to the car. Now.
+m_car_03_ema               He is in the window.
+m_car_05_ema               He is not in the window anymore.
+
+[Minihra MAY 1997 · THE BALL PIT]
+m_pit_01_ema               Dad said I should wait for him.
+
+[Minihra JUNE 14, 1997 · TEN CANDLES]
+m_tenth_02_ema             You remembered, Dad.
+m_tenth_04_ema             Over here.
+m_tenth_05_ema             Sing for me. Like Voxie. Please.
+
+[Minihra 1996 · NINE CANDLES]
+m_birthday_01_ema          I'm nine! Everybody gets cake!
+
+[Minihra ??? · THE DOLLHOUSE]
+m_dollhouse_01_ema         Bedtime, little house. Lights out.
+m_dollhouse_02_ema         Cocoa wasn't sitting there before.
+m_dollhouse_03_ema         Cocoa? Who are you hiding from?
+
+[Minihra 1996 · PLUSH COCOA]
+m_plush_03_ema             Cocoa. She will sleep next to me.
+
+[Minihra ??? · SIDE B]
+m_tape_04_ema              Somebody is counting. Backwards.
+
+[Minihra GOOD NIGHT, EMA]
+m_goodnight_01_ema         It was never a robot. It was always him.
+m_goodnight_02_ema         Good night, DJ Rewind.
+m_goodnight_03_ema         Nobody came.
+
+================================================================
+ANIČKA · počet vět: 6
+Jak mluví: Holčička, 9 let, veselá, rychlá. Na konci vyděšená.
+================================================================
+
+[Minihra 1997 · THE PIPES]
+m_tubes_01_anicka          Come on, Ema! The pipes are right above the ball pit!
+m_tubes_02_anicka          This is the best hiding place. Nobody is as small as we are.
+m_tubes_04_anicka          That one is too big for a kid.
+m_tubes_06_anicka          I can't even reach that high.
+m_tubes_07_anicka          Ema... I didn't knock.
+
+[Minihra 1996 · NINE CANDLES]
+m_birthday_03_anicka       Pink! My favourite.
+
+================================================================
+PAN VOJTĚCH · počet vět: 13
+Jak mluví: Hodný unavený táta, klidný hluboký hlas.
+================================================================
+
+[Minihra 1997 · THE SHOW]
+m_show_02_vojtech          He is, sweetheart. Since 1980. Nobody can wear him.
+
+[Minihra 1980 · OUT OF ORDER]
+m_shutdown_01_vojtech      Lock the wardrobe and go home, D.
+
+[Minihra 1997 · THE CAR]
+m_car_02_vojtech           Slow down, Ema. It's just rain.
+m_car_04_vojtech           Who, sweetheart? Everybody went home.
+
+[Minihra MAY 1997 · THE BALL PIT]
+m_pit_03_vojtech           Ema?
+m_pit_04_vojtech           Ema? This isn't funny anymore.
+
+[Minihra JUNE 14, 1997 · TEN CANDLES]
+m_tenth_01_vojtech         Ten candles. She would be ten today.
+m_tenth_07_vojtech         Look, Ema. Even Cocoa is dancing.
+
+[Minihra 1996 · NINE CANDLES]
+m_birthday_04_vojtech      Happy birthday, sweetheart. Now, a photo!
+
+[Minihra 1996 · PLUSH COCOA]
+m_plush_01_vojtech         Bring me the cloth, the thread and two buttons.
+m_plush_02_vojtech         There. What will you call her?
+
+[Minihra 1997 · THE PARTNER]
+m_partner_02_vojtech       No. I can give you a job as a night guard.
+m_partner_03_vojtech       And the key from 1980. Do you still have it?
+
+================================================================
+HOLLOW BUNNY (D. v kostýmu) · počet vět: 4
+Jak mluví: Milý hlas z dětské show, ale až moc klidný. Trochu dutý, jako zevnitř kostýmu.
+================================================================
+
+[Minihra 1997 · HIDE AND SEEK]
+m_hide_02_hollow           I'll count. You hide. Don't move, don't make a sound.
+m_hide_04_hollow           Very good, Ema. One more round.
+
+[Minihra MAY 1997 · THE BALL PIT]
+m_pit_02_hollow            He knows. He said it's all right.
+
+[Minihra ??? · SIDE B]
+m_tape_05_hollow           Found you.
+
+================================================================
+D. (bez kostýmu) · počet vět: 6
+Jak mluví: Muž, zdvořilý, pod tím vztek. Mluví potichu.
+================================================================
+
+[Minihra 1980 · OUT OF ORDER]
+m_shutdown_02_d            Of course, sir. I'll take care of him.
+
+[Minihra 1996 · PLUSH COCOA]
+m_plush_04_d               What a lovely rabbit, Mr. Vojtech. May I draw her?
+
+[Minihra 1997 · THE PARTNER]
+m_partner_01_d             I built half of this place. Make me your partner.
+m_partner_04_d             What key?
+m_partner_05_d             Fine. Then I'll take what I can wear.
+
+[Minihra 1997 · THE KEY]
+m_key_01_d                 Seventeen years. You still fit.
+
+================================================================
+COCOA · počet vět: 1
+Jak mluví: Robotický hlas, pod ním je slyšet Ema. Trhaně.
+================================================================
+
+[Minihra JUNE 14, 1997 · TEN CANDLES]
+m_tenth_06_cocoa           No. No. No.
+
+================================================================
+DÍTĚ NA OSLAVĚ · počet vět: 2
+Jak mluví: Kluk nebo holka kolem 8 let.
+================================================================
+
+[Minihra JUNE 14, 1997 · TEN CANDLES]
+m_tenth_03_dite            Who is he talking to?
+
+[Minihra 1996 · NINE CANDLES]
+m_birthday_02_dite         Thank you, Ema!
+
+================================================================
+KAZETA (strana B) · počet vět: 3
+Jak mluví: Dětský hlas, sám pozpátku. Stačí přečíst, jak je to napsané, nebo nahrát „three / two / one“ a otočit.
+================================================================
+
+[Minihra ??? · SIDE B]
+m_tape_01_kazeta           ...eerht
+m_tape_02_kazeta           ...owt
+m_tape_03_kazeta           ...eno
+
+================================================================
+NEPOVINNÉ · 34 starších vět je nahraných česky
+Když je chceš anglicky jako zbytek hry, nahraj tyhle:
+================================================================
+
+en_e0                      Mum? Dad?   (Mami? Tati?)
+en_e1                      That storm again.   (Zase ta bouřka.)
+en_e3                      They are scared of the light. Dad said so.   (Bojí se světla. Táta říkal, že se bojí světla.)
+en_e4                      It's morning. It was just a dream.   (Už je ráno. Byl to jen sen.)
+en_e2                      Something is behind the door.   (Něco je za dveřmi.)
+en_d0                      Hello, Ema. Do you remember me?   (Ahoj, Emo. Pamatuješ si mě?)
+en_d1                      We used to play hide and seek. I always found you.   (Hráli jsme spolu na schovávanou. Vždycky jsem tě našel.)
+en_d2                      You thought I was just a robot. That I turned on by myself.   (Myslela sis, že jsem jen robot. Že se zapínám sám.)
+en_d3                      But it was me inside, the whole time.   (Ale uvnitř jsem byl celou dobu já.)
+en_d4                      Remember telling your dad to go to the car? You saw me watching.   (Pamatuješ, jak jsi řekla tátovi, ať jdete do auta? Viděla jsi, jak se dívám.)
+en_d5                      And then, at the restaurant, the lights went out.   (A pak, v herně, zhaslo světlo.)
+en_d6                      This is your fault. Yours and your father's.   (Je to tvoje vina. Tvoje a tvého táty.)
+en_d7                      That place should have been mine too. He never let me be a co-owner.   (Ta herna měla být i moje. Nikdy mě nenechal být spoluvlastníkem.)
+en_d8                      So you deserve this. Both of you.   (Tak si to zasloužíte. Oba.)
+en_m5b0                    Hi, kids! I'm Hollow Bunny!   (Ahoj, děti! Já jsem Hollow Bunny!)
+en_m5b1                    I'm the best friend of every kid at Voxie's.   (Jsem nejlepší kamarád všech dětí v herně Voxie's.)
+en_m5b2                    I love kids. I love it when they laugh and play with me.   (Miluju děti. Miluju, když se smějí a hrají si se mnou.)
+en_m5b3                    Voxie sings on the stage. But I come to you.   (Voxie zpívá na pódiu. Ale já chodím za vámi.)
+en_m5b4                    And you know what? I will always find you.   (A víte co? Já si vás vždycky najdu.)
+en_m5b5                    One, two, three, here I come!   (Raz, dva, tři, jdu hledat!)
+en_m5b6                    So, how was the game?   (Tak jaká byla hra?)
+en_m5b7                    Come, Ema. I'll show you something in the ball pit.   (Pojď, Emo. Ukážu ti něco v míčkovém bazénku.)
+en_m5f0                    Come on, Ema, the show is starting!   (Emo, pojď, představení začíná!)
+en_m5f1                    Ema, we're going home.   (Emo, jdeme domů.)
+en_m5f3                    The locks are giving way. Nobody will ever wear him again.   (Zámky povolují. Nikdo už si ho neoblékne.)
+en_m5v0                    Welcome to Voxie's!   (Vítejte v herně u Voxieho!)
+en_m5g0                    Mr. Vojtech, you can't do that!   (Pane Vojtěchu, to nemůžete!)
+en_m5f2                    I've made up my mind. Hollow Bunny will be shut down.   (Rozhodl jsem se. Hollow Bunny bude odstaven.)
+en_n7f0                    So this is going to be Cocoa?   (Tak tohle bude Cocoa?)
+en_n7f1                    Ema would love her. If she were here.   (Ema by ji milovala. Kdyby tu byla.)
+en_n7g0                    She will be the best mascot, Mr. Vojtech.   (Bude to nejlepší maskotka, pane Vojtěchu.)
+en_n7g1                    There. Now you will be here forever.   (Tak. Teď už tu budeš navždy.)
+en_n7e0                    Dad? Where am I?   (Tati? Kde to jsem?)
+en_n7e1                    It's dark in here. I can't move.   (Je tu tma. Nemůžu se hýbat.)
