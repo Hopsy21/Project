@@ -1,0 +1,259 @@
+7 NIGHTS AT VOXIE'S 3 - VŠECHNY HLÁŠKY
+Celkem 147 vět. Každou ulož jako soubor s uvedeným názvem (mp3, wav nebo ogg)
+a pošli mi je v jednom zipu. Hra si je podle názvu najde sama.
+Co nenahraješ, zůstane jako titulek (nebo původní česká nahrávka).
+
+======================================================================
+TOMAS KROUPA (dospělý majitel)   [44 vět]
+Jak mluví: podnikatel, veselý, trochu slizký; čím dál nervóznější, na konci zlomený
+======================================================================
+
+-- Noc 1 – prohlídka
+kroupa_01.mp3   Welcome to Frights and Hides! I'm Kroupa, the owner.
+kroupa_02.mp3   Everything you see here was dug out of the ruins of old Voxie's.
+kroupa_03.mp3   This is the arcade. The machines are burnt, but people love them.
+kroupa_04.mp3   And this is our star. Voxie Bear. Well, what's left of him. Don't touch!
+kroupa_05.mp3   Cocoa's head. It's in a case because people kept trying to take it home.
+kroupa_06.mp3   The pizzeria. The tables are original. Even the party hats.
+kroupa_07.mp3   The archive. This drawing was found in the ball pit. Somebody wrote DAD on it.
+kroupa_08.mp3   And back here is the backstage. They brought in that rabbit yesterday.
+kroupa_09.mp3   We call him Hollow Hare. The smell is a special effect, they say. Stay away from him.
+kroupa_10.mp3   This is your office. The computer is new. Windows XP.
+kroupa_11.mp3   You'll write me a report every night. No report, no pay.
+kroupa_12.mp3   You can close the door and the vent, but then you can't breathe in here. Good luck.
+
+-- Noc 2
+kroupa_13.mp3   So, you made it through the first night? Excellent.
+kroupa_14.mp3   Visitors say the rabbit was standing somewhere else than we left him. Special effects.
+kroupa_15.mp3   Well, look at that! Then you're the right person for this job.
+kroupa_16.mp3   I brought you a coffee. You look like you will need it.
+
+-- Noc 3
+kroupa_17.mp3   The museum called. They want to buy that rabbit! For a fortune.
+kroupa_18.mp3   And stack the boxes backstage tonight. The rabbit needs his space.
+kroupa_19.mp3   Haha! Ghosts. We'll sell that to the visitors.
+kroupa_20.mp3   Sorry, the museum again. Yes. Yes! I will call you back.
+
+-- Noc 4
+kroupa_21.mp3   One of the temps fainted by the backstage today. Said he heard the rabbit talk.
+kroupa_22.mp3   And mop the floor, there's mud everywhere. Pills are in the drawer.
+kroupa_23.mp3   Think what you like. It's just a suit with locks.
+kroupa_24.mp3   Here, take mine too. I have not been sleeping well.
+
+-- Noc 5
+kroupa_25.mp3   The rabbit's head has moved again. The visitors must have turned it.
+kroupa_26.mp3   Don't stare at him for too long. They say it makes people sick.
+kroupa_27.mp3   Haha, and I'm the pope. Write your reports and don't be scared.
+kroupa_28.mp3   I had a dream about my father. He stood right here, in this door.
+kroupa_29.mp3   I don't know. He would not turn around.
+
+-- Noc 6
+kroupa_30.mp3   The museum comes tomorrow. Check every exhibit tonight. Everything has to be in place.
+kroupa_31.mp3   Haha. Think what you like. Tomorrow is the last night.
+kroupa_32.mp3   Me? I just came in. Are you all right?
+
+-- Noc 7
+kroupa_33.mp3   The last night. In the morning they take the rabbit away and you can rest.
+kroupa_34.mp3   Just make sure nothing gets broken, all right? Good night.
+kroupa_35.mp3   Look. This is the only photo I have of him.
+kroupa_36.mp3   My father. He was a night guard too. At Voxie's.
+kroupa_37.mp3   Everybody just called him D. Why? You look pale.
+
+-- Konec – po požáru
+kroupa_38.mp3   My house... my exhibits. Everything is gone.
+kroupa_39.mp3   You. You survived this?
+kroupa_40.mp3   Those are not props. Those are bones.
+kroupa_41.mp3   That badge. That key... I know that key.
+kroupa_42.mp3   He left for the night shift when I was a little boy. He never came home.
+kroupa_43.mp3   D. was my father.
+kroupa_44.mp3   I will never forgive you for this. I will find you.
+
+======================================================================
+HRÁČ (hlídač)   [46 vět]
+Jak mluví: klidný, unavený; vzpomínky jako vypravěč
+======================================================================
+
+-- Vzpomínka před nocí 1 (požár)
+hrac_01.mp3   July fifteenth, 2023. Six in the morning. My last shift at Voxie's was over.
+hrac_02.mp3   I was already on my way home. But somebody was still inside.
+hrac_03.mp3   It was D. He burned down everything that could talk about him.
+hrac_04.mp3   Voxie. Cocoa. Squirm. All of it, in a few minutes.
+hrac_05.mp3   And then the police came for me.
+
+-- Příjezd autem a prohlídka
+hrac_06.mp3   Finally, a normal job. No animatronics.
+hrac_07.mp3   Frights and Hides. A horror house made of what was left of Voxie's.
+hrac_08.mp3   The place I used to guard is nothing but ash now. And here are its remains.
+hrac_09.mp3   Voxie. I remember him when he still stood on the stage.
+hrac_10.mp3   Cocoa. I saw her burn that night.
+hrac_11.mp3   That rabbit. There's something inside him. I can feel it.
+
+-- Vyprávění před nocí 2
+hrac_12.mp3   Not long ago I was still guarding Voxie's.
+hrac_13.mp3   I left at six in the morning. Minutes later the whole place was in flames.
+hrac_14.mp3   The police thought it was me.
+
+-- Vyprávění před nocí 3
+hrac_15.mp3   In ninety-seven, little Ema disappeared at her birthday party.
+hrac_16.mp3   Her soul ended up in the Cocoa suit. I saw her. She talked to me.
+hrac_17.mp3   And her dad, Mr. Vojtech, stayed inside the Voxie suit.
+
+-- Vzpomínka před nocí 4 (D. ničí animatroniky)
+hrac_18.mp3   That night he locked the door behind me. And he stayed inside. Alone with them.
+hrac_19.mp3   In the morning he said they broke down by themselves. A few days later he burned what was left.
+
+-- Vyprávění před nocí 4
+hrac_20.mp3   The guard, D., knew everything back then. He had the key to the office.
+hrac_21.mp3   They arrested him after the fire. He escaped on the way to court.
+hrac_22.mp3   He hid in Mr. Vojtech's storage. Inside the old Hollow Bunny suit.
+
+-- Vyprávění před nocí 5
+hrac_23.mp3   Hollow Bunny had been shut down since 1980. Because of the locks.
+hrac_24.mp3   The locks gave way as he ran. One after another.
+hrac_25.mp3   Nobody found him. Only a rabbit, sitting a little differently than before.
+
+-- Vyprávění před nocí 6
+hrac_26.mp3   Kroupa bought everything that survived the fire. The rabbit too.
+hrac_27.mp3   And now he wants to sell it to a museum. With D. inside.
+hrac_28.mp3   I can't let that happen. It has to end here.
+
+-- Vyprávění před nocí 7
+hrac_29.mp3   It ends tonight.
+hrac_30.mp3   Voxie's burned down once. This place will burn too.
+hrac_31.mp3   For Ema. For Mr. Vojtech. Even for D.
+
+-- Rozhovory s Kroupou (noci 2–7)
+hrac_32.mp3   Mr. Kroupa, I know that place. I was the guard there when it burned down.
+hrac_33.mp3   I saw Cocoa's ghost in that place. A little girl. Ema.
+hrac_34.mp3   That rabbit. There's a person inside. I think it's D., the guard who escaped.
+hrac_35.mp3   D. is dead. The locks crushed him when he put the suit on. He's still inside.
+hrac_36.mp3   What did he want?
+hrac_37.mp3   I fear for my life, Mr. Kroupa. He gets closer every night.
+hrac_38.mp3   How long have you been standing there?
+hrac_39.mp3   It ends tonight. One way or another.
+hrac_40.mp3   At Voxie's... What was his name?
+hrac_41.mp3   Go home, Mr. Kroupa. Please. Go home now.
+
+-- Během noci
+hrac_42.mp3   I have to open the door first.
+hrac_43.mp3   The rabbit. He's looking the other way again.
+hrac_44.mp3   It has to be here somewhere. The gas can.
+hrac_45.mp3   Got it.
+hrac_46.mp3   Burn. Burn with him inside.
+
+======================================================================
+HOLLOW HARE (D. uvnitř obleku)   [15 vět]
+Jak mluví: chraplavý, bolestivý šepot, kovový nádech
+======================================================================
+
+-- Během nocí
+hare_01.mp3   I see you, guard.
+hare_02.mp3   Let me out. It hurts.
+hare_03.mp3   The locks keep clicking.
+hare_04.mp3   Why are you watching? Come closer.
+hare_05.mp3   Nobody will hear you in here.
+hare_06.mp3   Open the door.
+hare_07.mp3   I'm inside. I'm still inside.
+hare_08.mp3   I am not a rabbit.
+hare_09.mp3   My name is D. Do you remember me?
+hare_10.mp3   The locks crushed me.
+hare_11.mp3   I'm dead. And I'm still here.
+
+-- Když na něj blikneš světlem
+hare_12.mp3   Turn it off!
+hare_13.mp3   My eyes… my eyes are burning…
+
+-- Jumpscare
+hare_14.mp3   Got you.
+
+-- Požár (noc 7)
+hare_15.mp3   It's burning! No! No!
+
+======================================================================
+D. (živý, noční hlídač)   [20 vět]
+Jak mluví: nízký hlas, studený, vyhýbavý; v noci 4 krutý
+======================================================================
+
+-- Vzpomínka před nocí 1 (požár)
+d_01.mp3   No evidence. No witnesses.
+
+-- Vzpomínka před nocí 3 (rok 1997, hádka s Tomášem)
+d_02.mp3   At work. Go to bed, Tomas.
+d_03.mp3   Something broke. The lights went out. I had to fix it.
+d_04.mp3   ...What?
+d_05.mp3   There was... an accident. The lights went out and I...
+d_06.mp3   And nothing. Forget it. It's grown-up stuff.
+d_07.mp3   You were dreaming. It was raining, thunder, the arcade machines...
+d_08.mp3   Tomas. That's enough.
+d_09.mp3   Mr. Vojtech went home. Do you understand? He went home.
+d_10.mp3   You will tell no one. Not Mom. Not the police.
+d_11.mp3   TO YOUR ROOM! NOW!
+d_12.mp3   ...Go to sleep, Tomas.
+
+-- Vzpomínka před nocí 4
+d_13.mp3   You're fired. You see too much, you ask too much.
+d_14.mp3   Leave the keys. Get out.
+d_15.mp3   Look at me, Ema. Still smiling after all these years.
+d_16.mp3   Quiet now.
+d_17.mp3   You should have stayed dead, Vojtech.
+d_18.mp3   And you. You always played too loud.
+d_19.mp3   You won't be watching me anymore.
+
+-- Konec – shořelý, než se rozpadne (slabý hlas)
+d_20.mp3   Tomas... my boy...
+
+======================================================================
+MALÝ TOMÁŠ (8 let)   [13 vět]
+Jak mluví: zvědavý kluk, pak vyděšený
+======================================================================
+
+-- Vzpomínka před nocí 3 (rok 1997)
+tomas_01.mp3   Dad? Where have you been? It's almost one.
+tomas_02.mp3   At work? But Voxie's closes at ten.
+tomas_03.mp3   I know they went out. I was there.
+tomas_04.mp3   I waited for you outside, by the back door. I wanted to ride home with you.
+tomas_05.mp3   What happened at that party, Dad? Where is the birthday girl? Where is Ema?
+tomas_06.mp3   And you what?
+tomas_07.mp3   And then I heard Mr. Vojtech. He was screaming, Dad. So loud.
+tomas_08.mp3   The machines were off! Everything was dark!
+tomas_09.mp3   And then it stopped. Just like that. And you came out an hour later.
+tomas_10.mp3   Why were you at work so long, Dad? What were you doing there?
+tomas_11.mp3   Then why was the yellow rabbit moving in the window, when nobody was there?
+tomas_12.mp3   Dad... did you do something to him?
+tomas_13.mp3   Mr. Vojtech isn't coming back, is he?
+
+======================================================================
+PAN VOJTĚCH (duše ve Voxiem)   [6 vět]
+Jak mluví: vzdálený, smutný, s ozvěnou
+======================================================================
+
+-- Noc 7 (Voxie volá)
+vojtech_01.mp3   Ema. Ema, where are you?
+vojtech_02.mp3   I am Vojtech. Help me.
+vojtech_03.mp3   Don't hurt him. It's not his fault.
+
+-- Vzpomínka před nocí 4 (rozzlobený)
+vojtech_04.mp3   Let go of my daughter!
+
+-- Konec
+vojtech_05.mp3   Thank you for not leaving my soul in this suit.
+vojtech_06.mp3   I am free.
+
+======================================================================
+EMA (duch)   [2 vět]
+Jak mluví: malá holčička, s ozvěnou
+======================================================================
+
+-- Vzpomínka před nocí 4 (křičí)
+ema_01.mp3   Daddy! Daddy, help me!
+
+-- Konec
+ema_02.mp3   It is over. We can go home now.
+
+======================================================================
+SHADOW VOXIE   [1 vět]
+Jak mluví: hluboký, zkreslený
+======================================================================
+
+-- Když se na něj díváš moc dlouho
+shadow_01.mp3   I am not Vojtech.
