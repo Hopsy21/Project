@@ -20,13 +20,19 @@ nb7.wav   You know what I did. So you can't wake up.   [jen 7. noc]
 nb8.wav   No Voxie tonight. No puppet. Just you and me.   [jen 7. noc]
 nb9.wav   Your dad is not coming. He never saw a thing.   [jen 7. noc]
 
+DJ REWIND – veselý, přehnaně milý, jako moderátor dětské show
+dj1.wav   Hi Ema! It's me, DJ Rewind! Wanna dance?   [tančí, ukolébavka zpomaluje]
+dj2.wav   Don't hide, Ema. I'm your friend. You drew me!   [tančí, ukolébavka zpomaluje]
+dj3.wav   One more song, and then... we play my game.   [tančí, ukolébavka zpomaluje]
+dj4.wav   Good night, Ema! See you in the next song!   [zamává a odchází]
+
 DARK NIGHTTIME – trhaný, jako zaseknutá deska, chvílemi pozpátku
-dn1.wav   Your song... is running... out...   [ukolébavka zpomaluje]
-dn2.wav   Rewind. Rewind. Let's play that night again.   [spouští se ze stropu]
+dn1.wav   Your song... is running... out...   [proměna]
+dn2.wav   Rewind. Rewind. Let's play that night again.   [proměna]
 dn3.wav   Four hands. One little girl. Where are you?   [hledá ji]
 dn4.wav   I can hear your heart. It's off the beat.   [hledá ji]
 dn5.wav   Is somebody... sleeping under the bed?   [kouká pod postel]
-dn6.wav   Next track, then. Sleep tight.   [odchází]
+dn6.wav   I was never your friend, Ema. I was only a drawing.   [hledá ji]
 dn7.wav   Drop the needle!   [lekačka]
 
 EMA – holčička, šeptá, bojí se (jen věty, které ještě nemají nahrávku)
