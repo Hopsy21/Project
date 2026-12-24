@@ -1382,7 +1382,10 @@ func _sounds() -> void:
 func _pre(k: String) -> String:
 	return {NEW: "helgos_", KONE: "kone_"}.get(parts[k], "")
 
+signal sound_played(k: String)
+
 func play(k: String) -> void:
+	sound_played.emit(k)
 	oneshot.stream = sfx[k]
 	oneshot.play()
 
