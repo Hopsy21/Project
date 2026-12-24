@@ -115,6 +115,9 @@ var bnode: Node3D
 const SECTIONS := 4
 const LETTERS := ["A", "B", "C", "D"]
 var lifts: Array = []
+var XMAS: bool = int(Time.get_date_dict_from_system()["month"]) == 12   # vánoční styl v prosinci
+var xmas_lights: Array = []
+var xmas_star: Node3D
 const HOME := 13            # náš startovní byt: 11. patro, vchod A, byt uprostřed
 var clad: Array = []        # plechové opláštění šachty A po patrech (KONE)
 
@@ -152,6 +155,8 @@ func _ready() -> void:
 	player.rotation.y = PI
 	cabin.position.y = HOME * H
 	target = HOME
+	if XMAS:
+		_xmas()
 	_index_burnables()
 	player.interacted.connect(_on_act)
 	player.tool_used.connect(_on_tool)
@@ -700,6 +705,111 @@ func _flats(f: int, top: bool) -> void:
 			deco(Vector3(0.6, 0.45, 0.02), Vector3(pic[0], y + 1.7, pic[1]), wood)
 			deco(Vector3(0.5, 0.35, 0.01), Vector3(pic[0], y + 1.7, pic[1] - 0.012), mat(Color(rng.randf(), rng.randf() * 0.6 + 0.3, rng.randf())))
 
+## vánoční výzdoba: kabina, věnce na dveřích, stromeček v přízemí, sníh venku
+func _xball(parent: Node, r: float, pos: Vector3, c: Color, glow: bool) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2
+	sm.radial_segments = 8
+	sm.rings = 4
+	mi.mesh = sm
+	var mt := mat(c, glow)
+	if glow:
+		mt.emission_energy_multiplier = 3
+	mi.material_override = mt
+	mi.position = pos
+	parent.add_child(mi)
+	return mi
+
+func _xtree(parent: Node, pos: Vector3, sc: float) -> Node3D:
+	var tr := Node3D.new()
+	tr.position = pos
+	tr.scale = Vector3.ONE * sc
+	parent.add_child(tr)
+	part(tr, Vector3(0.06, 0.15, 0.06), Vector3(0, 0.08, 0), mat(Color(0.4, 0.25, 0.1)), false)
+	for j in 3:
+		var mi := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.0
+		cm.bottom_radius = 0.24 - j * 0.06
+		cm.height = 0.32
+		mi.mesh = cm
+		mi.material_override = mat(Color(0.08, 0.4 - j * 0.04, 0.12))
+		mi.position = Vector3(0, 0.32 + j * 0.2, 0)
+		tr.add_child(mi)
+	var cols := [Color(1, 0.1, 0.1), Color(0.1, 1, 0.2), Color(1, 0.8, 0.1), Color(0.2, 0.4, 1)]
+	for j in 9:
+		var a := j * 2.4
+		var rr := 0.2 - (j % 3) * 0.055
+		xmas_lights.append(_xball(tr, 0.022, Vector3(cos(a) * rr, 0.25 + (j % 3) * 0.2, sin(a) * rr), cols[j % 4], true))
+	return tr
+
+func _xmas() -> void:
+	var cols := [Color(1, 0.1, 0.1), Color(0.1, 1, 0.2), Color(1, 0.8, 0.1), Color(0.2, 0.4, 1)]
+	# kabina: nápis, řetěz, stromeček, dárky
+	var t1 := lbl("MERRY CHRISTMAS", Vector3(0, 1.9, -0.67), 0.0019, Color(1, 0.15, 0.15))
+	t1.outline_size = 8
+	t1.font_size = 64
+	cabin.add_child(t1)
+	var t2 := lbl("Veselé Vánoce", Vector3(0, 1.7, -0.67), 0.0014, Color(1, 0.85, 0.2))
+	t2.outline_size = 6
+	t2.outline_modulate = Color(0.1, 0.3, 0.1)
+	t2.font_size = 64
+	cabin.add_child(t2)
+	var k := 0
+	for i in 15:
+		xmas_lights.append(_xball(cabin, 0.022, Vector3(-0.66 + i * 0.094, 2.28 - 0.05 * sin(i * 0.9), -0.66), cols[k % 4], true))
+		k += 1
+	for sx in [-1, 1]:
+		for i in 14:
+			xmas_lights.append(_xball(cabin, 0.022, Vector3(sx * 0.66, 2.28 - 0.05 * sin(i * 0.9), -0.62 + i * 0.09), cols[k % 4], true))
+			k += 1
+	var ct := _xtree(cabin, Vector3(-0.45, 0, -0.45), 1.0)
+	xmas_star = _xball(ct, 0.04, Vector3(0, 0.98, 0), Color(1, 0.9, 0.2), true)
+	for g in [[Vector3(0.4, 0.1, -0.45), Color(0.1, 0.3, 0.9)], [Vector3(0.15, 0.08, -0.5), Color(0.9, 0.2, 0.6)]]:
+		part(cabin, Vector3(0.2, 0.18, 0.2), g[0], mat(g[1]), false)
+		part(cabin, Vector3(0.21, 0.03, 0.21), g[0] + Vector3(0, 0.06, 0), mat(Color(1, 0.85, 0.2)), false)
+	# věnce na šachetních dveřích všech vchodů
+	var green := mat(Color(0.1, 0.45, 0.15))
+	var red := mat(Color(0.9, 0.1, 0.1))
+	for sx in SECTIONS:
+		for f in N:
+			var wr := Node3D.new()
+			wr.position = Vector3(sx * 14, f * H + 1.75, 0.9)
+			add_child(wr)
+			for j in 10:
+				var a := j * TAU / 10
+				part(wr, Vector3(0.08, 0.08, 0.05), Vector3(cos(a) * 0.15, sin(a) * 0.15, 0), green, false)
+			part(wr, Vector3(0.07, 0.07, 0.03), Vector3(0, -0.15, 0.03), red, false)
+	# velký stromeček v přízemí každého vchodu + řetěz nad vchodem
+	for sx in SECTIONS:
+		var bt := _xtree(self, Vector3(sx * 14 - 4.5, GROUND * H, 0.2), 2.6)
+		for i in 20:
+			xmas_lights.append(_xball(self, 0.03, Vector3(sx * 14 + 3.8 + i * 0.12, GROUND * H + 2.6 - 0.08 * sin(i * 0.8), -1.2), cols[i % 4], true))
+	# sníh venku (jen kolem domu, ne skrz byty)
+	for zone in [[Vector3(21, 0, 26), Vector3(45, 0.5, 12)], [Vector3(21, 0, -12), Vector3(45, 0.5, 9.5)]]:
+		var sn := CPUParticles3D.new()
+		sn.amount = 300
+		sn.lifetime = 8.0
+		sn.preprocess = 8.0
+		sn.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+		sn.emission_box_extents = zone[1]
+		sn.direction = Vector3(0, -1, 0)
+		sn.spread = 15
+		sn.initial_velocity_min = 0.8
+		sn.initial_velocity_max = 1.4
+		sn.gravity = Vector3(0, -0.2, 0)
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.07, 0.07)
+		var smt := StandardMaterial3D.new()
+		smt.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		smt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		qm.material = smt
+		sn.mesh = qm
+		sn.position = zone[0] + Vector3(0, GROUND * H + 10, 0)
+		add_child(sn)
+
 ## startovní byt v 11. patře: nářadí, plán, krabice s díly, lampička
 func _home() -> void:
 	var y := HOME * H
@@ -820,7 +930,7 @@ func _section(i: int) -> void:
 
 func _outside() -> void:
 	var gy := GROUND * H - 0.6         # terén je níž než přízemí – ke vchodům vedou schody
-	var grass := mat(Color(0.32, 0.5, 0.25))
+	var grass := mat(Color(0.92, 0.94, 0.97) if XMAS else Color(0.32, 0.5, 0.25))   # v prosinci sníh
 	# pevný trávník kolem obou polovin domu (x -7..21, z -1.3..12.55)
 	sb(Vector3(200, 0.4, 260), Vector3(-107.1, gy - 0.2, 0), grass)
 	sb(Vector3(200, 0.4, 260), Vector3(149.1, gy - 0.2, 0), grass)
@@ -2466,6 +2576,11 @@ func _physics_process(delta: float) -> void:
 		was_inside = inside
 
 func _process(delta: float) -> void:
+	if XMAS and xmas_lights.size() > 0:
+		var tt := Time.get_ticks_msec() / 333
+		for i in xmas_lights.size():
+			xmas_lights[i].visible = ((i + tt) % 3) != 0
+		xmas_star.scale = Vector3.ONE * (1.0 + 0.2 * sin(Time.get_ticks_msec() / 160.0))
 	if joy_knob:
 		joy_knob.position = player.joy_center + player.touch_move * 90 - Vector2(50, 50)
 	var c: Object = player.looked_at()
