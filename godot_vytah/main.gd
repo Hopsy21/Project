@@ -776,12 +776,12 @@ func _xmas() -> void:
 	for sx in SECTIONS:
 		for f in N:
 			var wr := Node3D.new()
-			wr.position = Vector3(sx * 14, f * H + 1.75, 0.9)
+			wr.position = Vector3(sx * 14 - 0.6, f * H + 1.6, 0.86)   # na pletivu vedle dveří
 			add_child(wr)
 			for j in 10:
 				var a := j * TAU / 10
-				part(wr, Vector3(0.08, 0.08, 0.05), Vector3(cos(a) * 0.15, sin(a) * 0.15, 0), green, false)
-			part(wr, Vector3(0.07, 0.07, 0.03), Vector3(0, -0.15, 0.03), red, false)
+				part(wr, Vector3(0.08, 0.08, 0.05), Vector3(cos(a) * 0.13, sin(a) * 0.13, 0), green, false)
+			part(wr, Vector3(0.06, 0.06, 0.03), Vector3(0, -0.13, 0.03), red, false)
 	# velký stromeček v přízemí každého vchodu + řetěz nad vchodem
 	for sx in SECTIONS:
 		var bt := _xtree(self, Vector3(sx * 14 - 4.5, GROUND * H, 0.2), 2.6)
