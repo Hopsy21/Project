@@ -1,6 +1,6 @@
 # Výtah Transporta TOV 250 (Godot 4)
 
-Panelák: 2 podzemní podlaží (-2 sklep s krabicemi dílů, -1 sklad), přízemí a 11 pater s byty, nahoře strojovna.
+Panelák: 2 podzemní podlaží (-2 a -1 sklepy), přízemí a 11 pater s byty, nahoře strojovna.
 Otevři složku v Godotu 4.3+ a spusť (F5).
 
 **PC:** WASD chůze, myš rozhled, LMB / E použít (do prázdna = odložit díl), RMB / F nástroj (sekat / šroubovat), R reset mapy, Esc myš.
@@ -11,7 +11,7 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - Poruchy: kabina občas uvízne mezi patry.
 - Požár: šíří se po patře i nahoru, stěny a nábytek černají, nábytek se rozpadá. Hasicí přístroj (3 použití) u každých dveří výtahu.
 - Sekera (přízemí): rozbité díly odpadávají jako fyzikální úlomky.
-- Montážní klíč (přízemí): odmontovaný díl neseš v rukou; náhrady jsou v krabicích ve sklepě (-2).
+- Montážní klíč (přízemí): odmontovaný díl neseš v rukou; náhrady jsou v krabicích v dílně údržbáře nahoře vedle strojovny.
   Tři modely: **Transporta TOV 250**, **Helgos** (modernizovaná Transporta), **KONE** (automatické posuvné dveře).
   Díly: šachetní dveře a přivolávač v každém patře zvlášť, dveře kabiny, panel, osvětlení, motor, řízení.
   Modely jdou míchat; dokud nějaký díl chybí, výtah nepojede.
@@ -38,3 +38,11 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - Požár vzniká jen zapalovačem (u výtahu A v přízemí)
 - Startovní byt v 11. patře (vchod A): nářadí na stěně, plán domu, krabice s díly
 - Detailní kuchyně ve všech bytech: lednice s pitím (otevírací), dřez, sporák s troubou, konvice, ovoce
+
+## Verze 2.0 – přestavba paneláku a výtahů
+- `detail.gd`: stavebnice detailních modelů (potrubí, zábradlí, nábytek, výtahy, sklep), textury generuje `tools/textury.py`
+- KONE: nerezový portál, displej, skleněný panel, dveře kabiny spojené s šachetními
+- Helgos: vlastní dveře s průhledem, nerezový přivolávač, světlá kabina, světelná závora
+- Vchod C: lešení, zábrany a rozebraná kabina; po zapnutí servisním klíčem se stavba uklidí
+- Sklep: cihlové zdi, 6 otevíracích kójí na sekci, výměníková stanice (A -2), úkryt CO (A -1), kolárny, prádelna, dílna
+- Detaily se kreslí jen v okolí patra, kde je hráč

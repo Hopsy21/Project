@@ -11,3 +11,6 @@ transporta_remaster/t/
 godot_vytah/_shots.gd
 godot_vytah/_float.gd
 godot_vytah/.godot/
+godot_vytah/_shots2.gd
+godot_vytah/_walk.gd
+godot_vytah/_play.gd

@@ -125,6 +125,7 @@ func put(mesh: Mesh, pos: Vector3, rot_y := 0.0, far := 0.0, parent: Node = null
 	mi.rotation.y = rot_y
 	if far > 0.0:
 		mi.visibility_range_end = far
+		M.floor_items.append(mi)
 	(parent if parent else M.P).add_child(mi)
 	return mi
 
@@ -1105,3 +1106,706 @@ func bearing() -> Mesh:     # ložiskový stojan kola: y=0 podlaha, osa v 0.8
 	box(Vector3(0.12, 0.04, 0.6), Vector3(0, 0.02, 0), m)
 	cyl(Vector3(-0.05, 0.8, 0), Vector3(0.05, 0.8, 0), 0.075, m, -1, 14)
 	return done("bear")
+
+# ============================================================ VÝTAHY
+## zakulacené tlačítko (osa +z), jednobarevné – barvu řídí material_override
+func round_button(r: float) -> Mesh:
+	var k := "rb%.3f" % r
+	if cache.has(k):
+		return cache[k]
+	cyl(Vector3(0, 0, -0.016), Vector3(0, 0, 0.004), r, M.m_btn_black, r * 0.94, 18)
+	cyl(Vector3(0, 0, 0.0), Vector3(0, 0, 0.014), r * 0.72, M.m_btn_black, r * 0.62, 18)
+	return done(k)
+
+func _leaf_frame(m: Material, w: float, h: float) -> void:
+	for x in [0.04, w - 0.04]:
+		box(Vector3(0.08, h, 0.05), Vector3(x, h / 2, 0), m)
+	for q in [[0.13, 0.26], [1.0, 0.09], [h - 0.045, 0.09]]:
+		box(Vector3(w - 0.16, q[1], 0.046), Vector3(w / 2, q[0], 0), m)
+
+## šachetní dveře Transporta (pant x=0): rám, lišty, panty, koule, zavírač; sklo zvlášť
+func door_old(with_glass: bool) -> Mesh:
+	var k := "dold%s" % with_glass
+	if cache.has(k):
+		return cache[k]
+	var m: Material = M.m_frame
+	_leaf_frame(m, 0.82, 2.08)
+	for s in [-1, 1]:
+		box(Vector3(0.58, 0.17, 0.006), Vector3(0.41, 0.13, s * 0.025), m)
+		for q in [[0.265, 0.95], [1.05, 1.985]]:      # zasklívací lišty
+			for x in [0.088, 0.732]:
+				box(Vector3(0.016, q[1] - q[0], 0.012), Vector3(x, (q[0] + q[1]) / 2, s * 0.014), m)
+			for y in [q[0] + 0.008, q[1] - 0.008]:
+				box(Vector3(0.65, 0.016, 0.012), Vector3(0.41, y, s * 0.014), m)
+		box(Vector3(0.04, 0.14, 0.004), Vector3(0.775, 1.0, s * 0.027), M.m_btn)
+		cyl(Vector3(0.775, 1.0, s * 0.025), Vector3(0.775, 1.0, s * 0.055), 0.009, M.m_btn)
+		ball(Vector3(0.775, 1.0, s * 0.068), 0.024, M.m_btn_black)
+	if with_glass:
+		box(Vector3(0.66, 0.7, 0.008), Vector3(0.41, 0.607, 0), M.m_glass)
+		box(Vector3(0.66, 0.95, 0.008), Vector3(0.41, 1.517, 0), M.m_glass)
+	for y in [0.25, 1.1, 1.85]:
+		cyl(Vector3(0, y - 0.05, 0.032), Vector3(0, y + 0.05, 0.032), 0.01, m)
+	# zavírač
+	var al := c(Color(0.7, 0.7, 0.68), 0.35, 0.5)
+	box(Vector3(0.14, 0.05, 0.012), Vector3(0.22, 2.03, 0.03), al)
+	cyl(Vector3(0.22, 1.94, 0.075), Vector3(0.22, 2.06, 0.075), 0.038, al, -1, 18)
+	cyl(Vector3(0.14, 1.975, 0.075), Vector3(0.30, 1.975, 0.075), 0.025, al, -1, 14)
+	box(Vector3(0.30, 0.008, 0.02), Vector3(0.36, 2.07, 0.075), al)
+	return done(k)
+
+## Helgos – plné lakované dveře s úzkým průhledem a nerezovým madlem
+func door_helgos() -> Mesh:
+	if cache.has("dhel"):
+		return cache["dhel"]
+	var g := c(Color(0.80, 0.82, 0.82), 0.35, 0.1)
+	var an := c(Color(0.20, 0.22, 0.25), 0.4, 0.2)
+	var st: Material = M.m_brush
+	for q in [[0.13, 0.26, 2.08, 0.0], [0.62, 0.40, 2.08, 0.0]]:
+		box(Vector3(q[1], 2.08, 0.05), Vector3(q[0] if q[0] < 0.2 else 0.62, 1.04, 0), g)
+	box(Vector3(0.16, 0.45, 0.05), Vector3(0.34, 0.225, 0), g)
+	box(Vector3(0.16, 0.22, 0.05), Vector3(0.34, 1.97, 0), g)
+	box(Vector3(0.16, 1.41, 0.012), Vector3(0.34, 1.155, 0), c(Color(0.55, 0.70, 0.75, 0.35), 0.05))
+	for s in [-1, 1]:
+		for x in [0.26, 0.42]:
+			box(Vector3(0.018, 1.45, 0.008), Vector3(x, 1.155, s * 0.027), an)
+		for y in [0.44, 1.87]:
+			box(Vector3(0.178, 0.018, 0.008), Vector3(0.34, y, s * 0.027), an)
+		box(Vector3(0.82, 0.16, 0.004), Vector3(0.41, 0.09, s * 0.027), st)                        # okopový plech
+		cyl(Vector3(0.72, 0.75, s * 0.075), Vector3(0.72, 1.45, s * 0.075), 0.014, st, -1, 14)
+		for y in [0.82, 1.38]:
+			cyl(Vector3(0.72, y, s * 0.02), Vector3(0.72, y, s * 0.075), 0.009, st)
+	box(Vector3(0.2, 0.045, 0.003), Vector3(0.57, 1.75, 0.0265), c(Color(0.12, 0.42, 0.26), 0.4))
+	box(Vector3(0.34, 0.06, 0.05), Vector3(0.2, 2.03, 0.05), an)                                       # skrytý zavírač
+	return done("dhel")
+
+## křídlo dveří KONE (střed dole), s = -1 levé / 1 pravé
+func door_kone(s: int, w := 0.41, h := 2.1) -> Mesh:
+	var k := "dkone%d%.2f" % [s, w]
+	if cache.has(k):
+		return cache[k]
+	box(Vector3(w - 0.004, h, 0.034), Vector3(0, h / 2, 0), M.m_brush)
+	box(Vector3(0.008, h, 0.038), Vector3(-s * (w / 2 - 0.004), h / 2, 0), c(Color(0.06, 0.06, 0.07), 0.8))   # gumové těsnění
+	for x in [-w / 6, w / 6]:
+		box(Vector3(0.004, h - 0.02, 0.0355), Vector3(x, h / 2, 0), c(Color(0.45, 0.47, 0.5), 0.4, 0.4))
+	return done(k)
+
+## nástupiště KONE: nerezový portál, displej, práh, přivolávač (z=0 je líc portálu)
+func kone_portal(upper: bool) -> Mesh:
+	var k := "kport%s" % upper
+	if cache.has(k):
+		return cache[k]
+	var st: Material = M.m_brush
+	var bl := c(Color(0.03, 0.035, 0.045), 0.06, 0.2)
+	for s in [-1, 1]:
+		box(Vector3(0.43, 2.1, 0.012), Vector3(s * 0.635, 1.05, -0.006), st)
+		box(Vector3(0.02, 2.1, 0.06), Vector3(s * 0.425, 1.05, -0.02), st)
+		box(Vector3(0.012, 2.1, 0.05), Vector3(s * 0.856, 1.05, -0.03), st)
+	box(Vector3(1.72, 0.36, 0.012), Vector3(0, 2.28, -0.006), st)
+	box(Vector3(0.84, 0.02, 0.06), Vector3(0, 2.11, -0.02), st)
+	box(Vector3(0.46, 0.17, 0.008), Vector3(0, 2.29, 0.003), bl)                                        # displej
+	box(Vector3(0.84, 0.012, 0.1), Vector3(0, 0.006, -0.03), c(Color(0.62, 0.63, 0.64), 0.4, 0.4))    # práh
+	for i in 3:
+		box(Vector3(0.84, 0.004, 0.006), Vector3(0, 0.013, -0.055 + i * 0.022), c(Color(0.12, 0.12, 0.12)))
+	if upper:
+		box(Vector3(1.72, 0.36, 0.012), Vector3(0, 2.63, -0.008), M.m_ceil)
+	# přivolávač: černé sklo se svítícím kroužkem
+	box(Vector3(0.085, 0.36, 0.010), Vector3(0.62, 1.2, 0.005), bl)
+	ring(Vector3(0.62, 1.16, 0.012), Vector3.BACK, 0.029, 0.003, c(Color(0.5, 0.8, 1.0), 0.3, 0.0, 2.0))
+	box(Vector3(0.10, 0.035, 0.003), Vector3(-0.72, 2.40, 0.002), c(Color(0.0, 0.30, 0.68), 0.4))      # logo
+	return done(k)
+
+func helgos_station() -> Mesh:    # přivolávač Helgos: z=0 líc plechu
+	if cache.has("hstat"):
+		return cache["hstat"]
+	box(Vector3(0.12, 0.42, 0.012), Vector3(0, 0, 0.006), M.m_brush)
+	box(Vector3(0.09, 0.09, 0.003), Vector3(0, 0.13, 0.013), c(Color(0.02, 0.03, 0.05), 0.08))
+	box(Vector3(0.12, 0.012, 0.003), Vector3(0, -0.18, 0.013), c(Color(0.12, 0.42, 0.26), 0.4))
+	ring(Vector3(0, -0.03, 0.013), Vector3.BACK, 0.031, 0.004, c(Color(0.25, 0.6, 1.0), 0.3, 0.0, 2.0))
+	return done("hstat")
+
+## obložení a detaily kabiny; st 0 Transporta, 2 Helgos, 3 KONE. Vnitřek ±0.68, výška 0–2.395
+func cab_trim(st: int, torn := false) -> Mesh:
+	var k := "trim%d%s" % [st, torn]
+	if cache.has(k):
+		return cache[k]
+	var al := c(Color(0.70, 0.71, 0.70), 0.35, 0.5)
+	var I := 0.68
+	if st == 0:
+		box(Vector3(1.36, 0.006, 1.30), Vector3(0, 0.003, -0.03), c(Color(0.17, 0.14, 0.12), 0.7))      # linoleum
+		for i in 4:
+			box(Vector3(1.36, 0.006, 0.012), Vector3(0, 0.005, 0.635 + i * 0.022), al)
+		for s in [-1, 1]:
+			box(Vector3(0.006, 0.10, 1.38), Vector3(s * (I - 0.003), 0.055, 0), al)
+			box(Vector3(0.02, 2.36, 0.02), Vector3(s * (I - 0.01), 1.2, -I + 0.01), al)
+			if s < 0 or not torn:
+				for z in ([-0.38, 0.42] if s < 0 else [-0.2]):
+					box(Vector3(0.004, 2.28, 0.024), Vector3(s * (I - 0.002), 1.24, z), al)
+			box(Vector3(0.03, 2.38, 0.045), Vector3(s * (I + 0.005), 1.2, 0.70), M.m_frame)
+		box(Vector3(1.36, 0.10, 0.006), Vector3(0, 0.055, -I + 0.003), al)
+		for x in [-0.23, 0.23]:
+			box(Vector3(0.024, 2.28, 0.004), Vector3(x, 1.24, -I + 0.002), al)
+		cyl(Vector3(-0.5, 0.92, -I + 0.055), Vector3(0.5, 0.92, -I + 0.055), 0.015, M.m_hand)          # madlo
+		for x in [-0.42, 0.42]:
+			cyl(Vector3(x, 0.92, -I), Vector3(x, 0.92, -I + 0.055), 0.008, al)
+		box(Vector3(1.36, 0.01, 1.38), Vector3(0, 2.388, 0), c(Color(0.90, 0.87, 0.76), 0.6))              # strop
+		cyl(Vector3(0, 2.385, 0), Vector3(0, 2.355, 0), 0.15, al, -1, 24)
+		if torn:      # rozebraná stěna: rošt, izolace a visící dráty
+			box(Vector3(0.006, 1.5, 0.75), Vector3(I - 0.003, 1.35, -0.28), c(Color(0.80, 0.70, 0.35), 1.0))
+			for z in [-0.6, -0.28, 0.04]:
+				box(Vector3(0.02, 1.55, 0.04), Vector3(I - 0.01, 1.35, z), M.m_grey)
+			for i in 6:
+				var col: Color = [Color(0.8, 0.1, 0.1), Color(0.1, 0.3, 0.8), Color(0.9, 0.8, 0.1), Color(0.1, 0.5, 0.2), Color(0.1, 0.1, 0.1), Color(0.5, 0.3, 0.2)][i]
+				pipe([Vector3(I - 0.01, 1.7, -0.45 + i * 0.05), Vector3(I - 0.07, 1.45 - i * 0.05, -0.47 + i * 0.07), Vector3(I - 0.05, 1.05 + (i % 3) * 0.1, -0.5 + i * 0.09)], 0.004, c(col))
+	else:
+		var kone := st == 3
+		var fl := c(Color(0.16, 0.17, 0.19), 0.35) if kone else c(Color(0.40, 0.43, 0.46), 0.6)
+		box(Vector3(1.36, 0.006, 1.38), Vector3(0, 0.003, 0), fl)
+		if kone:
+			for i in 3:
+				box(Vector3(0.003, 0.0065, 1.38), Vector3(-0.34 + i * 0.34, 0.0035, 0), c(Color(0.4, 0.42, 0.45)))
+		box(Vector3(1.30, 0.008, 0.05), Vector3(0, 0.005, 0.69), al)
+		var pan: Material = c(Color(0.78, 0.80, 0.80), 0.35, 0.1) if kone else c(Color(0.86, 0.83, 0.74), 0.4)
+		var acc: Material = c(Color(0.16, 0.30, 0.50), 0.35) if kone else c(Color(0.16, 0.42, 0.29), 0.4)
+		for s in [-1, 1]:
+			for i in 3:
+				if s < 0 and not kone and i == 1:
+					box(Vector3(0.008, 0.95, 0.43), Vector3(s * (I - 0.004), 0.62, -0.45 + i * 0.45), pan)     # nouzové okno zůstává volné
+				else:
+					box(Vector3(0.008, 2.2, 0.43), Vector3(s * (I - 0.004), 1.25, -0.45 + i * 0.45), pan)
+			box(Vector3(0.012, 0.12, 1.36), Vector3(s * (I - 0.006), 0.06, 0), M.m_brush)
+		for i in 3:
+			box(Vector3(0.43, 2.2, 0.008), Vector3(-0.45 + i * 0.45, 1.25, -I + 0.004), acc if i == 1 and not kone else pan)
+		box(Vector3(1.36, 0.12, 0.012), Vector3(0, 0.06, -I + 0.006), M.m_brush)
+		if kone:
+			box(Vector3(1.28, 1.15, 0.006), Vector3(0, 1.68, -I + 0.011), c(Color(0.70, 0.76, 0.80), 0.32, 0.15))    # leštěný panel
+			box(Vector3(1.30, 0.012, 0.014), Vector3(0, 1.10, -I + 0.012), M.m_brush)
+		cyl(Vector3(-0.56, 0.92, -I + 0.06), Vector3(0.56, 0.92, -I + 0.06), 0.018, M.m_brush, -1, 14)
+		for x in [-0.45, 0.45]:
+			cyl(Vector3(x, 0.92, -I), Vector3(x, 0.92, -I + 0.06), 0.01, M.m_brush)
+		box(Vector3(1.36, 0.012, 1.38), Vector3(0, 2.387, 0), M.m_brush)
+		var led := c(Color(0.95, 0.98, 1.0), 0.3, 0.0, 2.2)
+		if kone:
+			for x in [-0.42, 0.0, 0.42]:
+				for z in [-0.4, 0.4]:
+					cyl(Vector3(x, 2.382, z), Vector3(x, 2.376, z), 0.05, led, -1, 18)
+					ring(Vector3(x, 2.379, z), Vector3.UP, 0.055, 0.005, al)
+		else:
+			for x in [-0.45, 0.45]:
+				box(Vector3(0.05, 0.006, 1.2), Vector3(x, 2.379, 0), led)
+	return done(k)
+
+## ovládací panel kabiny; počátek = střed kabiny na podlaze, panel na pravé stěně z 0.18–0.42
+func cop(st: int) -> Mesh:
+	var k := "cop%d" % st
+	if cache.has(k):
+		return cache[k]
+	var x := 0.676
+	if st == 0:
+		box(Vector3(0.006, 1.30, 0.20), Vector3(x, 1.32, 0.3), M.m_brush)
+		for y in [0.70, 1.32, 1.94]:
+			for z in [0.215, 0.385]:
+				cyl(Vector3(x, y, z), Vector3(x - 0.006, y, z), 0.007, M.m_grey, -1, 10)
+		box(Vector3(0.004, 0.13, 0.20), Vector3(x - 0.002, 2.1, 0.3), c(Color(0.45, 0.08, 0.07), 0.3))      # smaltovaný štítek
+		box(Vector3(0.004, 0.115, 0.185), Vector3(x - 0.003, 2.1, 0.3), c(Color(0.94, 0.92, 0.85), 0.25))
+	elif st == 2:
+		box(Vector3(0.014, 1.62, 0.24), Vector3(x - 0.004, 1.42, 0.3), M.m_brush)
+		box(Vector3(0.004, 0.16, 0.18), Vector3(x - 0.012, 2.08, 0.3), c(Color(0.02, 0.03, 0.05), 0.08))
+		box(Vector3(0.004, 0.02, 0.24), Vector3(x - 0.012, 1.955, 0.3), c(Color(0.12, 0.42, 0.26), 0.4))
+		for f in 14:
+			ring(Vector3(x - 0.011, 0.92 + f * 0.075, 0.27), Vector3.RIGHT, 0.028, 0.003, c(Color(0.25, 0.6, 1.0), 0.3, 0.0, 1.3))
+	else:
+		box(Vector3(0.012, 2.05, 0.26), Vector3(x - 0.004, 1.18, 0.3), c(Color(0.03, 0.035, 0.045), 0.06, 0.2))
+		for z in [0.166, 0.434]:
+			box(Vector3(0.016, 2.05, 0.008), Vector3(x - 0.004, 1.18, z), M.m_brush)
+		for f in 14:
+			ring(Vector3(x - 0.010, 0.92 + f * 0.075, 0.27), Vector3.RIGHT, 0.027, 0.002, M.m_brush)
+		box(Vector3(0.003, 0.035, 0.10), Vector3(x - 0.011, 0.45, 0.3), c(Color(0.0, 0.30, 0.68), 0.4))
+	return done(k)
+
+## shrnovací (nůžková) mříž, střed; šířka 1.36, výška 2.2
+func scissor() -> Mesh:
+	if cache.has("sciss"):
+		return cache["sciss"]
+	var m := c(Color(0.52, 0.49, 0.44), 0.4, 0.4)
+	var n := 10
+	var w := 1.32 / n
+	for i in n + 1:
+		box(Vector3(0.012 if i % n else 0.03, 2.16, 0.008), Vector3(-0.66 + i * w, 0, 0), m)
+	for y in [-0.75, 0.0, 0.75]:
+		for i in n:
+			var a := Vector3(-0.66 + i * w, y - 0.12, 0)
+			for s in [-1, 1]:
+				box(Vector3(Vector2(w, 0.24).length(), 0.013, 0.003), a + Vector3(w / 2, 0.12, s * 0.007), m, Vector3(0, 0, s * atan2(0.24, w)))
+	box(Vector3(1.36, 0.025, 0.03), Vector3(0, 1.085, 0), M.m_grey)
+	box(Vector3(1.36, 0.01, 0.02), Vector3(0, -1.095, 0), M.m_grey)
+	box(Vector3(0.03, 0.14, 0.04), Vector3(0.63, -0.1, -0.02), M.m_btn_black)
+	return done("sciss")
+
+func light_curtain() -> Mesh:   # světelná závora Helgos (střed kabiny, podlaha)
+	if cache.has("lcurt"):
+		return cache["lcurt"]
+	for s in [-1, 1]:
+		box(Vector3(0.022, 2.0, 0.035), Vector3(s * 0.665, 1.08, 0.66), c(Color(0.07, 0.07, 0.08), 0.3))
+		for i in 12:
+			ball(Vector3(s * 0.654, 0.2 + i * 0.16, 0.66), 0.005, c(Color(1, 0.1, 0.05), 0.3, 0.0, 2.5))
+	for i in 12:
+		cyl(Vector3(-0.65, 0.2 + i * 0.16, 0.66), Vector3(0.65, 0.2 + i * 0.16, 0.66), 0.0015, c(Color(1, 0.1, 0.05, 0.28), 0.5, 0.0, 1.0), -1, 4)
+	return done("lcurt")
+
+## čelo šachty Transporta s portálem (z=0 střed plechu): trubkový rám, plech, nadpraží
+func shaft_front() -> Mesh:
+	if cache.has("sfront"):
+		return cache["sfront"]
+	var m: Material = M.m_frame
+	for q in [[-0.435, 3.0], [0.435, 3.0]]:
+		box(Vector3(0.045, 2.8, 0.06), Vector3(q[0], 1.4, 0), m)
+	for y in [0.05, 1.05, 2.12, 2.77]:
+		box(Vector3(0.36, 0.05, 0.05), Vector3(-0.6, y, 0.0), m)
+	box(Vector3(0.83, 0.05, 0.05), Vector3(0, 2.77, 0), m)
+	box(Vector3(0.83, 0.05, 0.02), Vector3(0, 0.01, 0.02), M.m_grey)
+	return done("sfront")
+
+# ============================================================ REKONSTRUKCE (vchod C)
+func barrier() -> Mesh:
+	if cache.has("barr"):
+		return cache["barr"]
+	var rd := c(Color(0.85, 0.12, 0.08), 0.5)
+	var wh := c(Color(0.95, 0.95, 0.93), 0.5)
+	for y in [0.62, 0.95]:
+		for i in 9:
+			box(Vector3(1.35 / 9.0, 0.14, 0.02), Vector3(-0.6 + i * 0.15, y, 0), rd if i % 2 == 0 else wh)
+	for s in [-1, 1]:
+		for q in [-1, 1]:
+			cyl(Vector3(s * 0.6, 1.05, 0.0), Vector3(s * 0.6, 0, q * 0.22), 0.016, M.m_grey, -1, 8)
+		box(Vector3(0.05, 0.02, 0.5), Vector3(s * 0.6, 0.01, 0), M.m_btn_black)
+	for s in [-1, 1]:
+		cyl(Vector3(s * 0.6, 1.02, 0), Vector3(s * 0.6, 1.10, 0), 0.035, c(Color(0.2, 0.2, 0.2)))
+		ball(Vector3(s * 0.6, 1.15, 0), 0.055, c(Color(1, 0.55, 0.05), 0.2, 0.0, 2.0))
+	return done("barr")
+
+func oos_sign() -> Mesh:    # cedule na řetízku (střed, z=0 záda)
+	if cache.has("oos"):
+		return cache["oos"]
+	box(Vector3(0.58, 0.36, 0.008), Vector3(0, 0, 0.006), c(Color(0.10, 0.10, 0.10)))
+	box(Vector3(0.55, 0.33, 0.004), Vector3(0, 0, 0.011), c(Color(0.97, 0.80, 0.08), 0.5))
+	for s in [-1, 1]:
+		cyl(Vector3(s * 0.24, 0.17, 0.006), Vector3(0, 0.40, 0.006), 0.003, M.m_grey, -1, 5)
+	ball(Vector3(0, 0.40, 0.006), 0.012, M.m_grey)
+	for s in [-1, 1]:      # páska křížem přes dveře
+		for i in 12:
+			var t := (i + 0.5) / 12.0
+			box(Vector3(0.115, 0.05, 0.002), Vector3((-0.40 + 0.80 * t) * s, -0.95 + 0.62 * t, 0.002 + 0.002 * s), c(Color(0.85, 0.12, 0.08)) if i % 2 else c(Color(0.95, 0.95, 0.93)), Vector3(0, 0, s * atan2(0.62, 0.80)))
+	return done("oos")
+
+func scaffold() -> Mesh:   # střed dole; 1.5 × 2.4 × 1.0
+	if cache.has("scaf"):
+		return cache["scaf"]
+	var m := c(Color(0.62, 0.64, 0.64), 0.4, 0.5)
+	for x in [-0.7, 0.7]:
+		for z in [-0.45, 0.45]:
+			cyl(Vector3(x, 0.06, z), Vector3(x, 2.4, z), 0.024, m)
+			cyl(Vector3(x, 0, z), Vector3(x, 0.06, z), 0.05, m)
+		for y in [0.35, 0.8, 1.25, 1.7, 2.35]:
+			cyl(Vector3(x, y, -0.45), Vector3(x, y, 0.45), 0.018, m, -1, 8)
+	for z in [-0.45, 0.45]:
+		for y in [0.35, 1.25, 1.85, 2.35]:
+			cyl(Vector3(-0.7, y, z), Vector3(0.7, y, z), 0.018, m, -1, 8)
+	cyl(Vector3(-0.7, 0.35, 0.45), Vector3(0.7, 1.25, 0.45), 0.014, m, -1, 8)
+	for i in 4:
+		box(Vector3(1.5, 0.04, 0.2), Vector3(0, 1.29, -0.33 + i * 0.22), M.m_wood)
+	cyl(Vector3(0.35, 1.31, 0.1), Vector3(0.35, 1.55, 0.1), 0.11, c(Color(0.2, 0.2, 0.22)), 0.14, 16)      # kbelík
+	ball(Vector3(-0.3, 1.36, 0.0), 0.14, c(Color(0.95, 0.75, 0.1), 0.4), Vector3(0.8, 0.75, 1.0))           # přilba
+	cyl(Vector3(-0.3, 1.31, 0.0), Vector3(-0.3, 1.32, 0.0), 0.15, c(Color(0.95, 0.75, 0.1), 0.4), -1, 18)
+	return done("scaf")
+
+func site_stuff() -> Mesh:   # materiál na stavbě, vedle šachty (x 0–2.4, z −0.5–0.5)
+	if cache.has("site"):
+		return cache["site"]
+	# cívka kabelu
+	for x in [0.15, 0.45]:
+		cyl(Vector3(x - 0.015, 0.3, 0.25), Vector3(x + 0.015, 0.3, 0.25), 0.3, M.m_wood, -1, 24)
+	cyl(Vector3(0.15, 0.3, 0.25), Vector3(0.45, 0.3, 0.25), 0.22, c(Color(0.85, 0.35, 0.05), 0.5), -1, 24)
+	# pytle s maltou
+	for i in 5:
+		box(Vector3(0.5, 0.11, 0.34), Vector3(0.9 + 0.02 * (i % 2), 0.055 + i * 0.11, -0.2), c(Color(0.72, 0.68, 0.58), 1.0), Vector3(0, 0.06 * (i % 3 - 1), 0))
+		box(Vector3(0.3, 0.004, 0.16), Vector3(0.9 + 0.02 * (i % 2), 0.112 + i * 0.11, -0.2), c(Color(0.75, 0.2, 0.1), 1.0))
+	# kufr s nářadím
+	box(Vector3(0.48, 0.2, 0.22), Vector3(0.95, 0.10, 0.36), c(Color(0.78, 0.12, 0.08), 0.35))
+	box(Vector3(0.44, 0.02, 0.19), Vector3(0.95, 0.205, 0.36), c(Color(0.15, 0.15, 0.15)))
+	cyl(Vector3(0.80, 0.235, 0.36), Vector3(1.10, 0.235, 0.36), 0.012, M.m_steel)
+	# nová křídla dveří v ochranné fólii opřená o zeď
+	for i in 3:
+		box(Vector3(0.42, 2.05, 0.03), Vector3(1.7 + i * 0.06, 1.02, -0.28 + i * 0.07), M.m_brush, Vector3(-0.09, 0, 0))
+		box(Vector3(0.43, 0.10, 0.034), Vector3(1.7 + i * 0.06, 0.6, -0.245 + i * 0.07), c(Color(0.1, 0.35, 0.75)), Vector3(-0.09, 0, 0))
+	# reflektor na stojanu
+	for a in 3:
+		cyl(Vector3(1.75, 0.55, 0.45), Vector3(1.75 + cos(a * TAU / 3) * 0.3, 0, 0.45 + sin(a * TAU / 3) * 0.3), 0.012, M.m_btn_black, -1, 6)
+	cyl(Vector3(1.75, 0.5, 0.45), Vector3(1.75, 1.35, 0.45), 0.014, M.m_grey)
+	box(Vector3(0.10, 0.22, 0.3), Vector3(1.72, 1.42, 0.45), c(Color(0.95, 0.75, 0.1), 0.4))
+	box(Vector3(0.01, 0.17, 0.25), Vector3(1.665, 1.42, 0.45), c(Color(1, 0.97, 0.85), 0.3, 0.0, 3.0))
+	return done("site")
+
+func open_cabinet() -> Mesh:    # otevřený rozvaděč s dráty (záda −z)
+	if cache.has("ocab"):
+		return cache["ocab"]
+	var g := c(Color(0.55, 0.58, 0.55), 0.5, 0.3)
+	box(Vector3(0.7, 1.0, 0.02), Vector3(0, 0, 0.01), g)
+	for s in [-1, 1]:
+		box(Vector3(0.02, 1.0, 0.2), Vector3(s * 0.34, 0, 0.1), g)
+		box(Vector3(0.7, 0.02, 0.2), Vector3(0, s * 0.49, 0.1), g)
+	box(Vector3(0.02, 0.98, 0.66), Vector3(-0.36, 0, 0.52), g)                    # otevřená dvířka
+	for r in 4:
+		box(Vector3(0.6, 0.02, 0.02), Vector3(0, 0.35 - r * 0.22, 0.04), M.m_steel)
+		for i in 7:
+			box(Vector3(0.06, 0.11, 0.07), Vector3(-0.25 + i * 0.083, 0.35 - r * 0.22, 0.075), c([Color(0.12, 0.12, 0.12), Color(0.85, 0.85, 0.8), Color(0.25, 0.25, 0.28)][(i + r) % 3], 0.4))
+	for i in 9:
+		var col: Color = [Color(0.8, 0.1, 0.1), Color(0.1, 0.3, 0.8), Color(0.9, 0.8, 0.1), Color(0.1, 0.5, 0.2), Color(0.1, 0.1, 0.1)][i % 5]
+		pipe([Vector3(-0.24 + i * 0.06, -0.36, 0.10), Vector3(-0.22 + i * 0.055, -0.55, 0.17), Vector3(-0.3 + i * 0.075, -0.72 - (i % 3) * 0.06, 0.14)], 0.005, c(col))
+	return done("ocab")
+
+# ============================================================ SKLEP – MÍSTNOSTI
+func fire_door() -> Mesh:   # otevřené požární dveře v průchodu mezi vchody (průchod podél x; střed dole, šířka v z 1.2)
+	if cache.has("fdr"):
+		return cache["fdr"]
+	var g := c(Color(0.48, 0.52, 0.50), 0.45, 0.3)
+	for s in [-1, 1]:
+		box(Vector3(0.16, 2.1, 0.05), Vector3(0, 1.05, s * 0.58), g)
+	box(Vector3(0.16, 0.05, 1.2), Vector3(0, 2.08, 0), g)
+	box(Vector3(1.05, 2.02, 0.05), Vector3(-0.60, 1.03, 0.625), g)                   # křídlo otevřené ke zdi
+	box(Vector3(0.12, 0.03, 0.02), Vector3(-1.0, 1.05, 0.59), M.m_btn_black)
+	box(Vector3(0.3, 0.12, 0.003), Vector3(-0.6, 1.6, 0.598), c(Color(0.8, 0.1, 0.08)))
+	return done("fdr")
+
+func stall2() -> Mesh:     # kóje bez dvířek: šířka 1.6, hloubka 3, otvor x 0.42–1.22
+	if cache.has("stall2"):
+		return cache["stall2"]
+	var w: Material = M.m_wood
+	for i in 23:
+		box(Vector3(0.018, 2.12, 0.075), Vector3(0, 1.1, 0.07 + i * 0.13), w)
+	for y in [0.25, 1.15, 2.05]:
+		box(Vector3(0.05, 0.07, 3.0), Vector3(0.03, y, 1.5), w)
+	for z in [0.03, 2.97]:
+		box(Vector3(0.07, 2.25, 0.07), Vector3(0.0, 1.125, z), w)
+	for q in [[0.05, 3], [1.27, 3]]:
+		for i in q[1]:
+			box(Vector3(0.075, 2.12, 0.018), Vector3(q[0] + 0.04 + i * 0.125, 1.1, 0.0), w)
+		for y in [0.25, 1.15, 2.05]:
+			box(Vector3(0.38, 0.07, 0.04), Vector3(q[0] + 0.17, y, 0.025), w)
+	for x in [0.40, 1.24]:
+		box(Vector3(0.05, 2.25, 0.07), Vector3(x, 1.125, 0.02), w)
+	box(Vector3(1.6, 0.06, 0.06), Vector3(0.8, 2.22, 0.02), w)
+	return done("stall2")
+
+func stall_door() -> Mesh:   # pant x=0, šířka 0.78
+	if cache.has("stalld"):
+		return cache["stalld"]
+	var w: Material = M.m_wood
+	for i in 6:
+		box(Vector3(0.085, 2.08, 0.018), Vector3(0.06 + i * 0.132, 1.08, -0.01), w)
+	for y in [0.3, 1.8]:
+		box(Vector3(0.78, 0.08, 0.025), Vector3(0.39, y, 0.012), w)
+	box(Vector3(1.6, 0.07, 0.022), Vector3(0.39, 1.05, 0.012), w, Vector3(0, 0, 1.13))
+	for y in [0.3, 1.8]:
+		box(Vector3(0.22, 0.03, 0.006), Vector3(0.10, y, -0.022), M.m_grey)
+	box(Vector3(0.1, 0.035, 0.006), Vector3(0.72, 1.0, -0.022), M.m_grey)
+	box(Vector3(0.05, 0.055, 0.02), Vector3(0.72, 0.94, -0.03), M.m_brass)
+	ring(Vector3(0.72, 0.975, -0.03), Vector3.BACK, 0.017, 0.004, M.m_steel)
+	box(Vector3(0.16, 0.10, 0.006), Vector3(0.39, 1.55, -0.022), c(Color(0.93, 0.92, 0.86)))
+	return done("stalld")
+
+func shelf_jars(v: int) -> Mesh:    # regál 1.4 × 1.8 × 0.4, střed dole, záda +z
+	var k := "sjar%d" % v
+	if cache.has(k):
+		return cache[k]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = v * 17 + 3
+	for x in [-0.68, 0.68]:
+		for z in [-0.17, 0.17]:
+			box(Vector3(0.04, 1.8, 0.04), Vector3(x, 0.9, z), M.m_wood)
+	for y in [0.15, 0.6, 1.05, 1.5]:
+		box(Vector3(1.4, 0.025, 0.4), Vector3(0, y, 0), M.m_wood)
+	for y in [0.6, 1.05, 1.5]:
+		for i in 9:
+			if rng.randf() < 0.2:
+				continue
+			var p := Vector3(-0.58 + i * 0.145, y + 0.0125, rng.randf_range(-0.09, 0.06))
+			var col := Color(rng.randf_range(0.5, 0.85), rng.randf_range(0.15, 0.5), rng.randf_range(0.04, 0.15))
+			var h := rng.randf_range(0.12, 0.18)
+			cyl(p, p + Vector3(0, h, 0), 0.048, c(Color(col.r, col.g, col.b).lerp(Color(0.6, 0.4, 0.1), 0.2), 0.12), -1, 12)
+			cyl(p + Vector3(0, h, 0), p + Vector3(0, h + 0.022, 0), 0.044, c([Color(0.85, 0.7, 0.2), Color(0.85, 0.85, 0.85), Color(0.7, 0.15, 0.1)][rng.randi() % 3], 0.35, 0.3), -1, 12)
+			box(Vector3(0.05, 0.04, 0.002), p + Vector3(0, h * 0.5, -0.0485), c(Color(0.94, 0.92, 0.84)))
+	# demižon a bedna brambor dole
+	ball(Vector3(-0.4, 0.32, 0), 0.155, c(Color(0.16, 0.34, 0.2), 0.1))
+	cyl(Vector3(-0.4, 0.44, 0), Vector3(-0.4, 0.56, 0), 0.03, c(Color(0.16, 0.34, 0.2), 0.1))
+	box(Vector3(0.6, 0.22, 0.34), Vector3(0.2, 0.27, 0), M.m_wood)
+	for i in 14:
+		ball(Vector3(-0.02 + (i % 7) * 0.073, 0.39, -0.08 + int(i / 7.0) * 0.14), 0.05, c(Color(0.62, 0.48, 0.28), 1.0), Vector3(1.1, 0.8, 0.9))
+	return done(k)
+
+func tyres_skis() -> Mesh:     # pneumatiky, lyže a sáňky, střed dole
+	if cache.has("tyres"):
+		return cache["tyres"]
+	for i in 4:
+		ring(Vector3(-0.3, 0.09 + i * 0.17, 0.2), Vector3.UP, 0.23, 0.085, c(Color(0.07, 0.07, 0.07), 0.95))
+	for i in 2:
+		var x := 0.25 + i * 0.1
+		box(Vector3(0.075, 1.8, 0.018), Vector3(x, 0.9, 0.36), c(Color(0.75, 0.15, 0.1), 0.3), Vector3(0.10, 0, 0))
+		box(Vector3(0.05, 0.05, 0.05), Vector3(x, 0.8, 0.33), M.m_steel)
+		cyl(Vector3(x + 0.22, 0, 0.27), Vector3(x + 0.22, 1.2, 0.42), 0.009, M.m_steel, -1, 6)
+	for x in [0.2, 0.52]:     # sáňky
+		box(Vector3(0.03, 0.03, 0.95), Vector3(x, 0.015, -0.35), M.m_hand)
+		cyl(Vector3(x, 0.015, -0.82), Vector3(x, 0.22, -0.95), 0.014, M.m_hand)
+		for z in [-0.6, -0.1]:
+			box(Vector3(0.03, 0.2, 0.03), Vector3(x, 0.12, z), M.m_hand)
+	for i in 5:
+		box(Vector3(0.38, 0.015, 0.09), Vector3(0.36, 0.225, -0.72 + i * 0.17), M.m_wood)
+	return done("tyres")
+
+func armchair() -> Mesh:   # střed kvádru 0.75 × 0.9 × 0.75
+	if cache.has("armch"):
+		return cache["armch"]
+	var m := c(Color(0.46, 0.24, 0.22), 1.0)
+	box(Vector3(0.7, 0.18, 0.65), Vector3(0, -0.2, 0), m)
+	box(Vector3(0.5, 0.12, 0.55), Vector3(0, -0.05, -0.05), m)
+	box(Vector3(0.6, 0.6, 0.13), Vector3(0, 0.12, 0.28), m, Vector3(0.14, 0, 0))
+	for s in [-1, 1]:
+		box(Vector3(0.1, 0.28, 0.6), Vector3(s * 0.31, -0.0, -0.02), m)
+		cyl(Vector3(s * 0.31, 0.14, -0.32), Vector3(s * 0.31, 0.14, 0.28), 0.06, m)
+		for z in [-0.27, 0.27]:
+			cyl(Vector3(s * 0.28, -0.28, z), Vector3(s * 0.3, -0.45, z), 0.022, M.m_hand, 0.014)
+	return done("armch")
+
+func coal() -> Mesh:
+	if cache.has("coal"):
+		return cache["coal"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i in 90:
+		var a := rng.randf() * TAU
+		var r := sqrt(rng.randf()) * 0.6
+		var h := maxf(0.02, 0.42 * (1.0 - r / 0.62))
+		ball(Vector3(cos(a) * r, h * rng.randf_range(0.5, 1.0), sin(a) * r * 0.8), rng.randf_range(0.06, 0.11), c([Color(0.05, 0.05, 0.055), Color(0.09, 0.09, 0.095), Color(0.03, 0.03, 0.03)][i % 3], 0.45), Vector3(1, 0.75, 0.9))
+	cyl(Vector3(0.35, 0.1, -0.45), Vector3(0.62, 1.15, -0.1), 0.015, M.m_hand)        # lopata
+	box(Vector3(0.22, 0.02, 0.28), Vector3(0.30, 0.10, -0.52), M.m_grey, Vector3(0.3, 0.3, 0))
+	return done("coal")
+
+## výměníková stanice: ležaté výměníky, čerpadla, rozdělovač, manometry; x 0–3.6, z −0.75–0.5
+func heat_station() -> Mesh:
+	if cache.has("station"):
+		return cache["station"]
+	var ins := c(Color(0.76, 0.78, 0.76), 0.4, 0.45)
+	var red := c(Color(0.75, 0.1, 0.08), 0.4)
+	var blue := c(Color(0.1, 0.3, 0.7), 0.4)
+	var gr := c(Color(0.25, 0.42, 0.35), 0.45, 0.2)
+	for i in 2:
+		var y := 0.62 + i * 0.85
+		cyl(Vector3(0.15, y, -0.4), Vector3(2.05, y, -0.4), 0.3, ins, -1, 24)
+		for x in [0.15, 2.05]:
+			ball(Vector3(x, y, -0.4), 0.3, ins, Vector3(0.45, 1, 1))
+		for x in [0.45, 1.1, 1.75]:
+			cyl(Vector3(x - 0.02, y, -0.4), Vector3(x + 0.02, y, -0.4), 0.306, M.m_grey, -1, 24)
+	for x in [0.4, 1.8]:
+		for z in [-0.72, -0.08]:
+			box(Vector3(0.06, 1.75, 0.06), Vector3(x, 0.875, z), M.m_grey)
+		for y in [0.28, 1.13]:
+			box(Vector3(0.06, 0.06, 0.7), Vector3(x, y, -0.4), M.m_grey)
+	# rozdělovač a sběrač
+	for q in [[0.55, red], [0.95, blue]]:
+		cyl(Vector3(2.45, q[0], -0.55), Vector3(3.6, q[0], -0.55), 0.085, ins, -1, 14)
+		for i in 4:
+			var x := 2.6 + i * 0.28
+			pipe([Vector3(x, q[0], -0.55), Vector3(x, q[0] + 0.2, -0.55 + 0.02)], 0.03, ins)
+	for i in 4:
+		var x := 2.6 + i * 0.28
+		var cc: Material = red if i % 2 == 0 else blue
+		cyl(Vector3(x, 1.0, -0.53), Vector3(x, 2.5, -0.53), 0.032, ins)
+		valve(Vector3(x, 1.45, -0.53), Vector3.BACK, Vector3.UP, 0.032, cc, M.m_brass)
+		cyl(Vector3(x, 1.9, -0.53), Vector3(x, 1.9, -0.46), 0.008, M.m_brass, -1, 6)
+		cyl(Vector3(x, 1.9, -0.46), Vector3(x, 1.9, -0.44), 0.05, c(Color(0.93, 0.93, 0.9)), -1, 16)
+		box(Vector3(0.004, 0.04, 0.003), Vector3(x + 0.01, 1.915, -0.438), c(Color(0.8, 0.1, 0.05)), Vector3(0, 0, -0.6))
+	for x in [2.5, 3.55]:
+		for y in [0.55]:
+			box(Vector3(0.05, 1.0, 0.05), Vector3(x, 0.5, -0.55), M.m_grey)
+	# napojení na páteřní rozvody (z 1.95/2.2 na x místní; patro y 2.5)
+	pipe([Vector3(2.6, 2.5, -0.53), Vector3(2.6, 2.65, -0.53), Vector3(2.6, 2.65, 1.15), Vector3(2.6, 2.5, 1.15)], 0.032, ins)
+	pipe([Vector3(2.88, 2.5, -0.53), Vector3(2.88, 2.7, -0.53), Vector3(2.88, 2.7, 1.4), Vector3(2.88, 2.5, 1.4)], 0.032, ins)
+	pipe([Vector3(3.16, 2.5, -0.53), Vector3(3.16, 2.62, -0.53), Vector3(3.16, 2.62, -0.75)], 0.032, ins)
+	pipe([Vector3(3.44, 2.5, -0.53), Vector3(3.44, 2.62, -0.53), Vector3(3.44, 2.62, -0.75)], 0.032, ins)
+	pipe([Vector3(2.05, 1.72, -0.4), Vector3(2.05, 1.95, -0.4), Vector3(2.35, 1.95, -0.4), Vector3(2.35, 0.55, -0.4), Vector3(2.45, 0.55, -0.55)], 0.04, ins)
+	# čerpadla na soklu
+	box(Vector3(1.7, 0.12, 0.45), Vector3(1.2, 0.06, 0.2), M.m_conc)
+	for i in 2:
+		var x := 0.75 + i * 0.85
+		cyl(Vector3(x - 0.05, 0.32, 0.2), Vector3(x + 0.3, 0.32, 0.2), 0.12, gr, -1, 18)
+		cyl(Vector3(x - 0.2, 0.32, 0.2), Vector3(x - 0.05, 0.32, 0.2), 0.16, gr, 0.13, 18)
+		box(Vector3(0.45, 0.09, 0.2), Vector3(x + 0.05, 0.165, 0.2), gr)
+		pipe([Vector3(x - 0.13, 0.45, 0.2), Vector3(x - 0.13, 0.75, 0.2), Vector3(x - 0.13, 0.75, -0.15)], 0.035, ins)
+		flange(Vector3(x - 0.13, 0.5, 0.2), Vector3.UP, 0.06, gr)
+	return done("station")
+
+func bike_rack() -> Mesh:   # stojan se 4 koly je složen z rack + bike; délka 2.6 v x
+	if cache.has("brack"):
+		return cache["brack"]
+	for z in [-0.18, 0.18]:
+		cyl(Vector3(-1.3, 0.03, z), Vector3(1.3, 0.03, z), 0.02, M.m_grey)
+	for i in 9:
+		var x := -1.2 + i * 0.3
+		pipe([Vector3(x, 0.03, -0.18), Vector3(x, 0.42, -0.1), Vector3(x, 0.42, 0.1), Vector3(x, 0.03, 0.18)], 0.01, M.m_grey)
+	return done("brack")
+
+func pram() -> Mesh:
+	if cache.has("pram"):
+		return cache["pram"]
+	var m := c(Color(0.22, 0.30, 0.48), 0.8)
+	ball(Vector3(0, 0.72, 0), 0.32, m, Vector3(0.7, 0.55, 1.15))
+	box(Vector3(0.42, 0.16, 0.7), Vector3(0, 0.78, 0), m)
+	ball(Vector3(0, 0.88, 0.22), 0.27, c(Color(0.28, 0.38, 0.58), 0.8), Vector3(0.82, 0.9, 0.7))
+	for s in [-1, 1]:
+		for z in [-0.28, 0.28]:
+			ring(Vector3(s * 0.24, 0.15, z), Vector3.RIGHT, 0.13, 0.016, c(Color(0.08, 0.08, 0.08)))
+		cyl(Vector3(s * 0.22, 0.15, -0.28), Vector3(s * 0.2, 0.62, 0.2), 0.01, M.m_steel, -1, 6)
+		cyl(Vector3(s * 0.22, 0.15, 0.28), Vector3(s * 0.2, 0.62, -0.2), 0.01, M.m_steel, -1, 6)
+		cyl(Vector3(s * 0.2, 0.7, -0.3), Vector3(s * 0.2, 1.02, -0.6), 0.01, M.m_steel, -1, 6)
+	for z in [-0.28, 0.28]:
+		cyl(Vector3(-0.25, 0.15, z), Vector3(0.25, 0.15, z), 0.01, M.m_steel, -1, 6)
+	cyl(Vector3(-0.2, 1.02, -0.6), Vector3(0.2, 1.02, -0.6), 0.014, M.m_btn_black)
+	return done("pram")
+
+func shelter() -> Mesh:   # vybavení úkrytu CO: palandy + regál s maskami a filtrem; x 0–3.6, z −0.4–0.4
+	if cache.has("co"):
+		return cache["co"]
+	var g := c(Color(0.30, 0.36, 0.26), 0.6)
+	for x in [0.03, 1.87]:
+		for z in [-0.36, 0.36]:
+			cyl(Vector3(x, 0, z), Vector3(x, 1.75, z), 0.022, M.m_grey)
+	for y in [0.4, 1.3]:
+		box(Vector3(1.88, 0.04, 0.74), Vector3(0.95, y, 0), M.m_wood)
+		box(Vector3(1.84, 0.09, 0.70), Vector3(0.95, y + 0.065, 0), c(Color(0.42, 0.42, 0.36), 1.0))
+		box(Vector3(1.1, 0.06, 0.72), Vector3(1.25, y + 0.135, 0), g)
+		ball(Vector3(0.28, y + 0.15, 0), 0.22, c(Color(0.80, 0.78, 0.70), 1.0), Vector3(0.7, 0.3, 1.1))
+	# filtroventilace
+	cyl(Vector3(2.45, 0.05, -0.1), Vector3(2.45, 0.85, -0.1), 0.24, g, -1, 20)
+	for y in [0.1, 0.8]:
+		cyl(Vector3(2.45, y - 0.02, -0.1), Vector3(2.45, y + 0.02, -0.1), 0.26, g, -1, 20)
+	cyl(Vector3(2.45, 0, -0.1), Vector3(2.45, 0.05, -0.1), 0.2, M.m_grey)
+	pipe([Vector3(2.45, 0.85, -0.1), Vector3(2.45, 2.65, -0.1), Vector3(2.45, 2.65, -0.4)], 0.07, M.m_grey)
+	pipe([Vector3(2.62, 0.55, 0.05), Vector3(2.8, 0.55, 0.15), Vector3(2.8, 0.75, 0.15)], 0.012, M.m_steel)
+	# regál s bednami a maskami
+	for x in [3.0, 3.9]:
+		for z in [-0.35, 0.0]:
+			box(Vector3(0.04, 1.8, 0.04), Vector3(x, 0.9, z), M.m_grey)
+	for y in [0.1, 0.65, 1.2, 1.75]:
+		box(Vector3(0.94, 0.02, 0.4), Vector3(3.45, y, -0.175), M.m_grey)
+	for i in 3:
+		box(Vector3(0.27, 0.3, 0.32), Vector3(3.16 + i * 0.29, 0.26, -0.175), g)
+		box(Vector3(0.12, 0.05, 0.004), Vector3(3.16 + i * 0.29, 0.30, -0.012), c(Color(0.9, 0.9, 0.8)))
+	for y in [0.66, 1.21]:
+		for i in 4:
+			var p := Vector3(3.12 + i * 0.22, y + 0.11, -0.12)
+			ball(p, 0.1, c(Color(0.25, 0.27, 0.24), 0.6), Vector3(0.85, 1.05, 0.9))
+			for s in [-1, 1]:
+				cyl(p + Vector3(s * 0.035, 0.03, 0.08), p + Vector3(s * 0.035, 0.03, 0.095), 0.025, c(Color(0.5, 0.6, 0.62), 0.05), -1, 12)
+			cyl(p + Vector3(0, -0.04, 0.07), p + Vector3(0, -0.06, 0.14), 0.035, g, -1, 12)
+	return done("co")
+
+func work_bench() -> Mesh:   # ponk 3 × 0.9 × 0.8 (střed kvádru), záda +z, s tabulí nářadí
+	if cache.has("wbench"):
+		return cache["wbench"]
+	box(Vector3(3.0, 0.07, 0.8), Vector3(0, 0.415, 0), M.m_wood)
+	for x in [-1.42, -0.5, 1.42]:
+		for z in [-0.33, 0.33]:
+			box(Vector3(0.08, 0.83, 0.08), Vector3(x, -0.035, z), M.m_wood)
+	box(Vector3(2.9, 0.03, 0.7), Vector3(0, -0.25, 0), M.m_wood)
+	box(Vector3(0.9, 0.6, 0.7), Vector3(0.96, 0.08, 0.0), c(Color(0.32, 0.42, 0.40), 0.5, 0.2))
+	for i in 3:
+		box(Vector3(0.84, 0.17, 0.012), Vector3(0.96, 0.27 - i * 0.19, -0.352), c(Color(0.38, 0.49, 0.46), 0.45, 0.2))
+		cyl(Vector3(0.84, 0.27 - i * 0.19, -0.375), Vector3(1.08, 0.27 - i * 0.19, -0.375), 0.007, M.m_steel, -1, 6)
+	# svěrák
+	var v := c(Color(0.18, 0.32, 0.48), 0.45, 0.2)
+	cyl(Vector3(-1.1, 0.45, -0.2), Vector3(-1.1, 0.50, -0.2), 0.09, v, -1, 16)
+	box(Vector3(0.12, 0.13, 0.2), Vector3(-1.1, 0.56, -0.16), v)
+	box(Vector3(0.12, 0.13, 0.06), Vector3(-1.1, 0.56, -0.34), v)
+	cyl(Vector3(-1.1, 0.53, -0.26), Vector3(-1.1, 0.53, -0.46), 0.015, M.m_steel)
+	cyl(Vector3(-1.2, 0.53, -0.45), Vector3(-1.0, 0.53, -0.45), 0.007, M.m_steel, -1, 6)
+	# bruska
+	box(Vector3(0.14, 0.16, 0.14), Vector3(-0.35, 0.53, 0.0), v)
+	for s in [-1, 1]:
+		cyl(Vector3(-0.35 + s * 0.12, 0.60, 0.0), Vector3(-0.35 + s * 0.16, 0.60, 0.0), 0.095, M.m_grey, -1, 20)
+	cyl(Vector3(-0.51, 0.60, 0), Vector3(-0.19, 0.60, 0), 0.03, M.m_steel)
+	for i in 5:       # plechovky
+		cyl(Vector3(0.35 + i * 0.16, 0.45, 0.25), Vector3(0.35 + i * 0.16, 0.58, 0.25), 0.055, c([Color(0.7, 0.2, 0.1), Color(0.2, 0.4, 0.6), Color(0.8, 0.7, 0.2), Color(0.3, 0.5, 0.3), Color(0.8, 0.8, 0.78)][i], 0.4), -1, 16)
+	# tabule s nářadím
+	box(Vector3(3.0, 1.1, 0.03), Vector3(0, 1.25, 0.46), c(Color(0.48, 0.36, 0.24), 0.9))
+	for i in 6:       # klíče podle velikosti
+		var L := 0.16 + i * 0.045
+		cyl(Vector3(-1.35 + i * 0.12, 1.65, 0.435), Vector3(-1.35 + i * 0.12, 1.65 - L, 0.435), 0.009, M.m_steel, -1, 6)
+		ring(Vector3(-1.35 + i * 0.12, 1.665, 0.435), Vector3.BACK, 0.018, 0.006, M.m_steel)
+	for i in 4:       # šroubováky
+		cyl(Vector3(-0.45 + i * 0.1, 1.65, 0.43), Vector3(-0.45 + i * 0.1, 1.53, 0.43), 0.014, c([Color(0.8, 0.1, 0.1), Color(0.9, 0.7, 0.1), Color(0.1, 0.4, 0.7), Color(0.1, 0.5, 0.2)][i], 0.4))
+		cyl(Vector3(-0.45 + i * 0.1, 1.53, 0.43), Vector3(-0.45 + i * 0.1, 1.38, 0.43), 0.004, M.m_steel, -1, 6)
+	for i in 2:       # kladiva
+		cyl(Vector3(0.12 + i * 0.22, 1.62, 0.43), Vector3(0.12 + i * 0.22, 1.30, 0.43), 0.012, M.m_hand)
+		box(Vector3(0.13, 0.04, 0.035), Vector3(0.12 + i * 0.22, 1.63, 0.43), M.m_grey)
+	box(Vector3(0.55, 0.12, 0.004), Vector3(0.95, 1.45, 0.438), M.m_steel, Vector3(0, 0, -0.1))     # pila
+	box(Vector3(0.13, 0.13, 0.02), Vector3(1.28, 1.42, 0.434), M.m_hand)
+	return done("wbench")
+
+func compressor() -> Mesh:
+	if cache.has("compr"):
+		return cache["compr"]
+	var m := c(Color(0.78, 0.18, 0.1), 0.35)
+	cyl(Vector3(-0.35, 0.32, 0), Vector3(0.35, 0.32, 0), 0.19, m, -1, 20)
+	for s in [-1, 1]:
+		ball(Vector3(s * 0.35, 0.32, 0), 0.19, m, Vector3(0.45, 1, 1))
+		ring(Vector3(-0.28, 0.12, s * 0.2), Vector3.BACK, 0.09, 0.028, c(Color(0.07, 0.07, 0.07)))
+		cyl(Vector3(0.28, 0.2, s * 0.1), Vector3(0.28, 0, s * 0.12), 0.015, M.m_grey)
+	box(Vector3(0.24, 0.2, 0.2), Vector3(-0.12, 0.6, 0), M.m_grey)
+	cyl(Vector3(0.05, 0.6, 0), Vector3(0.32, 0.6, 0), 0.09, c(Color(0.12, 0.12, 0.13)), -1, 16)
+	return done("compr")
+
+func wash_pipes() -> Mesh:    # přívody a odpady k pračkám + výlevka; zeď +z (z=0), x 1.2–5.2
+	if cache.has("wpipes"):
+		return cache["wpipes"]
+	var cold := c(Color(0.45, 0.6, 0.72), 0.5)
+	var grey := c(Color(0.55, 0.55, 0.53), 0.6)
+	box(Vector3(5.0, 1.7, 0.012), Vector3(3.4, 0.85, -0.006), M.m_tile)
+	pipe([Vector3(1.2, 1.05, -0.06), Vector3(5.4, 1.05, -0.06), Vector3(5.4, 2.3, -0.06)], 0.018, cold)
+	cyl(Vector3(1.0, 0.18, -0.08), Vector3(5.6, 0.14, -0.08), 0.04, grey)
+	for i in 3:
+		var x := 1.5 + i * 0.8
+		cyl(Vector3(x, 1.05, -0.06), Vector3(x, 1.05, -0.14), 0.012, M.m_brass)
+		ball(Vector3(x, 1.05, -0.14), 0.02, M.m_brass)
+		pipe([Vector3(x, 1.05, -0.14), Vector3(x, 0.8, -0.18), Vector3(x, 0.7, -0.3)], 0.011, grey)
+		pipe([Vector3(x + 0.2, 0.16, -0.08), Vector3(x + 0.2, 0.55, -0.1), Vector3(x + 0.2, 0.62, -0.3)], 0.016, grey)
+	# betonová výlevka s baterií
+	box(Vector3(0.9, 0.35, 0.55), Vector3(4.6, 0.65, -0.30), M.m_conc)
+	box(Vector3(0.78, 0.01, 0.43), Vector3(4.6, 0.826, -0.30), c(Color(0.25, 0.27, 0.28), 0.2))
+	for x in [4.25, 4.95]:
+		box(Vector3(0.12, 0.48, 0.45), Vector3(x, 0.24, -0.27), M.m_conc)
+	pipe([Vector3(4.6, 1.05, -0.06), Vector3(4.6, 1.05, -0.16), Vector3(4.6, 1.12, -0.2), Vector3(4.6, 1.12, -0.32), Vector3(4.6, 1.04, -0.34)], 0.012, M.m_brass)
+	return done("wpipes")
+
+func clothes(i: int) -> Mesh:    # prádlo na šňůře: 0 tričko, 1 ručník, 2 kalhoty, 3 prostěradlo; y=0 šňůra
+	var k := "cloth%d" % i
+	if cache.has(k):
+		return cache[k]
+	var cc: Material = c([Color(0.78, 0.22, 0.2), Color(0.86, 0.80, 0.55), Color(0.22, 0.32, 0.52), Color(0.92, 0.92, 0.89), Color(0.32, 0.55, 0.36)][i], 1.0)
+	match i:
+		0, 4:
+			box(Vector3(0.44, 0.55, 0.012), Vector3(0, -0.275, 0), cc)
+			for s in [-1, 1]:
+				box(Vector3(0.2, 0.17, 0.012), Vector3(s * 0.28, -0.11, 0), cc, Vector3(0, 0, -s * 0.5))
+		1:
+			box(Vector3(0.42, 0.8, 0.012), Vector3(0, -0.4, 0), cc)
+			for y in [-0.68, -0.73]:
+				box(Vector3(0.42, 0.02, 0.014), Vector3(0, y, 0), c(Color(0.7, 0.3, 0.2), 1.0))
+		2:
+			box(Vector3(0.36, 0.22, 0.014), Vector3(0, -0.11, 0), cc)
+			for s in [-1, 1]:
+				box(Vector3(0.165, 0.75, 0.014), Vector3(s * 0.098, -0.56, 0), cc)
+		3:
+			for j in 8:
+				cyl(Vector3(-0.42 + j * 0.12, 0, 0.01 * (j % 2)), Vector3(-0.42 + j * 0.12, -1.05, 0.02 * (j % 2)), 0.065, cc, -1, 6)
+	for s in [-0.17, 0.17]:
+		box(Vector3(0.012, 0.06, 0.022), Vector3(s, 0.0, 0), M.m_wood)
+	return done(k)

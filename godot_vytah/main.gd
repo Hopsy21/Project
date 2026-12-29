@@ -117,7 +117,18 @@ var m_hand: StandardMaterial3D      # dřevěná madla
 var m_brass: StandardMaterial3D
 var m_park: StandardMaterial3D
 var m_tile: StandardMaterial3D
+var m_brush: StandardMaterial3D      # kartáčovaný nerez
+var m_brick: StandardMaterial3D
+var old_leaf: Array = []             # dveře: [Transporta, Helgos] po patrech
+var stations: Array = []             # přivolávač Helgos po patrech
+var cab_walls: Array = []
+var cab_trims := {}                  # model -> [obložení, panel]
+var cab_plate: Label3D
+var cab_fix: Array = []              # pevné čelo kabiny KONE
 var m_papers: Array = []
+var floor_items: Array = []          # detaily, které se kreslí jen v okolí hráčova patra
+var items_by_floor := {}
+var cull_floor := -99
 var D                                # detail.gd – stavebnice detailů
 
 # ---------------------------------------------------------------- build
@@ -139,7 +150,7 @@ func _ready() -> void:
 	_materials()
 	_env()
 	_sounds()
-	sb(Vector3(14, 0.2, 14), Vector3(0, -0.1, 3), m_floor)
+	sb(Vector3(14, 0.2, 14), Vector3(0, -0.1, 3), m_conc)
 	for f in N + 1:
 		_floor(f)
 	_stairs()
@@ -199,6 +210,9 @@ func _materials() -> void:
 	m_brass = D.c(Color(0.72, 0.56, 0.28), 0.35, 0.6)
 	m_park = D.tex("parkety", Color(0.95, 0.92, 0.88), 1.4, true, 0.4)
 	m_tile = D.tex("kachle", Color(0.96, 0.95, 0.90), 0.9, false, 0.2)
+	m_brush = D.tex("nerez", Color(0.95, 0.96, 0.98), 0.6, false, 0.32)
+	m_brush.metallic = 0.45
+	m_brick = D.tex("cihla", Color(0.95, 0.93, 0.90), 3.0, true, 0.95, true)
 	for wc in WALLPAPERS:
 		m_papers.append(D.tex("tapeta", wc.lightened(0.25), 1.0))
 	m_door_wood = D.tex("drevo", Color(0.62, 0.40, 0.23), 0.9, false, 0.45)
@@ -336,7 +350,7 @@ func _plate(f: int, size: Vector3, pos: Vector3) -> void:
 func _back_wall(f: int, entrance_name: String) -> void:
 	var y := f * H
 	if f < GROUND:
-		sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, -1.3), m_conc)
+		sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, -1.3), m_brick)
 		return
 	if f != GROUND:
 		sb(Vector3(14, 1.5, 0.1), Vector3(0, y + 0.75, -1.3), m_wall_low)
@@ -413,13 +427,14 @@ func _floor_rest(f: int) -> void:
 	for s in [-1, 1]:
 		if s == 1 and f < GROUND:
 			# společné podzemí: průchod do vchodu B
-			sb(Vector3(0.1, H, 5.35), Vector3(7, y + H / 2, 1.325), m_conc)
-			sb(Vector3(0.1, H, 3.75), Vector3(7, y + H / 2, 7.075), m_conc)
-			sb(Vector3(0.1, H - 2.1, 1.2), Vector3(7, y + 2.1 + (H - 2.1) / 2, 4.6), m_conc)
-			add_child(lbl("◄ VCHOD A   |   VCHOD B, C, D ►", Vector3(6.94, y + 2.22, 4.6), 0.003, Color(0.15, 0.15, 0.15)))
+			sb(Vector3(0.1, H, 2.65), Vector3(7, y + H / 2, -0.025), m_brick)
+			sb(Vector3(0.1, H, 6.45), Vector3(7, y + H / 2, 5.725), m_brick)
+			sb(Vector3(0.1, H - 2.1, 1.2), Vector3(7, y + 2.1 + (H - 2.1) / 2, 1.9), m_brick)
+			D.put(D.fire_door(), Vector3(7, y, 1.9), 0, 45)
+			add_child(lbl("◄ VCHOD A   |   VCHOD B, C, D ►", Vector3(6.94, y + 2.24, 1.9), 0.0026, Color(0.15, 0.15, 0.15)))
 			get_child(get_child_count() - 1).rotation.y = -PI / 2
 		else:
-			sb(Vector3(0.1, H, 10.3), Vector3(s * 7, y + H / 2, 3.8), m_conc if f < GROUND else m_wall)
+			sb(Vector3(0.1, H, 10.3), Vector3(s * 7, y + H / 2, 3.8), m_brick if f < GROUND else m_wall)
 		if top:
 			sb(Vector3(4, H, 0.1), Vector3(s * 5, y + H / 2, -1.3), m_wall)
 	if not top:
@@ -427,7 +442,7 @@ func _floor_rest(f: int) -> void:
 	if f >= GROUND:
 		_flats(f, top)
 	else:
-		sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_conc)
+		sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_brick)
 	D.hall(f, y, true, top, f < GROUND)
 	if f < GROUND:
 		_pipes(y)
@@ -435,7 +450,7 @@ func _floor_rest(f: int) -> void:
 		_cellar(y)
 		_utilities(y)
 	elif f == 1:
-		_cellar(y, 33)
+		_cellar(y, 25)
 	add_child(lbl("STROJOVNA" if top else (fl(f) + ". PP – SKLEP, HUP, HUV" if f == 0 else (fl(f) + ". PP – SKLEPY" if f == 1 else fl(f) + ". NP")), Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
 	var l := OmniLight3D.new()
 	_hall_light(l, y)
@@ -447,11 +462,16 @@ func _floor_rest(f: int) -> void:
 	sb(Vector3(0.38, H, 0.04), Vector3(0.6, y + H / 2, 0.78), m_frame)
 	sb(Vector3(0.82, H - 2.1, 0.04), Vector3(0, y + 2.1 + (H - 2.1) / 2, 0.78), m_mesh)
 	sb(Vector3(0.9, 0.08, 0.08), Vector3(0, y + 2.13, 0.8), m_frame)
+	D.put(D.shaft_front(), Vector3(0, y, 0.78), 0, 60)
 	# štítek s tlačítkem a lampičkou „obsazeno“
 	sb(Vector3(0.07, 0.24, 0.01), Vector3(0.54, y + 1.3, 0.805), m_btn)
 	var lamp: MeshInstance3D = part(self, Vector3(0.03, 0.03, 0.02), Vector3(0.54, y + 1.38, 0.815), m_lamp_off, false)[0]
 	busy_lamps.append(lamp)
 	call_btns.append(button(self, Vector3(0.54, y + 1.27, 0.815), "", ["call", f], 0.0, "Přivolat výtah", m_btn_black, 0.04))
+	call_btns[f].mesh = D.round_button(0.022)
+	var hs: MeshInstance3D = D.put(D.helgos_station(), Vector3(0.6, y + 1.32, 0.802), 0, 45)
+	hs.visible = false
+	stations.append(hs)
 	var ind := lbl("0", Vector3(0.66, y + 1.6, 0.815), 0.004, Color(1, 0.1, 0.1))
 	add_child(ind)
 	indicators.append(ind)
@@ -467,20 +487,19 @@ func _floor_rest(f: int) -> void:
 	var g1: MeshInstance3D = part(d, Vector3(0.66, 0.95, 0.01), Vector3(0.41, 1.55, 0), m_glass, false)[0]
 	var g2: MeshInstance3D = part(d, Vector3(0.66, 0.8, 0.01), Vector3(0.41, 0.53, 0), m_glass, false)[0]
 	door_glass.append([g1, g2])
-	part(d, Vector3(0.82, 0.08, 0.05), Vector3(0.41, 0.04, 0), m_frame, false)
-	part(d, Vector3(0.82, 0.1, 0.05), Vector3(0.41, 2.03, 0), m_frame, false)
-	part(d, Vector3(0.82, 0.12, 0.05), Vector3(0.41, 1.0, 0), m_frame, false)
-	part(d, Vector3(0.08, 2.08, 0.05), Vector3(0.04, 1.04, 0), m_frame, false)
-	part(d, Vector3(0.08, 2.08, 0.05), Vector3(0.78, 1.04, 0), m_frame, false)
+	var leaf_old: MeshInstance3D = D.put(D.door_old(false), Vector3.ZERO, 0, 60, d)
+	var leaf_new: MeshInstance3D = D.put(D.door_helgos(), Vector3.ZERO, 0, 60, d)
+	leaf_new.visible = false
+	var extras := Node3D.new()
+	d.add_child(extras)
+	old_leaf.append([leaf_old, leaf_new, extras])
 	for side in [1, -1]:
-		part(d, Vector3(0.24, 0.05, 0.01), Vector3(0.41, 1.0, side * 0.03), mat(Color(0.95, 0.95, 0.9)), false)
-		var pl := lbl("VÝTAH nosnost 250 kg", Vector3(0.41, 1.0, side * 0.036), 0.0006, Color.BLACK)
+		part(extras, Vector3(0.24, 0.045, 0.004), Vector3(0.41, 1.0, side * 0.026), D.c(Color(0.95, 0.95, 0.9), 0.4), false)
+		var pl := lbl("VÝTAH nosnost 250 kg", Vector3(0.41, 1.0, side * 0.0295), 0.0006, Color.BLACK)
 		if side < 0:
 			pl.rotation.y = PI
-		d.add_child(pl)
-		part(d, Vector3(0.05, 0.05, 0.05), Vector3(0.72, 1.0, side * 0.05), m_btn, false)   # klika
-	part(d, Vector3(0.28, 0.08, 0.08), Vector3(0.6, 1.95, 0.07), m_btn, false)               # zavírač
-	d.add_child(lbl(fl(f), Vector3(0.6, 1.25, 0.04), 0.003, Color(0.15, 0.1, 0.05)))
+		extras.add_child(pl)
+	d.add_child(lbl(fl(f), Vector3(0.6, 1.0, 0.0295), 0.0016, Color(0.12, 0.08, 0.04)))
 	var mount := Area3D.new()
 	pivot.add_child(mount)
 	shape(mount, Vector3(0.82, 2.08, 0.08), Vector3(0.41, 1.04, 0))
@@ -504,8 +523,8 @@ func _floor_rest(f: int) -> void:
 		var lf := StaticBody3D.new()
 		lf.position = Vector3(sx * 0.205, 0, 0)
 		kn.add_child(lf)
-		part(lf, Vector3(0.41, 2.08, 0.04), Vector3(0, 1.04, 0), m_kone, true)
-		part(lf, Vector3(0.01, 2.08, 0.045), Vector3(-sx * 0.2, 1.04, 0), m_kone_dark, false)
+		shape(lf, Vector3(0.41, 2.08, 0.04), Vector3(0, 1.04, 0))
+		D.put(D.door_kone(sx), Vector3.ZERO, 0, 60, lf)
 		lf.set_meta("act", ["door", f])
 		lf.set_meta("hint", "Automatické dveře KONE")
 		leaves.append(lf)
@@ -647,7 +666,7 @@ func _flats(f: int, top: bool) -> void:
 		fl_l.light_energy = 0.8
 		_fade(fl_l, 16)
 		P.add_child(fl_l)
-		D.put(D.curtains(), Vector3(c, y + 2.42, 12.39), 0, 45)
+		D.put(D.curtains(), Vector3(c, y + 2.42, 12.39))
 		# dveře bytu s cedulkou
 		var pv := Node3D.new()
 		pv.position = Vector3(c - 0.45, y, 8.95)
@@ -731,7 +750,7 @@ func _xtree(parent: Node, pos: Vector3, sc: float) -> Node3D:
 	tr.position = pos
 	tr.scale = Vector3.ONE * sc
 	parent.add_child(tr)
-	part(tr, Vector3(0.06, 0.15, 0.06), Vector3(0, 0.075, 0), mat(Color(0.4, 0.25, 0.1)), false)
+	part(tr, Vector3(0.06, 0.2, 0.06), Vector3(0, 0.1, 0), mat(Color(0.4, 0.25, 0.1)), false)
 	for j in 3:
 		var mi := MeshInstance3D.new()
 		var cm := CylinderMesh.new()
@@ -777,7 +796,7 @@ func _xmas() -> void:
 	# věnce na šachetních dveřích všech vchodů
 	var green := mat(Color(0.1, 0.45, 0.15))
 	var red := mat(Color(0.9, 0.1, 0.1))
-	for sx in SECTIONS:
+	for sx in SECTIONS - 1:       # KONE ve vchodu D má hladký portál, tam věnec není
 		for f in N:
 			var wr := Node3D.new()
 			wr.position = Vector3(sx * 14 - 0.6, f * H + 1.6, 0.828)   # na pletivu vedle dveří
@@ -788,7 +807,7 @@ func _xmas() -> void:
 			part(wr, Vector3(0.06, 0.06, 0.03), Vector3(0, -0.13, 0.03), red, false)
 	# velký stromeček v přízemí každého vchodu + řetěz nad vchodem
 	for sx in SECTIONS:
-		var bt := _xtree(self, Vector3(sx * 14 - 4.5, GROUND * H, 0.2), 2.6)
+		var bt := _xtree(self, Vector3(sx * 14 - 4.5, GROUND * H - 0.01, 0.2), 2.6)
 		var wire: Material = D.c(Color(0.08, 0.2, 0.08))
 		for i in 20:
 			var wp := func(q): return Vector3(sx * 14 + 3.8 + q * 0.12, GROUND * H + 2.63 - 0.08 * sin(q * 0.8), -1.215)
@@ -897,21 +916,22 @@ func _section(i: int) -> void:
 	bnode.position = Vector3(14 * i, 0, 0)
 	add_child(bnode)
 	P = bnode
-	sb(Vector3(14, 0.2, 14), Vector3(0, -0.1, 3), m_floor)
+	sb(Vector3(14, 0.2, 14), Vector3(0, -0.1, 3), m_conc)
 	for f in N + 1:
 		var y := f * H
 		var top := f == N
 		_slab(f)
 		if f < GROUND and not last:
 			# společné podzemí: průchod do dalšího vchodu
-			sb(Vector3(0.1, H, 5.35), Vector3(7, y + H / 2, 1.325), m_conc)
-			sb(Vector3(0.1, H, 3.75), Vector3(7, y + H / 2, 7.075), m_conc)
-			sb(Vector3(0.1, H - 2.1, 1.2), Vector3(7, y + 2.1 + (H - 2.1) / 2, 4.6), m_conc)
-			var sg := lbl("◄ VCHOD %s   |   VCHOD %s ►" % [L, LETTERS[i + 1]], Vector3(6.94, y + 2.22, 4.6), 0.003, Color(0.15, 0.15, 0.15))
+			sb(Vector3(0.1, H, 2.65), Vector3(7, y + H / 2, -0.025), m_brick)
+			sb(Vector3(0.1, H, 6.45), Vector3(7, y + H / 2, 5.725), m_brick)
+			sb(Vector3(0.1, H - 2.1, 1.2), Vector3(7, y + 2.1 + (H - 2.1) / 2, 1.9), m_brick)
+			D.put(D.fire_door(), Vector3(7, y, 1.9), 0, 45)
+			var sg := lbl("◄ VCHOD %s   |   VCHOD %s ►" % [L, LETTERS[i + 1]], Vector3(6.94, y + 2.24, 1.9), 0.0026, Color(0.15, 0.15, 0.15))
 			sg.rotation.y = -PI / 2
 			P.add_child(sg)
 		else:
-			sb(Vector3(0.1, H, 10.3), Vector3(7, y + H / 2, 3.8), m_conc if f < GROUND else m_wall)
+			sb(Vector3(0.1, H, 10.3), Vector3(7, y + H / 2, 3.8), m_brick if f < GROUND else m_wall)
 		if top:
 			sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, -1.3), m_wall)
 			deco(Vector3(14, H, 0.02), Vector3(0, y + H / 2, -1.36), m_facade)
@@ -920,7 +940,7 @@ func _section(i: int) -> void:
 		if f >= GROUND:
 			_flats(f, top)
 		else:
-			sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_conc)
+			sb(Vector3(14, H, 0.1), Vector3(0, y + H / 2, 8.95), m_brick)
 		D.hall(f, y, false, top, f < GROUND)
 		if f < GROUND:
 			_pipes(y)
@@ -928,9 +948,9 @@ func _section(i: int) -> void:
 			match i:
 				1: _laundry(y)
 				2: _workshop(y)
-				_: _cellar(y, 1 + i * 4)
+				_: _cellar(y, 7)
 		elif f == 1:
-			_cellar(y, 33 + i * 4)
+			_cellar(y, 25 + i * 6)
 		var name_ := "STŘECHA ↑" if top else (fl(f) + ". PP" if f < GROUND else fl(f) + ". NP")
 		P.add_child(lbl("VCHOD %s · %s" % [L, name_], Vector3(-2.5, y + 2.3, -1.24), 0.008, Color(0.2, 0.2, 0.2)))
 		var l := OmniLight3D.new()
@@ -969,11 +989,11 @@ func _outside() -> void:
 	deco(Vector3(1.6, 0.03, 23), Vector3(50.8, gy + 0.01, 7.2), walk)
 	deco(Vector3(1.6, 0.03, 23), Vector3(-8.8, gy + 0.01, 7.2), walk)
 	for bx in [0.0, 14.0, 28.0, 42.0]:
-		D.solid(D.bench(), Vector3(1.3, 0.44, 0.4), Vector3(bx, gy + 0.235, -5.6))
+		D.solid(D.bench(), Vector3(1.3, 0.44, 0.4), Vector3(bx, gy + 0.22, -5.6))
 		D.put(D.street_lamp(), Vector3(bx + 4.0, gy, -5.6))
 		D.put(D.street_lamp(), Vector3(bx, gy, 14.6))
-	D.put(D.bins(), Vector3(10.5, gy + 0.02, -5.9))
-	D.put(D.bins(), Vector3(38.5, gy + 0.02, -5.9))
+	D.put(D.bins(), Vector3(10.5, gy, -5.9))
+	D.put(D.bins(), Vector3(38.5, gy, -5.9))
 	D.put(D.klepadlo(), Vector3(21, gy, -9))
 	# dešťové svody na rozhraní vchodů
 	for dx in [-6.9, 7.0, 21.0, 35.0, 48.9]:
@@ -1019,58 +1039,108 @@ func _cellar(y: float, first := 1) -> void:
 	D.put(D.huv(), Vector3(6.8, y, 1.0), 0, 45)
 	P.add_child(lbl("HUV – HLAVNÍ UZÁVĚR VODY", Vector3(6.94, y + 1.95, 0.35), 0.0022, Color(0.1, 0.1, 0.4)))
 	P.get_child(P.get_child_count() - 1).rotation.y = -PI / 2
-	# holé žárovky
-	for lx in [-2.0, 3.5]:
+	for lx in [-1.0, 3.0]:
 		var bulb_l := OmniLight3D.new()
-		bulb_l.position = Vector3(lx, y + 2.5, 6.0)
-		bulb_l.light_color = Color(1, 0.75, 0.45)
-		bulb_l.light_energy = 0.7
+		bulb_l.position = Vector3(lx, y + 2.4, 5.4)
+		bulb_l.light_color = Color(1, 0.78, 0.5)
+		bulb_l.light_energy = 0.8
 		bulb_l.omni_range = 5
 		P.add_child(bulb_l)
-		D.put(D.bulb_cage(), Vector3(lx, y + 2.8, 6.0), 0, 45)
+		D.put(D.bulb_cage(), Vector3(lx, y + 2.8, 5.4), 0, 45)
 		_fade(bulb_l, 25)
-	for i in 4:
-		var x0 := 0.6 + i * 1.6
-		var num := first + i
-		D.put(D.stall(), Vector3(x0, y, 5.9), 0, 45)
-		D.solid(null, Vector3(0.06, 2.2, 3.0), Vector3(x0, y + 1.1, 7.4))
-		D.solid(null, Vector3(1.55, 2.2, 0.06), Vector3(x0 + 0.8, y + 1.1, 5.9))
-		P.add_child(lbl("SKLEP %d" % num, Vector3(x0 + 0.83, y + 1.6, 5.87), 0.0022, Color(0.2, 0.2, 0.2)))
-		match (num - 1) % 4:
-			0:   # regál se zavařeninami
-				furn(Vector3(1.3, 1.6, 0.35), Vector3(x0 + 0.8, y + 0.8, 8.65), mat(Color(0.4, 0.3, 0.2)))
-				for jx in 6:
-					for jy in 3:
-						deco(Vector3(0.09, 0.14, 0.09), Vector3(x0 + 0.25 + jx * 0.22, y + 0.45 + jy * 0.5, 8.42), mat(Color(rng.randf_range(0.5, 0.9), rng.randf_range(0.2, 0.6), 0.1, 0.9)))
-			1:   # kolo a lyže
-				D.put(D.bike(), Vector3(x0 + 0.8, y, 7.1), 0, 40)
-				for sk in 2:
-					deco(Vector3(0.08, 1.7, 0.02), Vector3(x0 + 0.2 + sk * 0.1, y + 0.85, 8.8), mat(Color(0.2, 0.4, 0.8)))
-			2:   # staré křeslo a krabice
-				furn(Vector3(0.7, 0.45, 0.7), Vector3(x0 + 0.6, y + 0.22, 8.3), mat(Color(0.45, 0.25, 0.25)))
-				var by := y
-				for j in 4:
-					var bs := Vector3(0.62 - j * 0.09, rng.randf_range(0.2, 0.42), 0.5 - j * 0.06)
-					furn(bs, Vector3(x0 + 1.1, by + bs.y / 2, 7.0), D.c(Color(0.72, 0.58, 0.38)))
-					deco(Vector3(0.06, 0.004, bs.z), Vector3(x0 + 1.1, by + bs.y, 7.0), D.c(Color(0.55, 0.42, 0.25)))
-					by += bs.y
-			3:   # uhlí a stará pračka
-				deco(Vector3(1.2, 0.5, 1.0), Vector3(x0 + 0.8, y + 0.25, 8.3), mat(Color(0.08, 0.08, 0.08)))
-				D.solid(D.washer(), Vector3(0.6, 0.85, 0.6), Vector3(x0 + 0.45, y + 0.425, 6.6), true, 40)
+	for i in 6:
+		_stall(y, -2.6 + i * 1.6, first + i)
+	# žluté značení chodby a kanálek
+	deco(Vector3(9.4, 0.003, 0.06), Vector3(2.2, y + 0.002, 5.0), D.c(Color(0.85, 0.68, 0.1), 0.8))
+	deco(Vector3(0.35, 0.006, 0.35), Vector3(1.6, y + 0.003, 3.2), m_grey)
+	if first == 1:
+		_heat_room(y)
+	elif first == 25:
+		_shelter_room(y)
+	else:
+		_bike_room(y)
+
+## laťková kóje s otevíracími dvířky a věcmi uvnitř
+func _stall(y: float, x0: float, num: int) -> void:
+	D.put(D.stall2(), Vector3(x0, y, 5.9), 0, 45)
+	D.solid(null, Vector3(0.06, 2.2, 3.0), Vector3(x0, y + 1.1, 7.4))
+	D.solid(null, Vector3(0.40, 2.2, 0.06), Vector3(x0 + 0.21, y + 1.1, 5.9))
+	D.solid(null, Vector3(0.36, 2.2, 0.06), Vector3(x0 + 1.42, y + 1.1, 5.9))
+	var pv := Node3D.new()
+	pv.position = Vector3(x0 + 0.43, y, 5.9)
+	P.add_child(pv)
+	var d := StaticBody3D.new()
+	pv.add_child(d)
+	shape(d, Vector3(0.78, 2.1, 0.04), Vector3(0.39, 1.06, 0))
+	D.put(D.stall_door(), Vector3.ZERO, 0, 45, d)
+	var l := lbl(str(num), Vector3(0.39, 1.55, -0.027), 0.0022, Color(0.15, 0.15, 0.15))
+	l.rotation.y = PI
+	d.add_child(l)
+	d.set_meta("act", ["fdoor", flat_doors.size()])
+	d.set_meta("hint", "Sklepní kóje %d – %s" % [num, SURNAMES[num * 5 % SURNAMES.size()]])
+	d.set_meta("burnable", true)
+	flat_doors.append([pv, false, 1.7])
+	var cx := x0 + 0.8
+	match num % 5:
+		0:
+			D.solid(D.shelf_jars(num % 3), Vector3(1.4, 1.8, 0.4), Vector3(cx, y + 0.9, 8.66), true, 30).get_child(1).position.y = -0.9
+			D.put(D.pram(), Vector3(cx + 0.3, y, 7.3), 0.6, 30)
+		1:
+			D.solid(D.shelf_jars(num % 3), Vector3(1.4, 1.8, 0.4), Vector3(cx, y + 0.9, 8.66), true, 30).get_child(1).position.y = -0.9
+			D.put(D.bike(), Vector3(cx + 0.45, y, 7.35), 0, 30)
+		2:
+			D.put(D.tyres_skis(), Vector3(cx, y, 8.3), 0, 30)
+			D.put(D.pram(), Vector3(cx + 0.35, y, 6.9), 2.8, 30)
+		3:
+			D.solid(D.armchair(), Vector3(0.75, 0.9, 0.75), Vector3(cx - 0.3, y + 0.45, 8.4), true, 30)
+			var by := y
+			for j in 4:
+				var bs := Vector3(0.6 - j * 0.09, 0.38 - j * 0.05, 0.5 - j * 0.06)
+				furn(bs, Vector3(cx + 0.42, by + bs.y / 2, 8.2), D.c(Color(0.72, 0.58, 0.38), 0.95))
+				deco(Vector3(0.06, 0.004, bs.z), Vector3(cx + 0.42, by + bs.y, 8.2), D.c(Color(0.55, 0.42, 0.25)))
+				by += bs.y
+		4:
+			D.put(D.coal(), Vector3(cx, y, 8.2), 0, 30)
+			D.solid(D.washer(), Vector3(0.6, 0.85, 0.6), Vector3(x0 + 0.42, y + 0.425, 6.65), true, 30, PI)
+
+func _room_sign(t: String, x: float, y: float, col := Color(0.12, 0.25, 0.45)) -> void:
+	deco(Vector3(1.9, 0.26, 0.015), Vector3(x, y + 2.25, -1.243), D.c(Color(0.95, 0.94, 0.88), 0.5))
+	P.add_child(lbl(t, Vector3(x, y + 2.25, -1.234), 0.0032, col))
+
+func _heat_room(y: float) -> void:
+	D.solid(D.heat_station(), Vector3(3.6, 1.8, 1.1), Vector3(3.7, y + 0.9, -0.5), false, 50).get_child(1).position = Vector3(-1.8, -0.9, 0.05)
+	_room_sign("VÝMĚNÍKOVÁ STANICE", 3.4, y)
+	for px in [1.7, 5.75]:       # řetízek kolem stanice
+		deco(Vector3(0.05, 1.0, 0.05), Vector3(px, y + 0.5, 0.45), D.c(Color(0.9, 0.7, 0.1), 0.5))
+	deco(Vector3(4.05, 0.012, 0.012), Vector3(3.725, y + 0.95, 0.45), D.c(Color(0.75, 0.1, 0.1), 0.5))
+
+func _shelter_room(y: float) -> void:
+	D.solid(D.shelter(), Vector3(1.9, 1.8, 0.76), Vector3(2.55, y + 0.9, -0.85), true, 50).get_child(1).position = Vector3(-0.95, -0.9, 0)
+	D.solid(null, Vector3(1.6, 1.8, 0.6), Vector3(4.75, y + 0.9, -0.95))
+	_room_sign("ÚKRYT CO – 60 OSOB", 2.6, y, Color(0.6, 0.1, 0.08))
+
+func _bike_room(y: float) -> void:
+	D.put(D.bike_rack(), Vector3(3.2, y, -0.45), 0, 45)
+	for k in 4:
+		D.put(D.bike(), Vector3(2.2 + k * 0.62, y, -0.40), 0.05 * k, 40)
+	D.put(D.pram(), Vector3(5.3, y, -0.6), 0.4, 40)
+	_room_sign("KOLÁRNA A KOČÁRKÁRNA", 3.2, y)
 
 ## prádelna a sušárna (B, -1)
 func _laundry(y: float) -> void:
-	P.add_child(lbl("PRÁDELNA A SUŠÁRNA", Vector3(3.5, y + 2.4, 8.88), 0.006, Color(0.2, 0.2, 0.2)))
+	P.add_child(lbl("PRÁDELNA A SUŠÁRNA", Vector3(3.5, y + 2.0, 8.88), 0.005, Color(0.2, 0.2, 0.2)))
 	P.get_child(P.get_child_count() - 1).rotation.y = PI
 	for i in 3:
-		D.solid(D.washer(), Vector3(0.6, 0.85, 0.6), Vector3(1.5 + i * 0.8, y + 0.425, 8.3), true, 40)
+		D.solid(D.washer(), Vector3(0.6, 0.85, 0.6), Vector3(1.5 + i * 0.8, y + 0.425, 8.5), true, 40)
 	var cols := [Color(0.8, 0.2, 0.2), Color(0.2, 0.4, 0.8), Color(0.95, 0.95, 0.9), Color(0.3, 0.6, 0.3)]
 	for lz in [3.0, 4.5, 6.0]:
 		deco(Vector3(5.5, 0.01, 0.01), Vector3(3.8, y + 2.0, lz), D.c(Color(0.9, 0.9, 0.9)))
 		for px in [1.05, 6.55]:
 			deco(Vector3(0.05, 2.8, 0.05), Vector3(px, y + 1.4, lz), m_rail)      # sloupky na šňůry
 		for k in 5:
-			deco(Vector3(0.5, 0.6, 0.01), Vector3(1.6 + k * 1.1, y + 1.7, lz), mat(cols[(k + int(lz)) % cols.size()]))
+			D.put(D.clothes((k + int(lz * 2)) % 5), Vector3(1.65 + k * 1.1, y + 2.0, lz), 0, 40)
+	D.put(D.wash_pipes(), Vector3(0, y, 8.9), 0, 45)
+	_bike_room(y)
 
 func _stairs() -> void:
 	var L := sqrt(4.2 * 4.2 + H * H)
@@ -1087,7 +1157,7 @@ func _stairs() -> void:
 		r.rotation.x = ang if up_neg else -ang
 		P.add_child(r)
 		shape(r, Vector3(w, 0.1, L), Vector3.ZERO)
-		D.put(D.flight(w, 1.0 if up_neg else -1.0, not up_neg), Vector3(cx, y, 5.4), 0.0 if up_neg else PI)
+		D.put(D.flight(w, 1.0 if up_neg else -1.0, not up_neg), Vector3(cx, y, 5.4), 0.0 if up_neg else PI, 60)
 
 func _shaft() -> void:
 	var sh := N * H
@@ -1099,17 +1169,17 @@ func _shaft() -> void:
 			sb(Vector3(0.07, sh, 0.07), Vector3(x, sh / 2, z), m_frame)
 	for f in N:
 		sb(Vector3(1.6, 0.06, 0.06), Vector3(0, f * H + 2.5, -1.17), m_frame)
-	# plechové opláštění (KONE) – skryté, dokud se v patře nenamontují dveře KONE
-	var dark := mat(Color(0.25, 0.27, 0.3))
-	dark.metallic = 0.7
-	dark.roughness = 0.35
+	# opláštění šachty (KONE) – skryté, dokud se v patře nenamontují dveře KONE
 	for f in N:
 		var cn := Node3D.new()
 		cn.visible = false
 		add_child(cn)
 		var cy := f * H + H / 2
-		for pc in [[Vector3(0.02, H, 1.98), Vector3(-0.84, cy, -0.2)], [Vector3(0.02, H, 1.98), Vector3(0.84, cy, -0.2)], [Vector3(1.7, H, 0.02), Vector3(0, cy, -1.21)], [Vector3(0.4, H, 0.02), Vector3(-0.62, cy, 0.84)], [Vector3(0.4, H, 0.02), Vector3(0.62, cy, 0.84)], [Vector3(0.84, H - 2.15, 0.02), Vector3(0, f * H + 2.15 + (H - 2.15) / 2, 0.84)]]:
-			part(cn, pc[0], pc[1], dark, false)
+		for pc in [[Vector3(0.02, H, 2.06), Vector3(-0.845, cy, -0.19)], [Vector3(0.02, H, 2.06), Vector3(0.845, cy, -0.19)], [Vector3(1.71, H, 0.02), Vector3(0, cy, -1.215)]]:
+			part(cn, pc[0], pc[1], m_wall, false)
+		for sx in [-1, 1]:
+			part(cn, Vector3(0.012, 1.5, 2.04), Vector3(sx * 0.858, f * H + 0.75, -0.19), m_wall_low, false)
+		D.put(D.kone_portal(true), Vector3(0, f * H, 0.852), 0, 0, cn)
 		clad.append(cn)
 	# vodítka a závaží
 	sb(Vector3(0.04, sh, 0.04), Vector3(-0.3, sh / 2, -0.95), m_grey)
@@ -1188,11 +1258,16 @@ func _cabin() -> void:
 	cabin.sync_to_physics = true
 	add_child(cabin)
 	part(cabin, Vector3(1.44, 0.1, 1.44), Vector3(0, -0.05, 0), mat(Color(0.25, 0.22, 0.2)), true)
-	part(cabin, Vector3(0.04, 2.3, 1.44), Vector3(-0.7, 1.25, 0), m_wood, true)
-	part(cabin, Vector3(0.04, 2.3, 1.44), Vector3(0.7, 1.25, 0), m_wood, true)
-	part(cabin, Vector3(1.44, 2.3, 0.04), Vector3(0, 1.25, -0.7), m_wood, true)
+	cab_walls.append(part(cabin, Vector3(0.04, 2.3, 1.44), Vector3(-0.7, 1.25, 0), m_wood, true)[0])
+	cab_walls.append(part(cabin, Vector3(0.04, 2.3, 1.44), Vector3(0.7, 1.25, 0), m_wood, true)[0])
+	cab_walls.append(part(cabin, Vector3(1.44, 2.3, 0.04), Vector3(0, 1.25, -0.7), m_wood, true)[0])
+	for st in [OLD, NEW, KONE]:
+		var tn: MeshInstance3D = D.put(D.cab_trim(st), Vector3.ZERO, 0, 0, cabin)
+		var cn: MeshInstance3D = D.put(D.cop(st), Vector3.ZERO, 0, 0, cabin)
+		tn.visible = st == OLD
+		cn.visible = st == OLD
+		cab_trims[st] = [tn, cn]
 	part(cabin, Vector3(1.44, 0.05, 1.44), Vector3(0, 2.42, 0), m_frame, true)
-	part(cabin, Vector3(0.05, 0.05, 1.44), Vector3(-0.68, 0.9, 0), m_frame, false)   # madlo
 	# nouzové okno z drátěného skla v levé stěně
 	escape_glass = part(cabin, Vector3(0.02, 0.7, 0.7), Vector3(-0.67, 1.5, 0), m_glass, false)[0]
 	var ea := Area3D.new()
@@ -1204,6 +1279,8 @@ func _cabin() -> void:
 	# shrnovací mříž
 	var g := part(cabin, Vector3(1.36, 2.2, 0.03), Vector3(0, 1.2, 0.66), m_mesh, true)
 	gate_mesh = g[0]
+	gate_mesh.mesh = D.scissor()
+	gate_mesh.material_override = null
 	gate_shape = g[1]
 	gate_area = Area3D.new()
 	gate_area.position = Vector3(0, 1.2, 0.66)
@@ -1216,14 +1293,14 @@ func _cabin() -> void:
 	gate_area.set_meta("act", ["gate"])
 	gate_area.set_meta("hint", "Shrnovací mříž kabiny")
 	# nerezový panel s černými tlačítky (podle fotky)
-	part(cabin, Vector3(0.015, 1.3, 0.2), Vector3(0.675, 1.32, 0.3), m_btn, false)
 	cab_lamp = part(cabin, Vector3(0.02, 0.06, 0.06), Vector3(0.665, 1.9, 0.3), m_lamp_off, false)[0]
 	for f in N:
 		var b := button(cabin, Vector3(0.66, 0.92 + f * 0.075, 0.27), fl(f), ["go", f], -PI / 2, "Jet do patra " + fl(f), m_btn_black, 0.05)
+		b.mesh = D.round_button(0.024)
 		cab_btns.append(b)
-	button(cabin, Vector3(0.66, 0.78, 0.27), "STOP", ["stop"], -PI / 2, "STOP", mat(Color(0.7, 0.1, 0.1)), 0.05)
-	part(cabin, Vector3(0.18, 0.12, 0.01), Vector3(0.67, 2.1, 0.3), mat(Color(0.95, 0.95, 0.92)), false)
-	var pl := lbl("ZPCHS Pardubice\nTyp: TOV\nNosnost 250 kg\n3 osoby", Vector3(0.66, 2.1, 0.3), 0.0008, Color(0.5, 0.1, 0.1))
+	button(cabin, Vector3(0.66, 0.78, 0.27), "STOP", ["stop"], -PI / 2, "STOP", D.c(Color(0.75, 0.08, 0.06), 0.3), 0.05).mesh = D.round_button(0.028)
+	var pl := lbl("ZPCHS Pardubice\nTyp: TOV\nNosnost 250 kg\n3 osoby", Vector3(0.669, 2.1, 0.3), 0.0008, Color(0.5, 0.1, 0.1))
+	cab_plate = pl
 	pl.rotation.y = -PI / 2
 	cabin.add_child(pl)
 	bulb = OmniLight3D.new()
@@ -1232,7 +1309,7 @@ func _cabin() -> void:
 	bulb.omni_range = 2.5
 	bulb.light_energy = 0.8
 	cabin.add_child(bulb)
-	light_panel = part(cabin, Vector3(0.25, 0.04, 0.25), Vector3(0, 2.38, 0), mat(Color(1, 0.9, 0.7), true), false)[0]
+	light_panel = part(cabin, Vector3(0.18, 0.03, 0.18), Vector3(0, 2.345, 0), D.c(Color(1, 0.9, 0.7), 0.4, 0.0, 1.8), false)[0]
 	var la := Area3D.new()
 	la.position = Vector3(0, 2.35, 0)
 	cabin.add_child(la)
@@ -1243,10 +1320,16 @@ func _cabin() -> void:
 	curtain = Node3D.new()
 	curtain.visible = false
 	cabin.add_child(curtain)
-	for i in 8:
-		part(curtain, Vector3(1.3, 0.008, 0.008), Vector3(0, 0.15 + i * 0.25, 0.66), mat(Color(1, 0, 0), true), false)
+	D.put(D.light_curtain(), Vector3.ZERO, 0, 0, curtain)
 	for sx in [-1, 1]:
-		var pr := part(cabin, Vector3(0.68, 2.2, 0.03), Vector3(sx * 0.34, 1.2, 0.62), m_kone, true)
+		var pr := part(cabin, Vector3(0.42, 2.2, 0.03), Vector3(sx * 0.21, 1.1, 0.66), m_kone, true)
+		pr[0].mesh = D.door_kone(sx, 0.42, 2.2)
+		pr[0].material_override = null
+		pr[0].position.y = 0.01
+		var fx := part(cabin, Vector3(0.28, 2.38, 0.02), Vector3(sx * 0.56, 1.19, 0.625), m_brush, true)      # pevné čelo, za které zajíždějí dveře
+		fx[0].visible = false
+		fx[1].disabled = true
+		cab_fix.append(fx)
 		pr[0].visible = false
 		pr[1].disabled = true
 		cab_kone.append(pr)
@@ -1417,6 +1500,8 @@ func lbl(t: String, pos: Vector3, px: float, c: Color) -> Label3D:
 	l.modulate = c
 	l.outline_size = 0
 	l.font_size = 32
+	l.visibility_range_end = 30
+	l.double_sided = false       # nápisy neprosvítají zrcadlově z druhé strany
 	return l
 
 ## tlačítko: Area3D s hmatníkem; číslo je vlevo na panelu. Vrací mesh hmatníku (kvůli podsvícení).
@@ -2223,17 +2308,13 @@ func _utilities(y: float) -> void:
 
 ## -2 v C: dílna s ponkem
 func _workshop(y: float) -> void:
-	P.add_child(lbl("DÍLNA", Vector3(3.5, y + 2.4, 8.88), 0.006, Color(0.2, 0.2, 0.2)))
+	P.add_child(lbl("DÍLNA", Vector3(3.5, y + 2.0, 8.88), 0.005, Color(0.2, 0.2, 0.2)))
 	P.get_child(P.get_child_count() - 1).rotation.y = PI
-	furn(Vector3(3.0, 0.9, 0.8), Vector3(3.5, y + 0.45, 8.4), m_wood)              # ponk
-	deco(Vector3(0.2, 0.15, 0.15), Vector3(2.4, y + 0.98, 8.3), m_grey)             # svěrák
-	deco(Vector3(3.0, 1.2, 0.04), Vector3(3.5, y + 1.7, 8.9), mat(Color(0.4, 0.3, 0.2)))   # tabule na nářadí
-	for k in 7:
-		deco(Vector3(0.05, 0.3, 0.02), Vector3(2.3 + k * 0.4, y + 1.7, 8.86), m_grey)
-	furn(Vector3(0.8, 1.8, 0.5), Vector3(6.3, y + 0.9, 7.5), mat(Color(0.35, 0.45, 0.4)))   # skříň
-	deco(Vector3(0.6, 0.5, 0.4), Vector3(1.0, y + 0.25, 8.2), mat(Color(0.8, 0.2, 0.1)))     # kompresor
-	for k in 4:
-		deco(Vector3(0.08, 0.1, 0.08), Vector3(3.0 + k * 0.3, y + 0.95, 8.6), D.c([Color(0.7, 0.2, 0.1), Color(0.2, 0.4, 0.6), Color(0.8, 0.7, 0.2), Color(0.3, 0.5, 0.3)][k]))
+	D.solid(D.work_bench(), Vector3(3.0, 0.9, 0.8), Vector3(3.5, y + 0.45, 8.42), true, 45)
+	D.solid(D.wardrobe(), Vector3(1.2, 1.9, 0.55), Vector3(6.6, y + 0.95, 7.3), true, 45, -PI / 2)
+	D.solid(D.compressor(), Vector3(0.9, 0.7, 0.4), Vector3(1.0, y + 0.35, 8.3), false, 45).get_child(1).position.y = -0.35
+	D.solid(D.shelf_jars(2), Vector3(1.4, 1.8, 0.4), Vector3(-1.2, y + 0.9, 8.66), true, 40).get_child(1).position.y = -0.9
+	_bike_room(y)
 	var bl := OmniLight3D.new()
 	bl.position = Vector3(3.5, y + 2.5, 7.0)
 	bl.light_color = Color(0.9, 0.95, 1.0)
@@ -2300,7 +2381,7 @@ func _wrench_part(k: String) -> void:
 		say("Povoluješ šrouby… odmontováno: %s. Neseš ho v rukou. Odlož ho a přines náhradu z dílny údržbáře vedle strojovny." % _part_name(k, st), 6)
 	else:
 		if carry == null:
-			say("Tady chybí díl. Přines ho – nové i staré díly jsou ve skladu v přízemí.", 5)
+			say("Tady chybí díl. Přines ho – nové i staré díly jsou v dílně údržbáře nahoře u strojovny.", 5)
 			return
 		if carry.kind != kind:
 			say("Tohle sem nepasuje – neseš %s." % _kind_name(carry.kind, carry.mod))
@@ -2324,16 +2405,23 @@ func _apply_part(k: String) -> void:
 			indicators[f].modulate = {OLD: Color(1, 0.1, 0.1), NEW: Color(0.3, 0.9, 1.0), KONE: Color(1, 1, 1), GONE: Color.WHITE}[st]
 			busy_lamps[f].visible = here
 			call_btns[f].get_parent().visible = here
+			stations[f].visible = st == NEW
+			call_btns[f].get_parent().position = {OLD: Vector3(0.54, f * H + 1.27, 0.815), NEW: Vector3(0.6, f * H + 1.29, 0.822), KONE: Vector3(0.62, f * H + 1.16, 0.868), GONE: Vector3(0.54, f * H + 1.27, 0.815)}[st]
+			busy_lamps[f].position = {OLD: Vector3(0.54, f * H + 1.38, 0.815), NEW: Vector3(0.6, f * H + 1.20, 0.812), KONE: Vector3(0.62, f * H + 1.30, 0.862), GONE: Vector3(0.54, f * H + 1.38, 0.815)}[st]
+			indicators[f].position = {OLD: Vector3(0.66, f * H + 1.6, 0.815), NEW: Vector3(0.6, f * H + 1.45, 0.82), KONE: Vector3(0, f * H + 2.29, 0.862), GONE: Vector3(0.66, f * H + 1.6, 0.815)}[st]
+			indicators[f].pixel_size = 0.0022 if st == NEW else 0.004
 			call_btns[f].material_override = {OLD: m_btn_black, NEW: m_steel, KONE: m_kone, GONE: m_btn_black}[st]
 			return
 		var d: Node3D = doors[f].get_child(0)
 		var swing := st == OLD or st == NEW
 		d.visible = swing
 		_solid(d, swing)
-		_skin(d, m_steel if st == NEW else null)
+		old_leaf[f][0].visible = st == OLD
+		old_leaf[f][1].visible = st == NEW
+		old_leaf[f][2].visible = st == OLD
 		for gm in door_glass[f]:
-			gm.material_override = m_clear if st == NEW else m_glass
-			gm.visible = true
+			gm.material_override = m_glass
+			gm.visible = st == OLD
 		var kn: Array = kone_doors[f]
 		kn[0].visible = st == KONE
 		_solid(kn[0], st == KONE)
@@ -2350,12 +2438,27 @@ func _apply_part(k: String) -> void:
 			for pr in cab_kone:
 				pr[0].visible = st == KONE
 				pr[1].disabled = st != KONE
+			for fx in cab_fix:
+				fx[0].visible = st == KONE
+				fx[1].disabled = st != KONE
 			cab_kone_open = false
 			_cab_kone_pos(0.0)
 		"panel":
 			for b in cab_btns:
 				b.get_parent().visible = here
 			cab_lamp.visible = here
+			for m in cab_trims:       # celá kabina se přestrojí podle modelu panelu
+				cab_trims[m][0].visible = m == (st if here else parts_prev.get("panel", OLD))
+				cab_trims[m][1].visible = here and m == st
+			for w in cab_walls:
+				w.material_override = m_wood if st in [OLD, GONE] else m_brush
+			cab_plate.text = {OLD: "ZPCHS Pardubice\nTyp: TOV\nNosnost 250 kg\n3 osoby", NEW: "HELGOS\n250 kg / 3 osoby", KONE: "KONE\n320 kg / 4 osoby", GONE: ""}[st]
+			cab_plate.position.x = 0.669 if st == OLD else 0.658
+			cab_plate.modulate = Color(0.5, 0.1, 0.1) if st == OLD else Color(0.6, 0.85, 1.0)
+			for b in cab_btns:
+				for lc in b.get_parent().get_children():
+					if lc is Label3D:
+						lc.modulate = Color(0.92, 0.95, 1.0) if st == KONE else Color(0.1, 0.1, 0.1)
 		"light":
 			if not light_panel.has_meta("orig"):
 				light_panel.set_meta("orig", light_panel.material_override)
@@ -2382,7 +2485,7 @@ func _apply_part(k: String) -> void:
 func _cab_kone_pos(o: float) -> void:
 	for i in 2:
 		var sx := -1 if i == 0 else 1
-		var x := sx * (0.34 + o * 0.62)
+		var x := sx * (0.21 + o * 0.35)
 		cab_kone[i][0].position.x = x
 		cab_kone[i][1].position.x = x
 
@@ -2551,7 +2654,32 @@ func _physics_process(delta: float) -> void:
 			play("enter")
 		was_inside = inside
 
+## vykreslí detaily jen v patře kamery ±2 (layers = 0 → nekreslí se, ale hra o nich dál ví)
+func _floor_cull() -> void:
+	if items_by_floor.is_empty():
+		for mi in floor_items:
+			if is_instance_valid(mi):
+				var k := floori(mi.global_position.y / H + 0.02)
+				if not items_by_floor.has(k):
+					items_by_floor[k] = []
+				items_by_floor[k].append(mi)
+				mi.layers = 0
+		floor_items.clear()
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var now := floori(cam.global_position.y / H)
+	if now == cull_floor:
+		return
+	cull_floor = now
+	for k in items_by_floor:
+		var on: int = 1 if absi(k - now) <= 2 else 0
+		for mi in items_by_floor[k]:
+			if is_instance_valid(mi):
+				mi.layers = on
+
 func _process(delta: float) -> void:
+	_floor_cull()
 	if XMAS and xmas_lights.size() > 0:
 		var tt := Time.get_ticks_msec() / 333
 		for i in xmas_lights.size():

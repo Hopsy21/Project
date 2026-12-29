@@ -56,3 +56,8 @@ e=np.minimum(np.minimum(x*6%1,1-x*6%1),np.minimum(y*6%1,1-y*6%1)); t=rng.random(
 u=(x*4%1-.5); w=((y*4+.5*((x*4).astype(int)%2))%1-.5); rr=np.hypot(u,w); th=np.arctan2(w,u); fl=sm(.16+.10*np.cos(5*th)-rr,0,.02)*.8; ringm=sm(.02-np.abs(rr-.34),0,.012)*.6; stp=(np.abs(u)>.47)*.5
 c=W*(.95+.012*noise(90))[...,None]; c=mix(c,C(168,140,120),np.clip(fl+ringm+stp,0,1)*.55); out('tapeta',c)
 c=W*.85*(1+.10*fbm(8)[...,None]+.10*noise(200)[...,None]); out('teren',c)
+# nabílená cihlová zeď (12 × 24 řad na 3 m)
+rw=(y*24).astype(int); xs=(x*12+.5*(rw%2))%12; e=np.minimum(np.minimum(xs%1,1-xs%1)*2.6,np.minimum(y*24%1,1-y*24%1)); b=sm(e,.06,.16); t=rng.random((24,12))[rw,xs.astype(int)]
+wear=sm(fbm(5)+.5*noise(60),.9,2.6)*.8; c=mix(W*C(222,216,202),W*C(158,92,68)*(.75+.5*t)[...,None],wear*b); c=c*(.72+.28*b)[...,None]*(1+.03*noise(200))[...,None]; out('cihla',c,b*10+noise(150)*.6,.06,1024)
+# kartáčovaný nerez
+c=W*C(196,199,202)*(1+.035*noise(3,300)+.02*fbm(4))[...,None]; out('nerez',c)
