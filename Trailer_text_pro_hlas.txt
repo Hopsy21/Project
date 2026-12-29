@@ -1,0 +1,61 @@
+7 NIGHTS AT VOXIE'S – TRAILER "HOW IT CHANGED"
+Text pro mluvený hlas (vypravěč ze staré VHS kazety)
+
+HLAS: starší hlasatel z 90. let. Začíná vesele a mile jako v dětském pořadu.
+Od věty 09 zpomaluje a je tišší. Od věty 15 skoro šeptá, ale pořád se usmívá.
+Každou větu ulož jako vlastní soubor: t01.mp3, t02.mp3 ... t20.mp3
+Bez hudby a bez efektů, VHS zvuk přidám já.
+
+=== ČÁST 1 · HTML (vesele) ===
+t01  Hello there! Do you remember how it all started?
+     (Ahoj! Pamatuješ si, jak to celé začalo?)
+t02  One little web page. One office. Two doors. And one brown bear.
+     (Jedna malá webová stránka. Jedna kancelář. Dvoje dveře. A jeden hnědý medvěd.)
+t03  Nobody was scared. Not really.
+     (Nikdo se nebál. Vlastně ne.)
+
+=== ČÁST 2 · THREE.JS (vesele, zvědavě) ===
+t04  Then the walls got deeper.
+     (Pak dostaly zdi hloubku.)
+t05  You could look around now. And so could he.
+     (Teď ses mohl rozhlížet. A on taky.)
+
+=== ČÁST 3 · PRVNÍ GODOT (hrdě) ===
+t06  Then he got a new home. New cameras. New friends.
+     (Pak dostal nový domov. Nové kamery. Nové kamarády.)
+t07  Cocoa. Squirm. A yellow bunny that nobody remembers inviting.
+     (Cocoa. Squirm. A žlutý králík, kterého si nikdo nepamatuje zvát.)
+t08  It was still just a game.
+     (Pořád to byla jen hra.)
+
+=== ČÁST 4 · ZLOM (zpomalit, ztišit) ===
+t09  But somebody left the tape running.
+     (Ale někdo nechal kazetu běžet.)
+t10  And we started to hear what was under the music.
+     (A začali jsme slyšet, co je pod tou hudbou.)
+
+=== ČÁST 5 · DNEŠNÍ VERZE (chladně) ===
+t11  A little girl who only wanted to win at hide and seek.
+     (Malá holčička, která chtěla jen vyhrát na schovávanou.)
+t12  A father who never came out of the suit.
+     (Otec, který z toho obleku nikdy nevylezl.)
+t13  Squirm is still playing. He has no arms. He is still playing.
+     (Squirm pořád hraje. Nemá ruce. Pořád hraje.)
+t14  Something old is walking through the museum. It is wearing a man.
+     (Muzeem chodí něco starého. Má na sobě člověka.)
+
+=== ČÁST 6 · NOČNÍ MŮRY (skoro šeptem, s úsměvem) ===
+t15  And when the lullaby stops, D J Rewind takes off his mask.
+     (A když ukolébavka přestane hrát, DJ Rewind si sundá masku.)
+t16  Four games. Twenty-eight nights.
+     (Čtyři hry. Dvacet osm nocí.)
+t17  You used to watch him on the cameras.
+     (Dřív jsi ho sledoval na kamerách ty.)
+
+=== ČÁST 7 · KONEC ===
+t18  Now he is watching the tape. Of you.
+     (Teď se dívá na kazetu on. S tebou.)
+t19  Seven Nights at Voxie's.
+     (Sedm nocí u Voxieho.)
+t20  Be kind. Please... don't rewind.
+     (Buď hodný. Prosím... nepřetáčej.)
