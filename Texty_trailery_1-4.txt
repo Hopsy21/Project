@@ -1,0 +1,217 @@
+TEXTY PRO TRAILERY 7 NIGHTS AT VOXIE'S 1, 2, 3, 4
+
+Namluvit anglicky. Český překlad je jen pro vás, udělám z něj titulky.
+Jedna věta = jeden soubor, název podle čísla: g1_01.mp3, g1_02.mp3 ... g4_12.mp3 (wav je taky v pořádku).
+Bez hudby a bez ozvěny, efekty přidám sám. Pak pošlete všechno v jednom zipu.
+
+============================================================
+HRA 1 – THE PARTY NEVER ENDED
+Vypravěč: VOXIE jako moderátor dětské televizní show (stejný hlas jako v minulém traileru).
+============================================================
+
+g1_01  [Veselé, jako reklama v dětské televizi]
+  EN: Boys and girls! It's showtime at Voxie's Fun Factory!
+  CZ: Holky a kluci! Ve Voxie's Fun Factory začíná show!
+
+g1_02  [Veselé, představuje kamarády]
+  EN: Meet Cocoa. Meet Squirm. And meet me... Voxie!
+  CZ: Seznamte se s Cocoou. Se Squirmem. A se mnou... Voxiem!
+
+g1_03  [Veselé, hrdě]
+  EN: June fourteenth, nineteen ninety-seven. The best birthday party ever.
+  CZ: Čtrnáctý červen devatenáct set devadesát sedm. Nejlepší narozeninová oslava všech dob.
+
+g1_04  [Úsměv mizí, pomaleji]
+  EN: Somebody was playing hide and seek. Nobody said stop.
+  CZ: Někdo si hrál na schovávanou. Nikdo neřekl dost.
+
+g1_05  [Tiše, vážně]
+  EN: The lights went out. The locks went click.
+  CZ: Světla zhasla. Zámky cvakly.
+
+g1_06  [Falešně vesele]
+  EN: But the show must go on! And now... we need a new night guard.
+  CZ: Ale show musí pokračovat! A teď... potřebujeme nového nočního hlídače.
+
+g1_07  [Přátelsky, trochu výhružně]
+  EN: Watch the cameras. Close the doors. Save your power.
+  CZ: Sleduj kamery. Zavírej dveře. Šetři proud.
+
+g1_08  [Šeptem]
+  EN: Something old is crawling in the vents.
+  CZ: Ve ventilaci leze něco starého.
+
+g1_09  [Smutně, skoro lidsky]
+  EN: I am not a monster. I just can't get out.
+  CZ: Nejsem zrůda. Jen se nemůžu dostat ven.
+
+g1_10  [Pomalu, zlověstně]
+  EN: Seven nights. One song. And everybody sings along.
+  CZ: Sedm nocí. Jedna píseň. A všichni zpívají se mnou.
+
+g1_11  [Hrdě, název hry]
+  EN: Seven Nights at Voxie's.
+  CZ: Sedm nocí u Voxieho.
+
+g1_12  [Šeptem úplně zblízka, poslední věta]
+  EN: Who wants cake?
+  CZ: Kdo chce dort?
+
+============================================================
+HRA 2 – WHAT THE FIRE LEFT BEHIND
+Vypravěč: SHADOW COCOA. Tichý dívčí hlas s ozvěnou, klidný, nikdy nekřičí.
+============================================================
+
+g2_01  [Tiše, vypráví]
+  EN: July fifteenth. Six in the morning. Voxie's burned to the ground.
+  CZ: Patnáctý červenec. Šest ráno. Voxie's shořelo do základů.
+
+g2_02  [Klidně]
+  EN: The firemen went home. We didn't.
+  CZ: Hasiči odjeli domů. My ne.
+
+g2_03  [Pomalu]
+  EN: Then your phone rang. He said he needed help.
+  CZ: Pak ti zazvonil telefon. Řekl, že potřebuje pomoc.
+
+g2_04  [Šeptem, varuje]
+  EN: He lied.
+  CZ: Lhal.
+
+g2_05  [Smutně]
+  EN: Voxie is burned to the bone. He is still looking for his daughter.
+  CZ: Voxie je spálený na kost. Pořád hledá svou dceru.
+
+g2_06  [Skoro s láskou]
+  EN: Squirm lost his eyes. He doesn't need them. He can hear you.
+  CZ: Squirm přišel o oči. Nepotřebuje je. Slyší tě.
+
+g2_07  [Klidně, prázdně]
+  EN: And me? I am what the smoke left behind.
+  CZ: A já? Jsem to, co po sobě nechal kouř.
+
+g2_08  [Pomalu, naléhavě]
+  EN: There is no power. There are no doors. Only an old computer and a dying battery.
+  CZ: Není proud. Nejsou dveře. Jen starý počítač a vybitá baterie.
+
+g2_09  [Temně]
+  EN: Somebody locked that door. Somebody lit that match.
+  CZ: Někdo ty dveře zamkl. Někdo škrtl tou sirkou.
+
+g2_10  [Tišeji, blízko]
+  EN: And in the morning... they will come for you.
+  CZ: A ráno... si přijdou pro tebe.
+
+g2_11  [Důstojně, název hry]
+  EN: Seven Nights at Voxie's. Two.
+  CZ: Sedm nocí u Voxieho. Dva.
+
+g2_12  [Šeptem, poslední věta]
+  EN: Count the candles. Before they go out.
+  CZ: Počítej svíčky. Než zhasnou.
+
+============================================================
+HRA 3 – FRIGHTS & HIDES
+Vypravěč: PAN KROUPA (stejný hlas jako ve hře 3). Začíná jako reklama, končí zlomeně. Poslední větu říká HOLLOW HARE.
+============================================================
+
+g3_01  [Přehnaně vesele, reklama]
+  EN: Ladies and gentlemen! Welcome to Frights and Hides!
+  CZ: Dámy a pánové! Vítejte ve Frights and Hides!
+
+g3_02  [Vesele, láká návštěvníky]
+  EN: Real walls. Real masks. Real ashes from the real Voxie's!
+  CZ: Pravé zdi. Pravé masky. Pravý popel z pravého Voxie's!
+
+g3_03  [Hrdě]
+  EN: And our newest star. We found him sitting in the dark. Since nineteen eighty.
+  CZ: A naše nejnovější hvězda. Našli jsme ho sedět ve tmě. Od roku devatenáct set osmdesát.
+
+g3_04  [Nervózní smích]
+  EN: The smell? Special effects. Haha.
+  CZ: Ten zápach? Speciální efekty. Haha.
+
+g3_05  [Nejistě]
+  EN: He was standing somewhere else yesterday.
+  CZ: Včera stál někde jinde.
+
+g3_06  [Jako pokyny zaměstnanci, spěšně]
+  EN: Close the door. Close the vent. And whatever you see... keep breathing.
+  CZ: Zavři dveře. Zavři ventilaci. A ať uvidíš cokoliv... dýchej.
+
+g3_07  [Tiše, vzpomíná]
+  EN: My father was a night guard too. One night, he never came home.
+  CZ: Můj otec byl taky noční hlídač. Jednou v noci se nevrátil domů.
+
+g3_08  [Šeptem, dochází mu to]
+  EN: Why does that rabbit have his key?
+  CZ: Proč má ten králík jeho klíč?
+
+g3_09  [Vyděšeně]
+  EN: That is not a costume. There is somebody inside.
+  CZ: To není kostým. Někdo je uvnitř.
+
+g3_10  [Zlomeně]
+  EN: Burn it. Burn it all down.
+  CZ: Spal to. Spal to všechno.
+
+g3_11  [Vážně, název hry]
+  EN: Seven Nights at Voxie's. Three.
+  CZ: Sedm nocí u Voxieho. Tři.
+
+g3_12  [HOLLOW HARE: chraptivě, z hrdla, pomalu]
+  EN: Tomas... I am home.
+  CZ: Tomáši... jsem doma.
+
+============================================================
+HRA 4 – SHE DREW HIM
+Vypravěčka: EMA (stejný hlas jako ve hře 4), malá holka, která šeptá pod peřinou. Větu 9 a 12 říká DJ REWIND.
+============================================================
+
+g4_01  [Šeptem, bojí se bouřky]
+  EN: Dad? It's raining again.
+  CZ: Tati? Zase prší.
+
+g4_02  [Šeptem, vysvětluje pravidla]
+  EN: The door. The window. The closet. I have to check them all.
+  CZ: Dveře. Okno. Skříň. Musím zkontrolovat všechno.
+
+g4_03  [Trochu statečně]
+  EN: They don't like my flashlight.
+  CZ: Nemají rádi moji baterku.
+
+g4_04  [Smutně]
+  EN: The big bear looks like my dad. But he has too many teeth.
+  CZ: Ten velký medvěd vypadá jako můj táta. Ale má moc zubů.
+
+g4_05  [Velmi tiše]
+  EN: And the bunny in the closet... he always knows where I hide.
+  CZ: A králík ve skříni... vždycky ví, kde se schovávám.
+
+g4_06  [Mile, dětsky]
+  EN: So I drew a friend. He has four arms, and he plays my lullaby.
+  CZ: Tak jsem si nakreslila kamaráda. Má čtyři ruce a hraje mi ukolébavku.
+
+g4_07  [Úzkostně, zpomaluje]
+  EN: But when the music stops... he takes off his mask.
+  CZ: Ale když hudba přestane... sundá si masku.
+
+g4_08  [Rychlý šepot]
+  EN: Under the bed. Don't breathe. Don't breathe.
+  CZ: Pod postel. Nedýchej. Nedýchej.
+
+g4_09  [DJ REWIND: vesele, jako dýdžej, trochu zkresleně]
+  EN: Hi, Ema! One more song?
+  CZ: Ahoj, Emo! Ještě jednu písničku?
+
+g4_10  [Pomalu, dochází jí to]
+  EN: I remember now. It was never a game.
+  CZ: Už si vzpomínám. Nikdy to nebyla hra.
+
+g4_11  [Tiše, název hry]
+  EN: Seven Nights at Voxie's. Four.
+  CZ: Sedm nocí u Voxieho. Čtyři.
+
+g4_12  [DJ REWIND: hluboce, pomalu, temně]
+  EN: Good night, Ema. Rewind.
+  CZ: Dobrou noc, Emo. Přetočit.
