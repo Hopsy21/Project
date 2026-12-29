@@ -106,6 +106,12 @@ func build(main: Node, l: String, k := "transporta") -> void:
 	bulb.omni_range = 2.5
 	bulb.light_energy = 0.8
 	cabin.add_child(bulb)
+	# nosná lana (jedou s kabinou) a vodicí čelisti
+	for rx in [-0.06, -0.02, 0.02, 0.06]:
+		M.part(cabin, Vector3(0.012, 1.2, 0.012), Vector3(rx, 3.03, 0), M.m_btn_black, false)
+	for sx in [-0.3, 0.3]:
+		M.part(cabin, Vector3(0.1, 0.12, 0.26), Vector3(sx, 2.5, -0.83), M.m_grey, false)
+		M.part(cabin, Vector3(0.1, 0.12, 0.26), Vector3(sx, -0.02, -0.83), M.m_grey, false)
 	motor = AudioStreamPlayer3D.new()
 	motor.stream = M.sfx["kone_motor" if kind == "kone" else "motor"]
 	motor.unit_size = 6
@@ -115,6 +121,9 @@ func build(main: Node, l: String, k := "transporta") -> void:
 		# rozpracovaná rekonstrukce: páska, cedule, lešení, nářadí – výtah je hotový, jen vypnutý
 		for f in N:
 			var y := f * H
+			for px in [-0.72, 0.72]:
+				M.deco(Vector3(0.04, 1.36, 0.04), Vector3(px, y + 0.68, 1.05), M.m_grey)       # stojany zábrany
+				M.deco(Vector3(0.05, 0.03, 0.4), Vector3(px, y + 0.015, 1.05), M.m_grey)
 			M.deco(Vector3(1.4, 0.06, 0.02), Vector3(0, y + 1.0, 1.05), M.mat(Color(0.95, 0.85, 0.1)))
 			M.deco(Vector3(1.4, 0.06, 0.02), Vector3(0, y + 1.3, 1.05), M.mat(Color(0.1, 0.1, 0.1)))
 			M.deco(Vector3(0.6, 0.35, 0.02), Vector3(0, y + 1.6, 0.85), M.mat(Color(0.95, 0.85, 0.1)))
@@ -126,7 +135,7 @@ func build(main: Node, l: String, k := "transporta") -> void:
 		M.deco(Vector3(0.5, 0.25, 0.3), Vector3(0.9, g + 0.12, 1.8), M.mat(Color(0.8, 0.15, 0.1)))   # kufr s nářadím
 		M.deco(Vector3(0.6, 0.3, 0.6), Vector3(-1.4, g + 0.15, 1.9), M.mat(Color(0.72, 0.58, 0.38)))        # krabice s díly
 		var key := StaticBody3D.new()
-		key.position = Vector3(-1.1, g + 1.3, 0.83)
+		key.position = Vector3(-0.72, g + 1.3, 0.83)
 		add_child(key)
 		M.part(key, Vector3(0.15, 0.2, 0.06), Vector3.ZERO, M.m_grey, true)
 		key.set_meta("act", ["lift", self, "key", 0])
