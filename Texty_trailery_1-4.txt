@@ -1,8 +1,8 @@
 TEXTY PRO TRAILERY 7 NIGHTS AT VOXIE'S 1, 2, 3, 4
 
 Namluvit anglicky. Český překlad je jen pro vás, udělám z něj titulky.
-Jedna věta = jeden soubor, název podle čísla: g1_01.mp3, g1_02.mp3 ... g4_12.mp3 (wav je taky v pořádku).
-Bez hudby a bez ozvěny, efekty přidám sám. Pak pošlete všechno v jednom zipu.
+Jedna věta = jeden soubor, název podle čísla: g1_01.mp3, g1_02.mp3 ... g4_14.mp3 (wav je taky v pořádku).
+Bez hudby a bez ozvěny, efekty přidám sám. Věty 13 a 14 jsou NOVÉ (o hře a o vydání), v traileru zazní uprostřed a po názvu hry. Pak pošlete všechno v jednom zipu.
 
 ============================================================
 HRA 1 – THE PARTY NEVER ENDED
@@ -57,6 +57,14 @@ g1_12  [Šeptem úplně zblízka, poslední věta]
   EN: Who wants cake?
   CZ: Kdo chce dort?
 
+g1_13  [Vesele jako reklama, o hře]
+  EN: Survive seven nights. Play the minigames. Find the lost tapes. And build your own Custom Night!
+  CZ: Přežij sedm nocí. Hraj minihry. Najdi ztracené kazety. A sestav si vlastní Custom Night!
+
+g1_14  [Vesele, oznámení o vydání]
+  EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
+  CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
+
 ============================================================
 HRA 2 – WHAT THE FIRE LEFT BEHIND
 Vypravěč: SHADOW COCOA. Tichý dívčí hlas s ozvěnou, klidný, nikdy nekřičí.
@@ -109,6 +117,14 @@ g2_11  [Důstojně, název hry]
 g2_12  [Šeptem, poslední věta]
   EN: Count the candles. Before they go out.
   CZ: Počítej svíčky. Než zhasnou.
+
+g2_13  [Klidně, o hře]
+  EN: Seven nights in the ruins. An old computer. Lost memories. And a Custom Night, if you dare.
+  CZ: Sedm nocí v ruinách. Starý počítač. Ztracené vzpomínky. A Custom Night, jestli se odvážíš.
+
+g2_14  [Tiše, oznámení o vydání]
+  EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
+  CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
 
 ============================================================
 HRA 3 – FRIGHTS & HIDES
@@ -163,6 +179,14 @@ g3_12  [HOLLOW HARE: chraptivě, z hrdla, pomalu]
   EN: Tomas... I am home.
   CZ: Tomáši... jsem doma.
 
+g3_13  [PAN KROUPA: vesele jako reklama, o hře]
+  EN: Seven nights in our museum! Cameras, vents, hallucinations! And a Custom Night for the brave!
+  CZ: Sedm nocí v našem muzeu! Kamery, ventilace, halucinace! A Custom Night pro odvážné!
+
+g3_14  [PAN KROUPA: reklama, oznámení o vydání]
+  EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
+  CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
+
 ============================================================
 HRA 4 – SHE DREW HIM
 Vypravěčka: EMA (stejný hlas jako ve hře 4), malá holka, která šeptá pod peřinou. Větu 9 a 12 říká DJ REWIND.
@@ -215,3 +239,11 @@ g4_11  [Tiše, název hry]
 g4_12  [DJ REWIND: hluboce, pomalu, temně]
   EN: Good night, Ema. Rewind.
   CZ: Dobrou noc, Emo. Přetočit.
+
+g4_13  [EMA: šeptem, o hře]
+  EN: Seven nights in my room. My drawings. My memories. And a Custom Night, for the worst dreams.
+  CZ: Sedm nocí v mém pokoji. Moje kresby. Moje vzpomínky. A Custom Night pro ty nejhorší sny.
+
+g4_14  [EMA: šeptem, oznámení o vydání]
+  EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
+  CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
