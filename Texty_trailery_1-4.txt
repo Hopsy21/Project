@@ -1,8 +1,8 @@
 TEXTY PRO TRAILERY 7 NIGHTS AT VOXIE'S 1, 2, 3, 4
 
 Namluvit anglicky. Český překlad je jen pro vás, udělám z něj titulky.
-Jedna věta = jeden soubor, název podle čísla: g1_01.mp3, g1_02.mp3 ... g4_14.mp3 (wav je taky v pořádku).
-Bez hudby a bez ozvěny, efekty přidám sám. Věty 13 a 14 jsou NOVÉ (o hře a o vydání), v traileru zazní uprostřed a po názvu hry. Pak pošlete všechno v jednom zipu.
+Jedna věta = jeden soubor, název podle čísla: g1_01.mp3, g1_02.mp3 ... g4_20.mp3 (wav je taky v pořádku).
+Bez hudby a bez ozvěny, efekty přidám sám. Věty 13 až 20 jsou NOVÉ. Pořadí v traileru bude jiné než v seznamu, to poskládám ve střihu. Pak pošlete všechno v jednom zipu.
 
 ============================================================
 HRA 1 – THE PARTY NEVER ENDED
@@ -65,6 +65,30 @@ g1_14  [Vesele, oznámení o vydání]
   EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
   CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
 
+g1_15  [Vesele, noc 1]
+  EN: Night one. Say hello to your new friends!
+  CZ: Noc první. Pozdrav své nové kamarády!
+
+g1_16  [Méně vesele, noc 4]
+  EN: Night four. Your friends know where you sit.
+  CZ: Noc čtvrtá. Tví kamarádi vědí, kde sedíš.
+
+g1_17  [Hravě, k minihrám]
+  EN: Play the games. Every game hides a memory.
+  CZ: Hraj hry. Každá hra ukrývá vzpomínku.
+
+g1_18  [Tajemně, ke kazetám]
+  EN: And do not watch the tapes alone.
+  CZ: A nedívej se na kazety o samotě.
+
+g1_19  [Vyzývavě, Custom Night]
+  EN: Custom Night. Four friends. Level forty. Your choice.
+  CZ: Custom Night. Čtyři kamarádi. Úroveň čtyřicet. Tvoje volba.
+
+g1_20  [Šeptem, těsně před jumpscarem]
+  EN: Don't look behind you.
+  CZ: Neohlížej se.
+
 ============================================================
 HRA 2 – WHAT THE FIRE LEFT BEHIND
 Vypravěč: SHADOW COCOA. Tichý dívčí hlas s ozvěnou, klidný, nikdy nekřičí.
@@ -125,6 +149,30 @@ g2_13  [Klidně, o hře]
 g2_14  [Tiše, oznámení o vydání]
   EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
   CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
+
+g2_15  [Klidně, k počítači]
+  EN: Turn it on. It still remembers us.
+  CZ: Zapni ho. Pořád si nás pamatuje.
+
+g2_16  [Šeptem, k chození s baterkou]
+  EN: Leave the desk. Walk through the ashes.
+  CZ: Odejdi od stolu. Projdi se popelem.
+
+g2_17  [Tiše, k minihrám]
+  EN: Play our memories. They still burn.
+  CZ: Zahraj si naše vzpomínky. Pořád hoří.
+
+g2_18  [Prázdně, k pódiu]
+  EN: We are still on the stage. Can you see us?
+  CZ: Pořád stojíme na pódiu. Vidíš nás?
+
+g2_19  [Klidně, Custom Night]
+  EN: Custom Night. Voxie. Squirm. Me. Level forty.
+  CZ: Custom Night. Voxie. Squirm. Já. Úroveň čtyřicet.
+
+g2_20  [Šeptem, těsně před jumpscarem]
+  EN: He is already inside.
+  CZ: Už je uvnitř.
 
 ============================================================
 HRA 3 – FRIGHTS & HIDES
@@ -187,6 +235,30 @@ g3_14  [PAN KROUPA: reklama, oznámení o vydání]
   EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
   CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
 
+g3_15  [KROUPA: prohlídka, vesele]
+  EN: This way, please! The arcade! The pizzeria! The heads!
+  CZ: Tudy, prosím! Herna! Pizzerie! Hlavy!
+
+g3_16  [KROUPA: k počítači a hlášení]
+  EN: Every night, one report. No report, no pay!
+  CZ: Každou noc jedno hlášení. Bez hlášení žádná výplata!
+
+g3_17  [KROUPA: nejistě, ke kamerám]
+  EN: Camera eight. Is he still there? ...Is he?
+  CZ: Kamera osm. Je tam ještě? ...Je?
+
+g3_18  [KROUPA: tiše, vzpomínka z dětství]
+  EN: I was a little boy. I asked him where he had been. He just screamed.
+  CZ: Byl jsem malý kluk. Zeptal jsem se ho, kde byl. Jen křičel.
+
+g3_19  [KROUPA: znovu reklama, Custom Night]
+  EN: Custom Night! You set the danger. All the way to forty!
+  CZ: Custom Night! Nebezpečí si nastavíš sám. Až na čtyřicet!
+
+g3_20  [HOLLOW HARE: šeptem, těsně před jumpscarem]
+  EN: Open the door.
+  CZ: Otevři dveře.
+
 ============================================================
 HRA 4 – SHE DREW HIM
 Vypravěčka: EMA (stejný hlas jako ve hře 4), malá holka, která šeptá pod peřinou. Větu 9 a 12 říká DJ REWIND.
@@ -247,3 +319,27 @@ g4_13  [EMA: šeptem, o hře]
 g4_14  [EMA: šeptem, oznámení o vydání]
   EN: Coming to Android in twenty twenty-seven. Later on iOS, Mac and Windows.
   CZ: Na Androidu v roce 2027. Později na iOS, Macu a Windows.
+
+g4_15  [EMA: šeptem, počítá hodiny]
+  EN: It's only one o'clock. The night is so long.
+  CZ: Je teprve jedna hodina. Noc je tak dlouhá.
+
+g4_16  [EMA: tiše, k minihrám]
+  EN: When I fall asleep, I am back at Voxie's.
+  CZ: Když usnu, jsem zpátky u Voxieho.
+
+g4_17  [EMA: smutně, ke stavbě Cocoy]
+  EN: Dad built Cocoa for me. She has my voice now.
+  CZ: Táta pro mě postavil Cocou. Teď má můj hlas.
+
+g4_18  [EMA: šeptem, zvedá se napětí]
+  EN: Somebody is counting. One. Two. Three.
+  CZ: Někdo počítá. Jedna. Dvě. Tři.
+
+g4_19  [DJ REWIND: vesele, Custom Night]
+  EN: Custom Night! Turn it up, Ema! All the way to forty!
+  CZ: Custom Night! Přidej, Emo! Až na čtyřicet!
+
+g4_20  [EMA: sotva slyšitelně, těsně před jumpscarem]
+  EN: He is behind me.
+  CZ: Je za mnou.
