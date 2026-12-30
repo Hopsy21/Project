@@ -137,7 +137,7 @@ var bnode: Node3D
 const SECTIONS := 4
 const LETTERS := ["A", "B", "C", "D"]
 var lifts: Array = []
-var XMAS: bool = int(Time.get_date_dict_from_system()["month"]) == 12   # vánoční styl v prosinci
+var XMAS := false   # vánoční výzdoba a sníh; vypnuto natrvalo, true = zapnout
 var xmas_lights: Array = []
 var xmas_star: Node3D
 const HOME := 13            # náš startovní byt: 11. patro, vchod A, byt uprostřed
