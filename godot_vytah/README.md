@@ -46,3 +46,7 @@ Otevři složku v Godotu 4.3+ a spusť (F5).
 - Vchod C: lešení, zábrany a rozebraná kabina; po zapnutí servisním klíčem se stavba uklidí
 - Sklep: cihlové zdi, 6 otevíracích kójí na sekci, výměníková stanice (A -2), úkryt CO (A -1), kolárny, prádelna, dílna
 - Detaily se kreslí jen v okolí patra, kde je hráč
+
+## Verze 2.2 – plynulost
+- `fast.gd`: kreslí se jen buňky domu, které mohou být vidět; nehybné kvádry jsou slité, textury se čtou jednou na pixel a mají mipmapy + kompresi
+- Na telefonu renderer Compatibility (OpenGL), 3D nejvýš 720p; při nízkém FPS se rozlišení samo sníží. FPS je vidět vlevo nahoře ve stavu výtahu.

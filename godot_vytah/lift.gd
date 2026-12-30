@@ -128,6 +128,7 @@ func build(main: Node, l: String, k := "transporta") -> void:
 	pl.rotation.y = -PI / 2
 	cabin.add_child(pl)
 	var bulb := OmniLight3D.new()
+	bulb.light_specular = 0.0
 	bulb.position = Vector3(0, 2.25, 0)
 	bulb.light_color = Color(1, 0.8, 0.5)
 	bulb.omni_range = 2.5
@@ -279,5 +280,5 @@ func _physics_process(delta: float) -> void:
 	if cab_ind:
 		cab_ind.text = t
 	for l in lamps:
-		l.material_override = M.m_lamp_on if moving else M.m_lamp_off
-	cab_lamp.material_override = M.m_lamp_on if moving else M.m_lamp_off
+		M._set_mat(l, M.m_lamp_on if moving else M.m_lamp_off)
+	M._set_mat(cab_lamp, M.m_lamp_on if moving else M.m_lamp_off)

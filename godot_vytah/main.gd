@@ -126,9 +126,7 @@ var cab_trims := {}                  # model -> [obložení, panel]
 var cab_plate: Label3D
 var cab_fix: Array = []              # pevné čelo kabiny KONE
 var m_papers: Array = []
-var floor_items: Array = []          # detaily, které se kreslí jen v okolí hráčova patra
-var items_by_floor := {}
-var cull_floor := -99
+var F                                # fast.gd – zrychlené kreslení
 var D                                # detail.gd – stavebnice detailů
 
 # ---------------------------------------------------------------- build
@@ -146,6 +144,7 @@ var clad: Array = []        # plechové opláštění šachty A po patrech (KONE
 func _ready() -> void:
 	randomize()
 	P = self
+	F = load("res://fast.gd").new(self)
 	D = load("res://detail.gd").new(self)
 	_materials()
 	_env()
@@ -181,6 +180,8 @@ func _ready() -> void:
 	if XMAS:
 		_xmas()
 	_index_burnables()
+	F.build()
+	_quality()
 	player.interacted.connect(_on_act)
 	player.tool_used.connect(_on_tool)
 	player.ray.collision_mask = 1 | 4
@@ -914,6 +915,7 @@ func _section(i: int) -> void:
 	var last := i == SECTIONS - 1
 	bnode = Node3D.new()
 	bnode.position = Vector3(14 * i, 0, 0)
+	bnode.set_meta("section", i)
 	add_child(bnode)
 	P = bnode
 	sb(Vector3(14, 0.2, 14), Vector3(0, -0.1, 3), m_conc)
@@ -1304,6 +1306,7 @@ func _cabin() -> void:
 	pl.rotation.y = -PI / 2
 	cabin.add_child(pl)
 	bulb = OmniLight3D.new()
+	bulb.light_specular = 0.0
 	bulb.position = Vector3(0, 2.25, 0)
 	bulb.light_color = Color(1, 0.8, 0.5)
 	bulb.omni_range = 2.5
@@ -1777,6 +1780,7 @@ func _burn_step(fr: Dictionary) -> void:
 				continue
 			var st: int = mi.get_meta("burnt", 0)
 			if st == 0:
+				F.release(mi)
 				mi.set_meta("burnt", 1)
 				mi.material_override = m_scorch
 			elif st == 1 and d < r - 1.0:
@@ -2027,6 +2031,7 @@ func _on_act(act: Array) -> void:
 				return
 			style = (style + 1) % STYLES.size()
 			m_frame.albedo_color = STYLES[style][1]
+			F.sync(m_frame)
 			var tex: ImageTexture = m_mesh.albedo_texture
 			var img := tex.get_image()
 			for i in 32:
@@ -2642,11 +2647,11 @@ func _physics_process(delta: float) -> void:
 	for i in indicators:
 		i.text = fls
 	for l in busy_lamps:
-		l.material_override = m_lamp_on if (moving or stuck) else m_lamp_off
-	cab_lamp.material_override = m_lamp_on if (moving or stuck) else m_lamp_off
+		_set_mat(l, m_lamp_on if (moving or stuck) else m_lamp_off)
+	_set_mat(cab_lamp, m_lamp_on if (moving or stuck) else m_lamp_off)
 	for f in N:
 		var pm: int = parts["panel"]
-		cab_btns[f].material_override = (m_btn_lit if pm == OLD else m_led) if ((moving or stuck) and f == target) else {OLD: m_btn_black, NEW: m_steel, KONE: m_kone, GONE: m_btn_black}[pm]
+		_set_mat(cab_btns[f], (m_btn_lit if pm == OLD else m_led) if ((moving or stuck) and f == target) else (m_steel if pm == NEW else (m_kone if pm == KONE else m_btn_black)))
 	var inside: bool = absf(player.position.x) < 0.7 and absf(player.position.z) < 0.7 and absf(player.position.y - cy) < 1.0
 	player.shake = moving and inside
 	if inside != was_inside and not moving:
@@ -2654,29 +2659,39 @@ func _physics_process(delta: float) -> void:
 			play("enter")
 		was_inside = inside
 
-## vykreslí detaily jen v patře kamery ±2 (layers = 0 → nekreslí se, ale hra o nich dál ví)
+## kreslí se jen to, co může být z místa kamery vidět (fast.gd)
 func _floor_cull() -> void:
-	if items_by_floor.is_empty():
-		for mi in floor_items:
-			if is_instance_valid(mi):
-				var k := floori(mi.global_position.y / H + 0.02)
-				if not items_by_floor.has(k):
-					items_by_floor[k] = []
-				items_by_floor[k].append(mi)
-				mi.layers = 0
-		floor_items.clear()
-	var cam := get_viewport().get_camera_3d()
-	if cam == null:
+	F.update()
+
+func _set_mat(mi: GeometryInstance3D, m: Material) -> void:
+	if mi.material_override != m:
+		mi.material_override = m
+
+# ---------------------------------------------------------------- plynulost
+var fps_shown := 60
+var fps_t := 0.0
+var slow_s := 0
+
+## telefon: 3D se počítá nejvýš v 720p (ovládání a texty zůstávají ostré)
+func _quality() -> void:
+	if OS.has_feature("mobile"):
+		var h: float = minf(get_window().size.x, get_window().size.y)
+		get_viewport().scaling_3d_scale = clampf(720.0 / maxf(h, 1.0), 0.45, 1.0)
+
+## když je hra i tak pomalá, sama ubírá rozlišení
+func _adapt(delta: float) -> void:
+	fps_t += delta
+	if fps_t < 1.0:
 		return
-	var now := floori(cam.global_position.y / H)
-	if now == cull_floor:
+	fps_t = 0.0
+	fps_shown = int(Engine.get_frames_per_second())
+	if not OS.has_feature("mobile"):
 		return
-	cull_floor = now
-	for k in items_by_floor:
-		var on: int = 1 if absi(k - now) <= 2 else 0
-		for mi in items_by_floor[k]:
-			if is_instance_valid(mi):
-				mi.layers = on
+	slow_s = slow_s + 1 if fps_shown < 40 else 0
+	if slow_s >= 3:
+		slow_s = 0
+		var vp := get_viewport()
+		vp.scaling_3d_scale = maxf(vp.scaling_3d_scale * 0.85, 0.35)
 
 func _process(delta: float) -> void:
 	_floor_cull()
@@ -2688,11 +2703,12 @@ func _process(delta: float) -> void:
 	if joy_knob:
 		joy_knob.position = player.joy_center + player.touch_move * 90 - Vector2(50, 50)
 	var c: Object = player.looked_at()
-	hint.text = ("[E] " + c.get_meta("hint")) if c else ""
+	var ht: String = ("[E] " + c.get_meta("hint")) if c else ""
 	if has_lighter:
-		hint.text += "   [F] zapálit"
+		ht += "   [F] zapálit"
 	elif c and (has_axe or has_wrench):
-		hint.text += "   [F] " + ("šroubovat" if has_wrench else "sekat")
+		ht += "   [F] " + ("šroubovat" if has_wrench else "sekat")
+	hint.text = ht
 	if tool_btn:
 		tool_btn.visible = has_axe or has_wrench or has_lighter
 		player.tool_rect = Rect2(tool_btn.position, tool_btn.size) if tool_btn.visible else Rect2()
@@ -2713,7 +2729,8 @@ func _process(delta: float) -> void:
 	for fr in fires:
 		var fll: OmniLight3D = fr.node.get_node("L")
 		fll.light_energy = randf_range(1.5, 2.6)
-	var st := "Stav výtahu: %d %%" % int(health)
+	_adapt(delta)
+	var st := "Stav výtahu: %d %%   ·   %d FPS" % [int(health), fps_shown]
 	if health <= 0:
 		st += "  ✖ MIMO PROVOZ"
 	if fires.size() > 0:

@@ -110,10 +110,7 @@ func valve(p: Vector3, up: Vector3, along: Vector3, r: float, wheel: Material, b
 
 ## dokončí síť pod názvem
 func done(key: String) -> ArrayMesh:
-	var am := ArrayMesh.new()
-	for m in _st:
-		_st[m].commit(am)
-		am.surface_set_material(am.get_surface_count() - 1, m)
+	var am: ArrayMesh = M.F.compact(_st)
 	_st.clear()
 	cache[key] = am
 	return am
@@ -125,7 +122,6 @@ func put(mesh: Mesh, pos: Vector3, rot_y := 0.0, far := 0.0, parent: Node = null
 	mi.rotation.y = rot_y
 	if far > 0.0:
 		mi.visibility_range_end = far
-		M.floor_items.append(mi)
 	(parent if parent else M.P).add_child(mi)
 	return mi
 
